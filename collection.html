@@ -52,59 +52,47 @@
         .filter-btn.active { border-color: #ffc831; color: #fff; background: rgba(255,200,49,0.1); }
         .filter-btn.type-btn.active { border-color: #00d4ff; color: #fff; background: rgba(0,212,255,0.15); }
         .filter-btn.halloween-btn.active { border-color: #ff6600; color: #ff9900; background: rgba(255,102,0,0.2); }
+        .filter-btn.christmas-btn.active { border-color: #e63946; color: #ffb703; background: rgba(230, 57, 70, 0.25); }
 
-        /* Halloween & Pass Special Badges */
+        /* Special Badges */
         @keyframes halloween-glow {
             0% { box-shadow: 0 0 5px #ff6600, inset 0 0 5px #ff6600; }
             50% { box-shadow: 0 0 15px #ff9900, inset 0 0 10px #ff3300; }
             100% { box-shadow: 0 0 5px #ff6600, inset 0 0 5px #ff6600; }
         }
         .card-halloween-badge {
-            position: absolute;
-            bottom: 55px;
-            left: 6px;
-            background: linear-gradient(45deg, #ff3300, #ff9900);
-            color: #000;
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-size: 0.6rem;
-            font-weight: 800;
-            z-index: 6;
-            border: 1px solid #fff;
-            text-transform: uppercase;
+            position: absolute; bottom: 55px; left: 6px;
+            background: linear-gradient(45deg, #ff3300, #ff9900); color: #000;
+            padding: 2px 6px; border-radius: 6px; font-size: 0.6rem; font-weight: 800;
+            z-index: 6; border: 1px solid #fff; text-transform: uppercase;
             animation: halloween-glow 1.5s infinite ease-in-out;
         }
 
+        @keyframes christmas-glow {
+            0% { box-shadow: 0 0 5px #e63946, inset 0 0 5px #e63946; }
+            50% { box-shadow: 0 0 15px #ffb703, inset 0 0 10px #e63946; }
+            100% { box-shadow: 0 0 5px #e63946, inset 0 0 5px #e63946; }
+        }
+        .card-christmas-badge {
+            position: absolute; bottom: 55px; left: 6px;
+            background: linear-gradient(45deg, #e63946, #2a9d8f); color: #fff;
+            padding: 2px 6px; border-radius: 6px; font-size: 0.6rem; font-weight: 800;
+            z-index: 6; border: 1px solid #ffb703; text-transform: uppercase;
+            animation: christmas-glow 1.5s infinite ease-in-out;
+        }
+
         .card-pass-badge {
-            position: absolute;
-            bottom: 55px;
-            left: 6px;
-            background: linear-gradient(45deg, #ff00ff, #00d4ff);
-            color: #000;
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-size: 0.55rem;
-            font-weight: 800;
-            z-index: 6;
-            border: 1px solid #fff;
-            text-transform: uppercase;
+            position: absolute; bottom: 55px; left: 6px;
+            background: linear-gradient(45deg, #ff00ff, #00d4ff); color: #000;
+            padding: 2px 6px; border-radius: 6px; font-size: 0.55rem; font-weight: 800;
+            z-index: 6; border: 1px solid #fff; text-transform: uppercase;
         }
         
         .card-expired-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 10;
-            color: #ff4d4d;
-            font-weight: bold;
-            text-align: center;
-            padding: 10px;
-            backdrop-filter: blur(2px);
-            font-size: 0.85rem;
+            position: absolute; inset: 0; background: rgba(0, 0, 0, 0.85);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10; color: #ff4d4d; font-weight: bold; text-align: center;
+            padding: 10px; backdrop-filter: blur(2px); font-size: 0.85rem;
         }
 
         /* Effects */
@@ -126,14 +114,11 @@
             background: linear-gradient(135deg, rgba(0, 243, 255, 0.15), rgba(255, 0, 221, 0.15)) !important;
             animation: awakening-shadow-pulse 1.8s infinite ease-in-out !important;
             border: 3px solid #00f3ff !important;
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
         }
 
         .awakening-tier5-ultimate::after {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%; width: 200%; height: 200%;
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
             background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0) 100%);
             transform: rotate(25deg); animation: shimmer-sweep 2.5s infinite linear; pointer-events: none; z-index: 4;
         }
@@ -178,12 +163,57 @@
         .lvl-bar-fill { height: 100%; background: linear-gradient(90deg, #00d4ff, #00ff88); width: 0%; transition: 0.5s; }
         .btn-action { width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; margin-top: 8px; transition: 0.2s; font-size: 0.95rem; }
         .btn-lv { background: #0066ff; color: white; }
+        .btn-lv:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-star { background: #ff9900; color: black; }
         .btn-awaken { background: linear-gradient(45deg, #00d4ff, #ffffff); color: #000; }
         .btn-sell-single { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; border: 1.5px solid #ff4d4d; padding: 6px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 0.85rem; }
         .btn-sell-all { background: #ff4d4d; color: white; border: none; padding: 10px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
         .btn-lock { background: rgba(255, 255, 255, 0.08); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 0.8rem; }
         .btn-lock.locked { background: rgba(255, 77, 77, 0.15); color: #ff4d4d; border-color: #ff4d4d; }
+
+        /* Stepper (- / +) Controls */
+        .lv-stepper-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 4px 6px;
+        }
+        .btn-step {
+            width: 34px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            transition: 0.18s;
+        }
+        .btn-step:hover:not(:disabled) {
+            background: #ffc831;
+            color: #000;
+            border-color: #ffc831;
+        }
+        .btn-step:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .step-count-label {
+            min-width: 68px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #ffc831;
+            user-select: none;
+        }
 
         @media (max-width: 768px) { 
             .modal-content { flex-direction: column; max-height: 92vh; } 
@@ -194,6 +224,7 @@
             .search-input { max-width: 100%; flex: 1; }
             .search-sort-row { width: 100%; }
             .sort-select { flex: 1; }
+            #lvUpgradeGroup { flex-wrap: wrap; }
         }
     </style>
 </head>
@@ -205,6 +236,7 @@
             <div class="nav-buttons">
                 <a href="index.html" class="btn-nav">🏠 หน้าหลัก</a>
                 <a href="Banner Selection.html" class="btn-nav primary">สุ่มการ์ด</a>
+                <a href="christmas_event.html" class="btn-nav" style="border-color: #e63946; color: #ffb703;">🎄 อีเวนต์คริสต์มาส</a>
             </div>
         </div>
         <div class="wallet-display">
@@ -258,6 +290,7 @@
                         <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap;">
                             <div id="modalType" style="color: #00d4ff; font-weight: bold; font-size: 0.85rem;">TYPE: CARD</div>
                             <div id="modalHalloweenTag" style="display:none; background: linear-gradient(45deg, #ff3300, #ff9900); color: #000; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; border: 1px solid #fff;">🎃 HALLOWEEN</div>
+                            <div id="modalChristmasTag" style="display:none; background: linear-gradient(45deg, #e63946, #2a9d8f); color: #fff; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; border: 1px solid #ffb703;">🎄 CHRISTMAS</div>
                             <div id="modalPassTag" style="display:none; background: linear-gradient(45deg, #ff00ff, #00d4ff); color: #000; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; border: 1px solid #fff;">🎁 BATTLE PASS</div>
                         </div>
                     </div>
@@ -298,8 +331,13 @@
                     <div id="modalUpgradeInfo" style="color: #00ff88; font-weight: bold; font-size: 0.8rem; margin-top: 3px;">-</div>
                 </div>
 
-                <div id="lvUpgradeGroup" style="display: flex; gap: 8px; margin-top: 12px;">
-                    <button id="btnUpgradeLV" class="btn-action btn-lv" style="flex:2; margin-top:0;">⚡ เลเวลอัป</button>
+                <div id="lvUpgradeGroup" style="display: flex; align-items: center; gap: 8px; margin-top: 12px;">
+                    <div class="lv-stepper-row">
+                        <button type="button" id="btnMinusLV" class="btn-step" title="ลดจำนวนเลเวลที่อัป">-</button>
+                        <span id="selectedLvStepsLabel" class="step-count-label">+1 LV</span>
+                        <button type="button" id="btnPlusLV" class="btn-step" title="เพิ่มจำนวนเลเวลที่อัป">+</button>
+                    </div>
+                    <button id="btnUpgradeLV" class="btn-action btn-lv" style="flex:2; margin-top:0;">⚡ เลเวลอัป (+1 LV)</button>
                     <button id="btnBulkUpgrade" class="btn-action btn-lv" style="flex:1; background: #00ff88; color: #000; margin-top:0;">MAX</button>
                 </div>
                 <button id="btnUpgradeStar" class="btn-action btn-star" style="display:none; margin-top: 12px;">⭐ อัปดาว (ใช้เพียง 1 ใบ)</button>
@@ -313,7 +351,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore, doc, onSnapshot, updateDoc, increment, getDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot, updateDoc, increment, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = { 
         apiKey: "AIzaSyCLgMyUiSZcIdBXnefK3SHQiVpSaBm8xoM", 
@@ -329,7 +367,19 @@
     const db = getFirestore(app);
 
     let currentUID = null, userCards = [], currentFilter = 'ALL', currentCategoryFilter = 'ALL', searchQuery = '', globalPoints = 0, globalStars = 0;
+    let lastSilentPChristmasSignature = "";
+    let selectedUpgradeSteps = 1;
+    let activeModalCard = null;
     const MAX_LV = 80;
+    const P_CHRISTMAS_MAX_LV = 80;
+    const P_CHRISTMAS_MAX_STAR = 5;
+
+    const P_CHRISTMAS_CARDS = [
+        { id: "bobette", name: "Bobette Carolynne Cookie", rarity: "P CHRISTMAS" },
+        { id: "ginger", name: "Ginger Cookie", rarity: "P CHRISTMAS" },
+        { id: "rudie", name: "Rudie Cookie", rarity: "P CHRISTMAS" },
+        { id: "coal", name: "Coal Cookie", rarity: "P CHRISTMAS" }
+    ];
 
     const rarityOrder = { 'ADMIN': 15, 'SECRET': 14, 'P': 13, 'USEC': 12, 'EXR': 11, 'CBR': 10, 'SEC': 9, 'SUR': 8, 'SSR': 7, 'PR': 6, 'UR': 5, 'SR': 4, 'R': 3, 'U': 2, 'C': 1 };
     const rarityColors = { 'ADMIN': '#ff0055', 'SECRET': '#D8BFD8', 'P': '#ff00ff', 'USEC': '#ff00ff', 'EXR': '#ff4d4d', 'CBR': '#ff4d4d', 'SEC': '#ffac33', 'SUR': '#33ffad', 'SSR': '#ffc831', 'PR': '#ffc831', 'UR': '#bf40bf', 'SR': '#33aaff', 'R': '#33ff57', 'U': '#ffffff', 'C': '#ffffff' };
@@ -359,6 +409,13 @@
         return rarityStr.endsWith("HALLOWEEN");
     }
 
+    function isChristmasCard(card) {
+        const sourceStr = (card && card.source ? card.source : '').toString().trim().toLowerCase();
+        const nameStr = (card && card.name ? card.name : '').toString().trim().toLowerCase();
+        const rarityStr = (card && card.rarity ? card.rarity : '').toString().trim().toUpperCase();
+        return sourceStr.includes("xmas") || sourceStr.includes("christmas") || nameStr.includes("santa") || nameStr.includes("xmas") || nameStr.includes("rudolph") || nameStr.includes("snowflake") || rarityStr.endsWith("CHRISTMAS");
+    }
+
     function isPassCard(card) {
         const sourceStr = (card && card.source ? card.source : '').toString().trim().toLowerCase();
         return sourceStr.includes("battle pass") || sourceStr.includes("pass");
@@ -366,66 +423,229 @@
 
     function isHalloweenExpired() {
         const now = new Date();
-        const currentMonth = now.getMonth() + 1;
+        const currentMonth = now.getMonth() + 1; 
         const currentDay = now.getDate();
-        
-        if (currentMonth > 10) return true;
-        if (currentMonth < 10) return true;
+        if (currentMonth !== 10) return true;
         if (currentDay > 31) return true;
         return false;
     }
 
+    function isChristmasExpired() {
+        const now = new Date();
+        const currentMonth = now.getMonth() + 1; 
+        const currentDay = now.getDate();
+        if (currentMonth !== 11) return true;
+        if (currentDay < 1 || currentDay > 31) return true;
+        return false; 
+    }
+
+    function evaluateAllFourPChristmasCards(collection) {
+        const safeCollection = Array.isArray(collection) ? collection : [];
+        const statusMap = {};
+        let completedStageTotal = 0;
+
+        P_CHRISTMAS_CARDS.forEach(def => {
+            const matches = safeCollection.filter(c =>
+                c &&
+                (c.name || "").trim() === def.name &&
+                (c.rarity || "").trim().toUpperCase() === def.rarity
+            );
+
+            const owned = matches.length > 0;
+            const maxLevel = owned ? Math.max(...matches.map(c => Number(c.level) || 1)) : 0;
+            const maxStars = owned ? Math.max(...matches.map(c => Number(c.stars) || 0)) : 0;
+            const maxAwakening = owned ? Math.max(...matches.map(c => Number(c.awakening) || 0)) : 0;
+
+            const obtainDone = owned;
+            const levelDone = owned && maxLevel >= P_CHRISTMAS_MAX_LV;
+            const starDone = owned && maxStars >= P_CHRISTMAS_MAX_STAR;
+            const awakenDone = owned && maxAwakening >= 1;
+
+            const doneCount = [obtainDone, levelDone, starDone, awakenDone].filter(Boolean).length;
+            completedStageTotal += doneCount;
+
+            statusMap[def.id] = {
+                name: def.name,
+                rarity: def.rarity,
+                owned,
+                copies: matches.length,
+                maxLevel,
+                maxStars,
+                maxAwakening,
+                stages: {
+                    obtain: obtainDone,
+                    level: levelDone,
+                    star: starDone,
+                    awaken: awakenDone
+                },
+                completedStages: doneCount
+            };
+        });
+
+        return {
+            statusMap,
+            completedStageTotal,
+            allFourOwned: P_CHRISTMAS_CARDS.every(def => statusMap[def.id].owned)
+        };
+    }
+
+    async function silentCheckPChristmasCards(uid, collection) {
+        if (!uid) return;
+        const result = evaluateAllFourPChristmasCards(collection);
+        const signature = JSON.stringify(result);
+        if (signature === lastSilentPChristmasSignature) return;
+        lastSilentPChristmasSignature = signature;
+
+        try {
+            await updateDoc(doc(db, "users", uid), {
+                xmasPChristmasCardStatus: result.statusMap,
+                xmasPChristmasCompletedCount: result.completedStageTotal,
+                xmasPChristmasAllFourOwned: result.allFourOwned
+            });
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
     function getRarityBaseConfig(rarity) {
         let r = (rarity || 'C').toString().trim().toUpperCase();
-        if (r.endsWith("HALLOWEEN")) {
-            r = r.replace("HALLOWEEN", "").trim();
-        }
+        if (r.endsWith("HALLOWEEN")) r = r.replace("HALLOWEEN", "").trim();
+        if (r.endsWith("CHRISTMAS")) r = r.replace("CHRISTMAS", "").trim();
         return RARITY_POWER[r] || RARITY_POWER['C'];
     }
 
     function getArenaPower(card) {
         if (!card) return 0;
         if (isHalloweenCard(card) && isHalloweenExpired()) return 0;
+        if (isChristmasCard(card) && isChristmasExpired()) return 0;
+        
         const config = getRarityBaseConfig(card.rarity);
         let multiplier = 1 + ((card.stars || 0) * 0.1);
         if (card.awakening && card.awakening > 0) multiplier += (card.awakening * 0.15);
-        const halloweenBonus = isHalloweenCard(card) ? 1.20 : 1.0;
-        return Math.floor((config.base + ((card.level || 1) * config.perLv)) * multiplier * halloweenBonus);
+        const eventBonus = (isHalloweenCard(card) || isChristmasCard(card)) ? 1.20 : 1.0;
+        return Math.floor((config.base + ((card.level || 1) * config.perLv)) * multiplier * eventBonus);
     }
 
     function getCardHp(card) {
         if (!card) return 0;
         if (isHalloweenCard(card) && isHalloweenExpired()) return 0;
+        if (isChristmasCard(card) && isChristmasExpired()) return 0;
+
         const config = getRarityBaseConfig(card.rarity);
         let multiplier = 1 + ((card.stars || 0) * 0.15);
         if (card.awakening && card.awakening > 0) multiplier += (card.awakening * 0.2);
-        const halloweenBonus = isHalloweenCard(card) ? 1.20 : 1.0;
-        return Math.floor((config.baseHp + ((card.level || 1) * config.perLvHp)) * multiplier * halloweenBonus);
+        const eventBonus = (isHalloweenCard(card) || isChristmasCard(card)) ? 1.20 : 1.0;
+        return Math.floor((config.baseHp + ((card.level || 1) * config.perLvHp)) * multiplier * eventBonus);
     }
 
     function getCardDef(card) {
         if (!card) return 0;
         if (isHalloweenCard(card) && isHalloweenExpired()) return 0;
+        if (isChristmasCard(card) && isChristmasExpired()) return 0;
+
         const config = getRarityBaseConfig(card.rarity);
         let multiplier = 1 + ((card.stars || 0) * 0.12);
         if (card.awakening && card.awakening > 0) multiplier += (card.awakening * 0.15);
-        const halloweenBonus = isHalloweenCard(card) ? 1.20 : 1.0;
-        return Math.floor((config.baseDef + ((card.level || 1) * config.perLvDef)) * multiplier * halloweenBonus);
+        const eventBonus = (isHalloweenCard(card) || isChristmasCard(card)) ? 1.20 : 1.0;
+        return Math.floor((config.baseDef + ((card.level || 1) * config.perLvDef)) * multiplier * eventBonus);
     }
 
     function getDynamicSellValue(card) {
         if (!card) return 100;
         let r = (card.rarity || 'C').toString().trim().toUpperCase();
-        if (r.endsWith("HALLOWEEN")) {
-            r = r.replace("HALLOWEEN", "").trim();
-        }
+        if (r.endsWith("HALLOWEEN")) r = r.replace("HALLOWEEN", "").trim();
+        if (r.endsWith("CHRISTMAS")) r = r.replace("CHRISTMAS", "").trim();
         const base = sellValuesBase[r] || 100;
-        const halloweenBonus = isHalloweenCard(card) ? 1.20 : 1.0;
-        return Math.floor(base * (1 + ((card.level || 1) - 1) * 0.1) * halloweenBonus);
+        const eventBonus = (isHalloweenCard(card) || isChristmasCard(card)) ? 1.20 : 1.0;
+        return Math.floor(base * (1 + ((card.level || 1) - 1) * 0.1) * eventBonus);
     }
 
     function getUpgradeRequirements(card) {
         return { reqQty: 1, cost: 100 };
+    }
+
+    function isSameCardVariant(a, b) {
+        return a.name === b.name &&
+            (a.rarity || '').toUpperCase() === (b.rarity || '').toUpperCase() &&
+            isHalloweenCard(a) === isHalloweenCard(b) &&
+            isChristmasCard(a) === isChristmasCard(b) &&
+            isPassCard(a) === isPassCard(b);
+    }
+
+    function getUnlockedDuplicateCount(card, collectionList = userCards) {
+        const mainIdx = collectionList.findIndex(c =>
+            isSameCardVariant(c, card) &&
+            (c.level || 1) === (card.level || 1) &&
+            (c.stars || 0) === (card.stars || 0) &&
+            (c.awakening || 0) === (card.awakening || 0)
+        );
+        return collectionList.filter((c, idx) => idx !== mainIdx && isSameCardVariant(c, card) && !c.isLocked).length;
+    }
+
+    function calculateUpgradePlan(card, desiredSteps, availableDupes, availablePoints) {
+        const currentLv = card.level || 1;
+        const maxPossibleSteps = Math.max(0, MAX_LV - currentLv);
+        const targetCap = Math.min(desiredSteps, maxPossibleSteps);
+
+        let steps = 0;
+        let totalQty = 0;
+        let totalCost = 0;
+        let simLv = currentLv;
+
+        for (let i = 0; i < targetCap; i++) {
+            const req = getUpgradeRequirements({ ...card, level: simLv });
+            if (totalQty + req.reqQty > availableDupes) break;
+            if (totalCost + req.cost > availablePoints) break;
+            totalQty += req.reqQty;
+            totalCost += req.cost;
+            simLv += 1;
+            steps += 1;
+        }
+
+        return { steps, totalQty, totalCost, nextLv: simLv };
+    }
+
+    function syncUpgradeStepperUI(card) {
+        const currentLv = card.level || 1;
+        const maxRemainingLv = Math.max(0, MAX_LV - currentLv);
+        const availableDupes = getUnlockedDuplicateCount(card);
+        const maxAffordablePlan = calculateUpgradePlan(card, maxRemainingLv, availableDupes, globalPoints);
+        const maxSelectable = Math.max(1, maxAffordablePlan.steps || maxRemainingLv || 1);
+
+        if (selectedUpgradeSteps < 1) selectedUpgradeSteps = 1;
+        if (selectedUpgradeSteps > maxSelectable) selectedUpgradeSteps = maxSelectable;
+
+        const plan = calculateUpgradePlan(card, selectedUpgradeSteps, availableDupes, globalPoints);
+        const minusBtn = document.getElementById("btnMinusLV");
+        const plusBtn = document.getElementById("btnPlusLV");
+        const stepLabel = document.getElementById("selectedLvStepsLabel");
+        const upgradeBtn = document.getElementById("btnUpgradeLV");
+        const bulkBtn = document.getElementById("btnBulkUpgrade");
+        const infoEl = document.getElementById("modalUpgradeInfo");
+
+        const singleReq = getUpgradeRequirements(card);
+        const canAffordAny = maxAffordablePlan.steps > 0;
+
+        minusBtn.disabled = selectedUpgradeSteps <= 1;
+        plusBtn.disabled = selectedUpgradeSteps >= maxSelectable;
+
+        const displaySteps = canAffordAny ? plan.steps : selectedUpgradeSteps;
+        stepLabel.innerText = `+${displaySteps} LV`;
+
+        if (canAffordAny) {
+            upgradeBtn.disabled = false;
+            upgradeBtn.innerText = `⚡ เลเวลอัป (+${plan.steps} LV → LV.${plan.nextLv})`;
+            infoEl.style.color = "#00ff88";
+            infoEl.innerText = `เงื่อนไข: ใช้ใบซ้ำ ${plan.totalQty} ใบ + ${plan.totalCost.toLocaleString()} 🪙 (เป้าหมาย LV.${plan.nextLv})`;
+        } else {
+            upgradeBtn.disabled = true;
+            upgradeBtn.innerText = `⚡ เลเวลอัป (+${displaySteps} LV)`;
+            infoEl.style.color = "#ff6b6b";
+            infoEl.innerText = `เงื่อนไข: ใช้ใบซ้ำ ${singleReq.reqQty} ใบ + ${singleReq.cost.toLocaleString()} 🪙 (ใบซ้ำที่ปลดล็อกหรือเหรียญไม่พอ)`;
+        }
+
+        bulkBtn.disabled = maxAffordablePlan.steps === 0;
+        bulkBtn.innerText = maxAffordablePlan.steps > 0 ? `MAX (+${maxAffordablePlan.steps})` : "MAX";
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -448,6 +668,7 @@
                             type: (c.type || 'CARD').toUpperCase(),
                             source: c.source || '',
                             isHalloween: isHalloweenCard(c),
+                            isChristmas: isChristmasCard(c),
                             isPass: isPassCard(c)
                         }));
                     
@@ -464,7 +685,17 @@
                     document.getElementById("star").innerText = globalStars.toLocaleString();
                     document.getElementById("display-username").innerText = data.username || "COLLECTOR";
                     
+                    silentCheckPChristmasCards(currentUID, rawCollection);
                     renderCards();
+
+                    if (activeModalCard && document.getElementById("cardModal").style.display === "flex") {
+                        const refreshed = userCards.find(c =>
+                            isSameCardVariant(c, activeModalCard) &&
+                            (c.stars || 0) === (activeModalCard.stars || 0) &&
+                            (c.awakening || 0) === (activeModalCard.awakening || 0)
+                        ) || userCards.find(c => isSameCardVariant(c, activeModalCard));
+                        if (refreshed) openModal(refreshed, true);
+                    }
                 }
             });
         }
@@ -474,7 +705,7 @@
         const grouped = {};
         userCards.forEach(card => {
             if (!card || !card.name) return;
-            const key = `${card.name}_${(card.rarity || 'C').toUpperCase()}_${card.type || 'CARD'}_${isHalloweenCard(card) ? 'HW' : 'NORMAL'}_${isPassCard(card) ? 'PASS' : 'NORMAL'}`;
+            const key = `${card.name}_${(card.rarity || 'C').toUpperCase()}_${card.type || 'CARD'}_${isHalloweenCard(card) ? 'HW' : (isChristmasCard(card) ? 'XMAS' : 'NORMAL')}_${isPassCard(card) ? 'PASS' : 'NORMAL'}`;
             if (!grouped[key]) grouped[key] = [];
             grouped[key].push(card);
         });
@@ -500,6 +731,8 @@
 
         if (currentCategoryFilter === 'HALLOWEEN') {
             displayList = displayList.filter(c => isHalloweenCard(c));
+        } else if (currentCategoryFilter === 'CHRISTMAS') {
+            displayList = displayList.filter(c => isChristmasCard(c));
         } else if (currentCategoryFilter !== 'ALL') {
             displayList = displayList.filter(c => (c.type || 'CARD').toUpperCase() === currentCategoryFilter);
         }
@@ -508,6 +741,7 @@
             displayList = displayList.filter(c => {
                 let r = (c.rarity || 'C').toUpperCase();
                 if (r.endsWith("HALLOWEEN")) r = r.replace("HALLOWEEN", "").trim();
+                if (r.endsWith("CHRISTMAS")) r = r.replace("CHRISTMAS", "").trim();
                 return r === currentFilter;
             });
         }
@@ -520,19 +754,25 @@
         const sortType = sortElement ? sortElement.value : 'rarity_desc';
 
         displayList.sort((a, b) => {
+            const aExpired = (isHalloweenCard(a) && isHalloweenExpired()) || (isChristmasCard(a) && isChristmasExpired());
+            const bExpired = (isHalloweenCard(b) && isHalloweenExpired()) || (isChristmasCard(b) && isChristmasExpired());
+            if (aExpired !== bExpired) {
+                return aExpired ? 1 : -1;
+            }
+
             if (sortType === 'power_desc') return getArenaPower(b) - getArenaPower(a);
             if (sortType === 'power_asc') return getArenaPower(a) - getArenaPower(b);
             if (sortType === 'rarity_desc') {
-                let rA = (a.rarity || 'C').toUpperCase(); if (rA.endsWith("HALLOWEEN")) rA = rA.replace("HALLOWEEN", "").trim();
-                let rB = (b.rarity || 'C').toUpperCase(); if (rB.endsWith("HALLOWEEN")) rB = rB.replace("HALLOWEEN", "").trim();
+                let rA = (a.rarity || 'C').toUpperCase(); if (rA.endsWith("HALLOWEEN")) rA = rA.replace("HALLOWEEN", "").trim(); if (rA.endsWith("CHRISTMAS")) rA = rA.replace("CHRISTMAS", "").trim();
+                let rB = (b.rarity || 'C').toUpperCase(); if (rB.endsWith("HALLOWEEN")) rB = rB.replace("HALLOWEEN", "").trim(); if (rB.endsWith("CHRISTMAS")) rB = rB.replace("CHRISTMAS", "").trim();
                 if ((rarityOrder[rB] || 0) === (rarityOrder[rA] || 0)) {
                     return (b.level || 1) - (a.level || 1);
                 }
                 return (rarityOrder[rB] || 0) - (rarityOrder[rA] || 0);
             }
             if (sortType === 'rarity_asc') {
-                let rA = (a.rarity || 'C').toUpperCase(); if (rA.endsWith("HALLOWEEN")) rA = rA.replace("HALLOWEEN", "").trim();
-                let rB = (b.rarity || 'C').toUpperCase(); if (rB.endsWith("HALLOWEEN")) rB = rB.replace("HALLOWEEN", "").trim();
+                let rA = (a.rarity || 'C').toUpperCase(); if (rA.endsWith("HALLOWEEN")) rA = rA.replace("HALLOWEEN", "").trim(); if (rA.endsWith("CHRISTMAS")) rA = rA.replace("CHRISTMAS", "").trim();
+                let rB = (b.rarity || 'C').toUpperCase(); if (rB.endsWith("HALLOWEEN")) rB = rB.replace("HALLOWEEN", "").trim(); if (rB.endsWith("CHRISTMAS")) rB = rB.replace("CHRISTMAS", "").trim();
                 if ((rarityOrder[rA] || 0) === (rarityOrder[rB] || 0)) {
                     return (b.level || 1) - (a.level || 1);
                 }
@@ -541,8 +781,8 @@
             if (sortType === 'lv_desc') return (b.level || 1) - (a.level || 1);
             if (sortType === 'lv_asc') return (a.level || 1) - (b.level || 1);
             
-            let rA = (a.rarity || 'C').toUpperCase(); if (rA.endsWith("HALLOWEEN")) rA = rA.replace("HALLOWEEN", "").trim();
-            let rB = (b.rarity || 'C').toUpperCase(); if (rB.endsWith("HALLOWEEN")) rB = rB.replace("HALLOWEEN", "").trim();
+            let rA = (a.rarity || 'C').toUpperCase(); if (rA.endsWith("HALLOWEEN")) rA = rA.replace("HALLOWEEN", "").trim(); if (rA.endsWith("CHRISTMAS")) rA = rA.replace("CHRISTMAS", "").trim();
+            let rB = (b.rarity || 'C').toUpperCase(); if (rB.endsWith("HALLOWEEN")) rB = rB.replace("HALLOWEEN", "").trim(); if (rB.endsWith("CHRISTMAS")) rB = rB.replace("CHRISTMAS", "").trim();
             if ((rarityOrder[rB] || 0) === (rarityOrder[rA] || 0)) {
                 return (b.level || 1) - (a.level || 1);
             }
@@ -555,10 +795,12 @@
         displayList.forEach(card => {
             let r = (card.rarity || 'C').toUpperCase();
             if (r.endsWith("HALLOWEEN")) r = r.replace("HALLOWEEN", "").trim();
+            if (r.endsWith("CHRISTMAS")) r = r.replace("CHRISTMAS", "").trim();
             
             const isHCard = isHalloweenCard(card);
+            const isCCard = isChristmasCard(card);
             const isPCard = isPassCard(card);
-            const isExpired = isHCard && isHalloweenExpired();
+            const isExpired = (isHCard && isHalloweenExpired()) || (isCCard && isChristmasExpired());
 
             const isRecentNew = card.obtainedAt && (now - card.obtainedAt < FIVE_MINUTES);
             const hasDuplicates = card.count > 1;
@@ -592,6 +834,7 @@
             }
 
             const halloweenTagHTML = isHCard ? `<div class="card-halloween-badge">🎃 HALLOWEEN</div>` : '';
+            const christmasTagHTML = isCCard ? `<div class="card-christmas-badge">🎄 CHRISTMAS</div>` : '';
             const passTagHTML = isPCard ? `<div class="card-pass-badge">🎁 BATTLE PASS</div>` : '';
             const expiredOverlay = isExpired ? `<div class="card-expired-overlay"><span>⌛ หมดเขตกิจกรรม</span></div>` : '';
 
@@ -599,6 +842,7 @@
                 ${starContent}
                 <div class="card-type-badge">${card.type || 'CARD'}</div>
                 ${halloweenTagHTML}
+                ${christmasTagHTML}
                 ${passTagHTML}
                 ${expiredOverlay}
                 ${card.count > 1 && !isExpired ? `<div class="card-count-badge">x${card.count}</div>` : ''}
@@ -613,18 +857,25 @@
         });
     }
 
-    window.openModal = (card) => {
+    window.openModal = (card, preserveSteps = false) => {
         if (!card) return;
         
         if (isHalloweenCard(card) && isHalloweenExpired()) {
-            return alert("⌛ การ์ดอีเวนต์ HALLOWEEN นี้หมดเขตการใช้งานแล้ว (สิ้นสุดวันที่ 31 ตุลาคม) ไม่สามารถใช้งานได้อีกต่อไป");
+            return alert("⌛ การ์ดอีเวนต์ HALLOWEEN นี้หมดเขตการใช้งานแล้ว ไม่สามารถใช้งานหรืออัปเกรดได้ในขณะนี้");
         }
+        if (isChristmasCard(card) && isChristmasExpired()) {
+            return alert("⌛ การ์ดอีเวนต์ CHRISTMAS นี้หมดเขตการใช้งานแล้ว ไม่สามารถใช้งานหรืออัปเกรดได้ในขณะนี้");
+        }
+
+        activeModalCard = card;
+        if (!preserveSteps) selectedUpgradeSteps = 1;
 
         let r = (card.rarity || 'C').toUpperCase();
         let displayR = r;
         if (r.endsWith("HALLOWEEN")) r = r.replace("HALLOWEEN", "").trim();
+        if (r.endsWith("CHRISTMAS")) r = r.replace("CHRISTMAS", "").trim();
 
-        const sameCards = userCards.filter(c => c.name === card.name && (c.rarity || 'C').toUpperCase() === (card.rarity || 'C').toUpperCase() && isHalloweenCard(c) === isHalloweenCard(card) && isPassCard(c) === isPassCard(card));
+        const sameCards = userCards.filter(c => isSameCardVariant(c, card));
         
         document.getElementById("modalImg").src = card.img || card.image || '';
         document.getElementById("modalName").innerText = card.name || 'Unknown';
@@ -633,18 +884,13 @@
         document.getElementById("modalType").innerText = "TYPE: " + (card.type || 'CARD').toUpperCase();
         
         const hwTag = document.getElementById("modalHalloweenTag");
-        if (isHalloweenCard(card)) {
-            hwTag.style.display = "inline-block";
-        } else {
-            hwTag.style.display = "none";
-        }
+        hwTag.style.display = isHalloweenCard(card) ? "inline-block" : "none";
+
+        const xmasTag = document.getElementById("modalChristmasTag");
+        xmasTag.style.display = isChristmasCard(card) ? "inline-block" : "none";
 
         const passTag = document.getElementById("modalPassTag");
-        if (isPassCard(card)) {
-            passTag.style.display = "inline-block";
-        } else {
-            passTag.style.display = "none";
-        }
+        passTag.style.display = isPassCard(card) ? "inline-block" : "none";
 
         document.getElementById("modalPower").innerText = getArenaPower(card).toLocaleString();
         document.getElementById("modalHp").innerText = getCardHp(card).toLocaleString();
@@ -672,10 +918,21 @@
 
         if (cardLevel < MAX_LV) {
             lvGroup.style.display = "flex"; starBtn.style.display = "none"; maxMsg.style.display = "none";
-            const req = getUpgradeRequirements(card);
-            document.getElementById("modalUpgradeInfo").innerText = `เงื่อนไข: ใช้ใบซ้ำ ${req.reqQty} ใบ + ${req.cost} 🪙`;
-            document.getElementById("btnUpgradeLV").onclick = () => handleUpgrade(card, 'LV');
-            document.getElementById("btnBulkUpgrade").onclick = () => handleUpgrade(card, 'BULK');
+
+            document.getElementById("btnMinusLV").onclick = () => {
+                selectedUpgradeSteps = Math.max(1, selectedUpgradeSteps - 1);
+                syncUpgradeStepperUI(card);
+            };
+            document.getElementById("btnPlusLV").onclick = () => {
+                const maxRemainingLv = Math.max(1, MAX_LV - (card.level || 1));
+                const maxAffordable = calculateUpgradePlan(card, maxRemainingLv, getUnlockedDuplicateCount(card), globalPoints).steps || maxRemainingLv;
+                selectedUpgradeSteps = Math.min(maxAffordable, selectedUpgradeSteps + 1);
+                syncUpgradeStepperUI(card);
+            };
+            document.getElementById("btnUpgradeLV").onclick = () => handleUpgrade(card, 'LV', 0, selectedUpgradeSteps);
+            document.getElementById("btnBulkUpgrade").onclick = () => handleUpgrade(card, 'BULK', 0, MAX_LV - (card.level || 1));
+
+            syncUpgradeStepperUI(card);
         } else {
             lvGroup.style.display = "none";
             if (cardStars < 5) {
@@ -706,15 +963,16 @@
     async function saveStateToFirebase(updatedLocalCollection) {
         if (!currentUID) return;
         await updateDoc(doc(db, "users", currentUID), { collection: updatedLocalCollection });
+        await silentCheckPChristmasCards(currentUID, updatedLocalCollection);
     }
 
     async function handleToggleLock(card) {
         let updated = [...userCards];
-        const idx = updated.findIndex(c => c.name === card.name && (c.rarity || '').toUpperCase() === (card.rarity || '').toUpperCase() && c.level === card.level && c.stars === card.stars && (c.awakening || 0) === (card.awakening || 0) && isHalloweenCard(c) === isHalloweenCard(card) && isPassCard(c) === isPassCard(card));
+        const idx = updated.findIndex(c => isSameCardVariant(c, card) && c.level === card.level && c.stars === card.stars && (c.awakening || 0) === (card.awakening || 0));
         if (idx > -1) {
             updated[idx].isLocked = !updated[idx].isLocked;
             await saveStateToFirebase(updated);
-            openModal(updated[idx]);
+            openModal(updated[idx], true);
         }
     }
 
@@ -722,7 +980,7 @@
         if (globalStars < costStars) return alert(`❌ หน่วยเงิน ⭐ (Star) ของคุณไม่พอสำหรับการปลุกพลังนี้ (ต้องการ ${costStars.toLocaleString()} ⭐)`);
 
         let updated = [...userCards];
-        const idx = updated.findIndex(c => c.name === card.name && (c.rarity || '').toUpperCase() === (card.rarity || '').toUpperCase() && c.level === card.level && c.stars === card.stars && (c.awakening || 0) === (card.awakening || 0) && isHalloweenCard(c) === isHalloweenCard(card) && isPassCard(c) === isPassCard(card));
+        const idx = updated.findIndex(c => isSameCardVariant(c, card) && c.level === card.level && c.stars === card.stars && (c.awakening || 0) === (card.awakening || 0));
         if (idx === -1) return alert("ไม่พบการ์ดที่ต้องการปลุกพลัง");
 
         updated[idx].awakening = (updated[idx].awakening || 0) + 1;
@@ -733,7 +991,7 @@
         document.getElementById("cardModal").style.display = "none";
     }
 
-    async function handleUpgrade(card, type, starCost = 0) {
+    async function handleUpgrade(card, type, starCost = 0, requestedSteps = 1) {
         const userDocRef = doc(db, "users", currentUID);
         const userSnap = await getDoc(userDocRef);
         if (!userSnap.exists()) return;
@@ -743,25 +1001,27 @@
         let currentDiamonds = data.diamonds || 0;
 
         let localCollection = [...userCards];
-        let mainIdx = localCollection.findIndex(c => c.name === card.name && (c.rarity || '').toUpperCase() === (card.rarity || '').toUpperCase() && (c.level || 1) === card.level && (c.stars || 0) === card.stars && (c.awakening || 0) === (card.awakening || 0) && isHalloweenCard(c) === isHalloweenCard(card) && isPassCard(c) === isPassCard(card));
+        let mainIdx = localCollection.findIndex(c => isSameCardVariant(c, card) && (c.level || 1) === card.level && (c.stars || 0) === card.stars && (c.awakening || 0) === (card.awakening || 0));
         if (mainIdx === -1) return alert("ไม่พบการ์ดหลัก");
 
         let totalCostPoints = 0;
         let totalCostDiamonds = 0;
         let upgraded = false;
+        let stepsDone = 0;
+        const maxStepsAllowed = type === 'BULK' ? Math.max(1, MAX_LV - (localCollection[mainIdx].level || 1)) : Math.max(1, Number(requestedSteps) || 1);
 
         if (type === 'LV' || type === 'BULK') {
-            while (localCollection[mainIdx].level < MAX_LV) {
+            while (localCollection[mainIdx].level < MAX_LV && stepsDone < maxStepsAllowed) {
                 const req = getUpgradeRequirements(localCollection[mainIdx]);
                 let materialIndices = [];
                 for (let i = 0; i < localCollection.length; i++) {
-                    if (i !== mainIdx && localCollection[i].name === card.name && (localCollection[i].rarity || '').toUpperCase() === (localCollection[i].rarity || '').toUpperCase() && !localCollection[i].isLocked && isHalloweenCard(localCollection[i]) === isHalloweenCard(card) && isPassCard(localCollection[i]) === isPassCard(card)) {
+                    if (i !== mainIdx && isSameCardVariant(localCollection[i], card) && !localCollection[i].isLocked) {
                         materialIndices.push(i);
                         if (materialIndices.length >= req.reqQty) break;
                     }
                 }
                 if (materialIndices.length < req.reqQty || currentPoints < (totalCostPoints + req.cost)) {
-                    if (type === 'LV') {
+                    if (type === 'LV' && stepsDone === 0) {
                         if (materialIndices.length < req.reqQty) alert(`ใบซ้ำที่ไม่ได้ล็อกมีไม่พอ (ต้องการ ${req.reqQty} ใบ)`);
                         else alert("Coins ไม่พอ");
                     }
@@ -773,14 +1033,14 @@
                 });
                 localCollection[mainIdx].level = (localCollection[mainIdx].level || 1) + 1;
                 totalCostPoints += req.cost;
+                stepsDone += 1;
                 upgraded = true;
-                if (type === 'LV') break;
             }
         } else if (type === 'STAR') {
             let reqQty = 1;
             let materialIndices = [];
             for (let i = 0; i < localCollection.length; i++) {
-                if (i !== mainIdx && localCollection[i].name === card.name && (localCollection[i].rarity || '').toUpperCase() === (card.rarity || '').toUpperCase() && !localCollection[i].isLocked && isHalloweenCard(localCollection[i]) === isHalloweenCard(card) && isPassCard(localCollection[i]) === isPassCard(card)) {
+                if (i !== mainIdx && isSameCardVariant(localCollection[i], card) && !localCollection[i].isLocked) {
                     materialIndices.push(i);
                     if (materialIndices.length >= reqQty) break;
                 }
@@ -797,6 +1057,7 @@
         }
 
         if (upgraded) {
+            selectedUpgradeSteps = 1;
             await saveStateToFirebase(localCollection);
             await updateDoc(userDocRef, { 
                 points: increment(-totalCostPoints),
@@ -810,7 +1071,7 @@
         if (card.isLocked) return alert("❌ ไม่สามารถขายได้เนื่องจากเปิดระบบล็อกการ์ดไว้!");
         if(!confirm(`ขายการ์ด ${card.name} หรือไม่?`)) return;
         let updated = [...userCards];
-        const idx = updated.findIndex(c => c.name === card.name && (c.rarity || '').toUpperCase() === (card.rarity || '').toUpperCase() && c.level === card.level && c.stars === card.stars && (c.awakening || 0) === (card.awakening || 0) && isHalloweenCard(c) === isHalloweenCard(card) && isPassCard(c) === isPassCard(card));
+        const idx = updated.findIndex(c => isSameCardVariant(c, card) && c.level === card.level && c.stars === card.stars && (c.awakening || 0) === (card.awakening || 0));
         if(idx > -1) {
             const gain = getDynamicSellValue(card);
             updated.splice(idx, 1);
@@ -827,7 +1088,7 @@
             const grouped = {};
             userCards.forEach(card => {
                 if (!card || !card.name) return;
-                const key = `${card.name}_${(card.rarity || 'C').toUpperCase()}_${isHalloweenCard(card) ? 'HW' : 'NORMAL'}_${isPassCard(card) ? 'PASS' : 'NORMAL'}`;
+                const key = `${card.name}_${(card.rarity || 'C').toUpperCase()}_${isHalloweenCard(card) ? 'HW' : (isChristmasCard(card) ? 'XMAS' : 'NORMAL')}_${isPassCard(card) ? 'PASS' : 'NORMAL'}`;
                 if (!grouped[key]) grouped[key] = [];
                 grouped[key].push(card);
             });
@@ -864,10 +1125,11 @@
         [
             { id: 'ALL', label: '🌐 ทั้งหมด' },
             { id: 'CARD', label: '🎴 การ์ด (CARD)' },
-            { id: 'HALLOWEEN', label: '🎃 HALLOWEEN', isSpecial: true }
+            { id: 'CHRISTMAS', label: '🎄 CHRISTMAS', isSpecial: true, btnClass: 'christmas-btn' },
+            { id: 'HALLOWEEN', label: '🎃 HALLOWEEN', isSpecial: true, btnClass: 'halloween-btn' }
         ].forEach(cat => {
             const btn = document.createElement("button");
-            btn.className = `filter-btn type-btn ${cat.isSpecial ? 'halloween-btn' : ''} ${cat.id === 'ALL' ? 'active' : ''}`;
+            btn.className = `filter-btn type-btn ${cat.btnClass || ''} ${cat.id === 'ALL' ? 'active' : ''}`;
             btn.innerText = cat.label;
             btn.onclick = () => {
                 currentCategoryFilter = cat.id;
