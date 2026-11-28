@@ -109,7 +109,7 @@
         }
 
         .profile-info-block { display: flex; flex-direction: column; gap: 4px; }
-        .profile-meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .profile-meta-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
         .profile-link { 
             text-decoration: none; display: flex; align-items: center; gap: 14px;
@@ -119,6 +119,12 @@
         }
         .profile-link:active { transform: scale(0.97); background: rgba(255, 200, 49, 0.05); }
         .nav-avatar { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #ffc831; background: #222; pointer-events: none; object-fit: cover; }
+        .nav-title-icon {
+            width: 20px; height: 20px; border-radius: 50%; object-fit: cover;
+            border: 1px solid #ffd166; background: #141414;
+            box-shadow: 0 0 8px rgba(255, 209, 102, 0.75);
+            pointer-events: none; flex-shrink: 0;
+        }
         
         .currency-display { display: flex; gap: 14px; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 4px; margin-top: 2px; pointer-events: none; }
         .point-text { color: #ffc831; font-weight: bold; }
@@ -452,7 +458,7 @@
         .nav-avatar.blue-luxury-frame { border: 2px solid #00e5ff !important; box-shadow: 0 0 12px rgba(0, 229, 255, 0.8); animation: bluePulse 2s infinite alternate; }
         @keyframes bluePulse { 0% { box-shadow: 0 0 8px rgba(0, 229, 255, 0.5); } 100% { box-shadow: 0 0 18px rgba(0, 229, 255, 0.9); } }
 
-        .nav-whale-title { background: linear-gradient(135deg, rgba(255, 200, 49, 0.2), rgba(255, 159, 0, 0.2)); border: 1px solid #ffc831; color: #ffc831; font-size: 0.65rem; padding: 1px 6px; border-radius: 4px; font-weight: bold; margin-left: 6px; display: inline-block; text-shadow: 0 0 4px rgba(255, 200, 49, 0.5); }
+        .nav-whale-title { background: linear-gradient(135deg, rgba(255, 200, 49, 0.2), rgba(255, 159, 0, 0.2)); border: 1px solid #ffc831; color: #ffc831; font-size: 0.65rem; padding: 1px 6px; border-radius: 4px; font-weight: bold; display: inline-block; text-shadow: 0 0 4px rgba(255, 200, 49, 0.5); }
         .nav-whale-title.christmas-badge {
             background: linear-gradient(135deg, rgba(214, 40, 57, 0.85), rgba(21, 128, 61, 0.85));
             border: 1px solid #ffd166;
@@ -767,6 +773,7 @@
                 <div class="profile-info-block">
                     <div class="profile-meta-row">
                         <span id="user-display" style="color: #fff; font-weight: 700; font-size: 0.95rem;"></span>
+                        <img src="" id="user-title-icon" class="nav-title-icon" alt="" style="display: none;">
                         <span id="user-title-display" class="nav-whale-title" style="display: none;"></span>
                     </div>
                     <div class="currency-display">
@@ -918,6 +925,13 @@
         "I'm ready for more fun!",
         "Bworf! Bork!"
     ];
+
+    const CHRISTMAS_TITLE_ICONS = {
+        "Nicely wrapped up for the Holidays!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/9/93/Bobette_Icon.png/revision/latest?cb=20261121065242",
+        "I decorated the cookie myself! Might be a little bitter haha...": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/a/ab/Ginger_Icon.png/revision/latest?cb=20261121104303",
+        "I'm ready for more fun!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/4/40/Rudie_Icon.png/revision/latest?cb=20261121000422",
+        "Bworf! Bork!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/0/0f/Coal_Icon.png/revision/latest?cb=20261121065334"
+    };
 
     window.isUserLoggedIn = false;
 
@@ -1321,8 +1335,10 @@
                     }
 
                     const titleDisplay = document.getElementById("user-title-display");
+                    const titleIconEl = document.getElementById("user-title-icon");
                     const profileLinkBox = document.getElementById("profile-container");
                     const isChristmasTitle = CHRISTMAS_TITLES.includes(data.currentTitle);
+                    const xmasIconUrl = CHRISTMAS_TITLE_ICONS[data.currentTitle] || "";
                     
                     if (titleDisplay) {
                         titleDisplay.classList.remove("christmas-badge");
@@ -1334,6 +1350,20 @@
                             }
                         } else {
                             titleDisplay.style.display = "none";
+                        }
+                    }
+
+                    if (titleIconEl) {
+                        if (xmasIconUrl) {
+                            titleIconEl.src = xmasIconUrl;
+                            titleIconEl.alt = data.currentTitle;
+                            titleIconEl.onerror = () => {
+                                titleIconEl.style.display = "none";
+                            };
+                            titleIconEl.style.display = "inline-block";
+                        } else {
+                            titleIconEl.removeAttribute("src");
+                            titleIconEl.style.display = "none";
                         }
                     }
 
