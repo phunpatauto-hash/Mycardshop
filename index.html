@@ -23,6 +23,65 @@
         .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s; font-size: 0.95rem; cursor: pointer; }
         .nav-links a:hover { color: #ffc831; }
 
+        .btn-event-nav {
+            background: linear-gradient(135deg, #e63946, #ff4d6d 55%, #ffb703);
+            color: #fff;
+            border: 1px solid rgba(255, 209, 102, 0.7);
+            padding: 6px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.2;
+            box-shadow: 0 0 14px rgba(230, 57, 70, 0.45);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-event-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255, 183, 3, 0.65);
+        }
+        .btn-event-nav-main {
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-event-nav-sub {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #fff3b0;
+            margin-top: 2px;
+        }
+        .btn-event-nav-timer {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.28);
+            padding: 1px 7px;
+            border-radius: 8px;
+            margin-top: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+        .banner-countdown-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 209, 102, 0.55);
+            color: #fff3b0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            width: fit-content;
+            z-index: 2;
+            font-variant-numeric: tabular-nums;
+        }
+
         .btn-mailbox {
             position: relative;
             background: rgba(255, 200, 49, 0.1);
@@ -346,9 +405,26 @@
         }
 
         .popup-header-info { display: flex; align-items: center; gap: 15px; text-align: left; margin-bottom: 20px; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); }
-        .popup-avatar { width: 75px; height: 75px; border-radius: 50%; border: 3px solid #ffc831; object-fit: cover; background: #222; }
+        .popup-avatar { width: 75px; height: 75px; border-radius: 50%; border: 3px solid #ffc831; object-fit: cover; background: #222; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .popup-avatar.title-showcase-active {
+            border-color: #ffd166;
+            box-shadow: 0 0 18px rgba(255, 209, 102, 0.85), 0 0 8px rgba(220, 38, 38, 0.65);
+            transform: scale(1.06);
+        }
         .popup-username { font-size: 1.3rem; font-weight: 700; color: #fff; margin: 0; }
-        .popup-max-rank { font-size: 0.85rem; color: #e63946; font-weight: bold; margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+        .popup-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+        .popup-title-badge {
+            font-size: 0.75rem; font-weight: bold; padding: 2px 8px; border-radius: 6px;
+            background: rgba(255, 200, 49, 0.16); border: 1px solid rgba(255, 200, 49, 0.45); color: #ffc831;
+        }
+        .popup-title-badge.christmas-badge {
+            background: linear-gradient(135deg, rgba(214, 40, 57, 0.85), rgba(21, 128, 61, 0.85));
+            border: 1px solid #ffd166; color: #fffdf7;
+        }
+        .popup-showcase-note {
+            font-size: 0.72rem; color: #ffd166; margin-top: 4px; font-weight: bold;
+        }
+        .popup-max-rank { font-size: 0.85rem; color: #e63946; font-weight: bold; margin-top: 5px; display: flex; align-items: center; gap: 5px; }
 
         .popup-section-title { font-size: 0.95rem; color: #ffc831; font-weight: bold; text-align: left; margin: 15px 0 8px 0; display: flex; align-items: center; gap: 6px; }
         
@@ -425,16 +501,33 @@
         .rank-1-card .podium-avatar { width: 80px; height: 80px; border-color: #ffd700; box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
         .podium-badge { font-size: 1.5rem; margin-bottom: 5px; }
         .podium-name { font-weight: bold; font-size: 1rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .lb-title-pill {
+            margin-top: 4px; font-size: 0.7rem; font-weight: bold; padding: 1px 7px; border-radius: 6px;
+            background: rgba(255, 200, 49, 0.14); border: 1px solid rgba(255, 200, 49, 0.35); color: #ffc831;
+            max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            display: inline-flex; align-items: center; gap: 4px; vertical-align: middle;
+        }
+        .lb-title-pill.christmas-badge {
+            background: linear-gradient(135deg, rgba(214, 40, 57, 0.85), rgba(21, 128, 61, 0.85));
+            border: 1px solid #ffd166; color: #fffdf7;
+        }
+        .lb-title-icon {
+            width: 16px; height: 16px; border-radius: 50%; object-fit: cover;
+            border: 1px solid #ffd166; background: #141414;
+            box-shadow: 0 0 6px rgba(255, 209, 102, 0.75);
+            flex-shrink: 0; pointer-events: none;
+        }
         .podium-score { font-weight: bold; font-size: 0.95rem; margin-top: 5px; }
 
         .leaderboard-list { display: flex; flex-direction: column; gap: 10px; min-height: 60px; }
         .leaderboard-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: rgba(255,255,255,0.02); border-radius: 16px; border: 1px solid rgba(255,255,255,0.03); transition: transform 0.2s, background-color 0.2s; cursor: pointer; }
         .leaderboard-item:hover { transform: scale(1.008); background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08); }
         .leaderboard-rank { font-size: 1.2rem; font-weight: bold; width: 40px; text-align: center; color: #a0aec0; }
-        .leaderboard-info { display: flex; align-items: center; gap: 15px; flex: 1; margin-left: 10px; }
-        .leaderboard-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.1); object-fit: cover; background: #222; }
-        .leaderboard-name { font-weight: bold; font-size: 1rem; color: #fff; }
-        .leaderboard-score { font-weight: bold; font-size: 1.1rem; text-align: right; }
+        .leaderboard-info { display: flex; align-items: center; gap: 15px; flex: 1; margin-left: 10px; min-width: 0; }
+        .leaderboard-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.1); object-fit: cover; background: #222; flex-shrink: 0; }
+        .leaderboard-name-group { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+        .leaderboard-name { font-weight: bold; font-size: 1rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .leaderboard-score { font-weight: bold; font-size: 1.1rem; text-align: right; flex-shrink: 0; }
         .score-points { color: #ffc831; }
         .score-diamonds { color: #00e5ff; }
         .score-cards { color: #ff477e; }
@@ -517,7 +610,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* --- ✨ เอฟเฟกต์สีรุ้งเคลื่อนไหวพิเศษสำหรับยศ ราชันย์ภูตผี👻 --- */
         .profile-link.ghost-king-party-bg {
             position: relative;
             overflow: hidden;
@@ -570,7 +662,6 @@
             100% { transform: rotate(30deg) translate(100%, 100%); }
         }
 
-        /* --- 🎄 เอฟเฟกต์คริสต์มาสสำหรับยศคริสต์มาสทั้ง 5 ยศ --- */
         .profile-link.christmas-glossy-bg {
             position: relative;
             overflow: hidden;
@@ -623,6 +714,7 @@
 
         <ul class="sidebar-menu">
             <li><a href="index.html"><i class="fas fa-home"></i> หน้าแรก</a></li>
+            <li><a href="javascript:void(0)" onclick="checkAuthAndNavigate('christmas_event_3.html')" style="color: #ff4d6d;"><i class="fas fa-holly-berry"></i> CHRISTMAS EVENT (29 พ.ย. 69 - 11 ม.ค. 70)</a></li>
             <li><a href="javascript:void(0)" onclick="checkAuthAndNavigate('collection.html')"><i class="fas fa-book-open"></i> สมุดสะสม</a></li>
             <li><a href="javascript:void(0)" onclick="checkAuthAndNavigate('bag.html')"><i class="fas fa-shopping-bag"></i> กระเป๋า</a></li>
             <li><a href="javascript:void(0)" onclick="checkAuthAndNavigate('crafting.html')" style="color: #ffc831;"><i class="fas fa-hammer"></i> ห้องคราฟต์</a></li>
@@ -711,6 +803,10 @@
                 <img src="" id="popup-user-avatar" class="popup-avatar">
                 <div>
                     <div id="popup-username" class="popup-username">กำลังโหลด...</div>
+                    <div id="popup-title-row" class="popup-title-row" style="display: none;">
+                        <span id="popup-user-title" class="popup-title-badge"></span>
+                    </div>
+                    <div id="popup-showcase-note" class="popup-showcase-note" style="display: none;"></div>
                     <div id="popup-max-rank" class="popup-max-rank">
                         <i class="fas fa-trophy"></i> อันดับสูงสุด: <span id="popup-txt-max-rank">ไม่มีข้อมูล</span>
                     </div>
@@ -758,6 +854,11 @@
         <div class="nav-left">
             <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
             <div class="logo">Mycard</div>
+            <button class="btn-event-nav" onclick="checkAuthAndNavigate('christmas_event_3.html')">
+                <span class="btn-event-nav-main"><i class="fas fa-holly-berry"></i> ไปหน้าอีเวนต์คริสต์มาส</span>
+                <span class="btn-event-nav-sub">29 พ.ย. 2026 - 11 ม.ค. 2027</span>
+                <span class="btn-event-nav-timer" id="nav-event-countdown"><i class="far fa-clock"></i> กำลังคำนวณ...</span>
+            </button>
         </div>
 
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -802,6 +903,17 @@
         </div>
 
         <div class="banner-grid">
+            <div class="category-title">
+                <i class="fas fa-holly-berry"></i> กิจกรรมอีเวนต์พิเศษ
+            </div>
+
+            <div class="modern-banner" style="background: linear-gradient(135deg, #b91c1c, #15803d 55%, #b45309); color: white; grid-column: span 2; border: 1.5px solid #ffd166;" onclick="checkAuthAndNavigate('christmas_event.html')">
+                <h3>🎄 CHRISTMAS EVENT</h3>
+                <p>ระยะเวลากิจกรรม: 29 พฤศจิกายน 2026 - 11 มกราคม 2027</p>
+                <span class="banner-countdown-pill" id="banner-event-countdown"><i class="far fa-clock"></i> เหลือเวลา: กำลังคำนวณ...</span>
+                <i class="fas fa-holly-berry main-icon"></i>
+            </div>
+
             <div class="category-title">
                 <i class="fas fa-swords"></i> อารีน่า
             </div>
@@ -900,6 +1012,46 @@
         </section>
     </main>
 
+<script>
+    (function initChristmasCountdown() {
+        const EVENT_END_TIMESTAMP = new Date("2027-01-11T23:59:59+07:00").getTime();
+        const navTimerEl = document.getElementById("nav-event-countdown");
+        const bannerTimerEl = document.getElementById("banner-event-countdown");
+
+        function pad2(num) {
+            return String(num).padStart(2, "0");
+        }
+
+        function updateCountdown() {
+            const diffMs = EVENT_END_TIMESTAMP - Date.now();
+            if (diffMs <= 0) {
+                if (navTimerEl) navTimerEl.innerHTML = `<i class="fas fa-flag-checkered"></i> สิ้นสุดกิจกรรมแล้ว`;
+                if (bannerTimerEl) bannerTimerEl.innerHTML = `<i class="fas fa-flag-checkered"></i> กิจกรรมสิ้นสุดลงแล้ว`;
+                return;
+            }
+
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            const compactText = `เหลือ ${days}วัน ${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+            const fullText = `เหลือเวลาอีก ${days} วัน ${pad2(hours)} ชม. ${pad2(minutes)} นาที ${pad2(seconds)} วิ`;
+
+            if (navTimerEl) {
+                navTimerEl.innerHTML = `<i class="far fa-clock"></i> ${compactText}`;
+            }
+            if (bannerTimerEl) {
+                bannerTimerEl.innerHTML = `<i class="far fa-clock"></i> ${fullText}`;
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    })();
+</script>
+
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -932,6 +1084,29 @@
         "I'm ready for more fun!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/4/40/Rudie_Icon.png/revision/latest?cb=20261121000422",
         "Bworf! Bork!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/0/0f/Coal_Icon.png/revision/latest?cb=20261121065334"
     };
+
+    function getTitleIconHtml(title) {
+        const iconUrl = CHRISTMAS_TITLE_ICONS[title];
+        if (!iconUrl) return "";
+        const safeTitle = String(title).replace(/"/g, "&quot;");
+        return `<img src="${iconUrl}" class="lb-title-icon" alt="${safeTitle}" onerror="this.style.display='none'">`;
+    }
+
+    let titleShowcaseTimer = null;
+
+    function clearTitleShowcaseTimer() {
+        if (titleShowcaseTimer) {
+            clearTimeout(titleShowcaseTimer);
+            titleShowcaseTimer = null;
+        }
+        const popupAvatar = document.getElementById("popup-user-avatar");
+        const showcaseNote = document.getElementById("popup-showcase-note");
+        if (popupAvatar) popupAvatar.classList.remove("title-showcase-active");
+        if (showcaseNote) {
+            showcaseNote.style.display = "none";
+            showcaseNote.innerText = "";
+        }
+    }
 
     window.isUserLoggedIn = false;
 
@@ -992,6 +1167,7 @@
     };
 
     window.closeProfileModal = () => {
+        clearTitleShowcaseTimer();
         profileModal.style.display = "none";
     };
 
@@ -1367,7 +1543,6 @@
                         }
                     }
 
-                    /* --- ✨ ตรวจสอบเงื่อนไขยศพิเศษ (รองรับยศ ราชันย์ภูตผี👻 และยศคริสต์มาสทั้ง 5 ยศ) --- */
                     if (profileLinkBox) {
                         profileLinkBox.classList.remove("rainbow-500lvl-bg", "pumpkin-rich-bg", "ghost-king-party-bg", "halloween-glossy-bg", "christmas-glossy-bg");
 
@@ -1430,8 +1605,29 @@
     const leaderboardContainer = document.getElementById("leaderboard-container");
 
     function openUserProfileModal(player) {
-        document.getElementById("popup-user-avatar").src = player.avatar;
+        clearTitleShowcaseTimer();
+
+        const popupAvatar = document.getElementById("popup-user-avatar");
+        const titleRow = document.getElementById("popup-title-row");
+        const titleBadge = document.getElementById("popup-user-title");
+
+        popupAvatar.onerror = () => {
+            popupAvatar.src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(player.username || "fallback")}`;
+        };
+        popupAvatar.src = player.avatar;
+
         document.getElementById("popup-username").innerText = player.username;
+
+        if (player.currentTitle && player.currentTitle !== "none") {
+            titleRow.style.display = "flex";
+            titleBadge.innerText = player.currentTitle;
+            titleBadge.classList.toggle("christmas-badge", CHRISTMAS_TITLES.includes(player.currentTitle));
+        } else {
+            titleRow.style.display = "none";
+            titleBadge.innerText = "";
+            titleBadge.classList.remove("christmas-badge");
+        }
+
         document.getElementById("popup-user-points").innerText = "🪙 " + formatCompactNumber(player.points);
         document.getElementById("popup-user-diamonds").innerText = "💎 " + formatCompactNumber(player.diamonds);
         document.getElementById("popup-user-ticket-normal").innerText = "🎫 " + formatCompactNumber(player.normal_tickets);
@@ -1454,6 +1650,18 @@
             document.getElementById("popup-card-stat").innerText = "ATK: -- / DEF: --";
         }
 
+        const xmasTitleIcon = CHRISTMAS_TITLE_ICONS[player.currentTitle];
+        if (xmasTitleIcon) {
+            popupAvatar.classList.add("title-showcase-active");
+            popupAvatar.src = xmasTitleIcon;
+
+            titleShowcaseTimer = setTimeout(() => {
+                popupAvatar.classList.remove("title-showcase-active");
+                popupAvatar.src = player.avatar;
+                titleShowcaseTimer = null;
+            }, 5000);
+        }
+
         profileModal.style.display = "flex";
     }
 
@@ -1468,6 +1676,7 @@
                 
                 players.push({
                     username: data.username || "ผู้เล่นไม่ประสงค์ออกนาม",
+                    currentTitle: data.currentTitle || "none",
                     points: data.points || 0,
                     diamonds: data.diamonds || 0,
                     normal_tickets: data.normal_tickets || 0,
@@ -1522,6 +1731,13 @@
                     scoreClass = "score-cards";
                 }
 
+                const hasTitle = player.currentTitle && player.currentTitle !== "none";
+                const isXmasTitle = CHRISTMAS_TITLES.includes(player.currentTitle);
+                const titleIconHtml = hasTitle ? getTitleIconHtml(player.currentTitle) : "";
+                const titleHtml = hasTitle
+                    ? `<span class="lb-title-pill ${isXmasTitle ? 'christmas-badge' : ''}">${titleIconHtml}<span>${player.currentTitle}</span></span>`
+                    : "";
+
                 if (currentRank <= 3) {
                     const podiumCard = document.createElement("div");
                     const rankClass = `rank-${currentRank}-card`;
@@ -1532,6 +1748,7 @@
                         <div class="podium-badge">${badgeIcon}</div>
                         <img src="${player.avatar}" class="podium-avatar" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=fallback'">
                         <div class="podium-name">${player.username}</div>
+                        ${titleHtml}
                         <div class="podium-score ${scoreClass}">${scoreText}</div>
                     `;
 
@@ -1545,7 +1762,10 @@
                         <span class="leaderboard-rank">${currentRank}</span>
                         <div class="leaderboard-info">
                             <img src="${player.avatar}" class="leaderboard-avatar" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=fallback'">
-                            <span class="leaderboard-name">${player.username}</span>
+                            <div class="leaderboard-name-group">
+                                <span class="leaderboard-name">${player.username}</span>
+                                ${titleHtml}
+                            </div>
                         </div>
                         <span class="leaderboard-score ${scoreClass}">${scoreText}</span>
                     `;
