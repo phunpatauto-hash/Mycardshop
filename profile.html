@@ -39,19 +39,24 @@
         }
         .back-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px rgba(255,200,49,0.3); }
 
-        /* --- Hero Profile Section --- */
+        /* --- Hero Profile Section (ใส่พื้นหลังปรับแต่งได้เฉพาะในกรอบนี้) --- */
         .hero-section {
             display: grid; grid-template-columns: 280px 1fr 220px; gap: 30px;
-            background: rgba(27, 41, 46, 0.877);
+            background-color: rgba(27, 41, 46, 0.877);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             border: 1px solid var(--glass-border);
             padding: 40px; border-radius: 35px; backdrop-filter: blur(20px);
             margin-bottom: 40px; position: relative; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
         }
 
         .hero-section::before {
             content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
             background: var(--theme-glow);
             animation: rotate 10s linear infinite; pointer-events: none;
+            z-index: 1;
         }
 
         @keyframes rotate { 100% { transform: rotate(360deg); } }
@@ -90,12 +95,23 @@
         .level-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffc831, #00e5ff); border-radius: 10px; box-shadow: 0 0 10px rgba(0,229,255,0.5); }
 
         .whale-title-banner {
-            display: inline-flex; align-items: center; gap: 6px;
+            display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
             background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
             border: 1px solid rgba(255, 215, 0, 0.5); color: #ffd700;
-            padding: 5px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: bold; margin-top: 10px;
+            padding: 6px 16px; border-radius: 50px; font-size: 0.88rem; font-weight: bold; margin-top: 10px;
+            max-width: 100%;
             box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
             animation: titlePulse 2s infinite alternate;
+        }
+        #whale-title-text {
+            display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .title-icon-img {
+            width: 20px; height: 20px; border-radius: 50%; object-fit: cover;
+            display: inline-block; vertical-align: middle; flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            background: rgba(0, 0, 0, 0.35);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
         }
         .whale-title-banner.rank-pro { background: linear-gradient(135deg, rgba(255, 0, 255, 0.2) 0%, rgba(255, 51, 51, 0.2) 100%); border: 1px solid rgba(255, 0, 255, 0.5); color: #ff00ff; box-shadow: 0 0 15px rgba(255, 0, 255, 0.4); text-shadow: 0 0 5px rgba(255, 0, 255, 0.6); }
         .whale-title-banner.rank-master { background: linear-gradient(135deg, rgba(255, 200, 49, 0.2) 0%, rgba(255, 144, 0, 0.2) 100%); border: 1px solid rgba(255, 144, 0, 0.5); color: #ff9000; box-shadow: 0 0 15px rgba(255, 144, 0, 0.4); text-shadow: 0 0 5px rgba(255, 144, 0, 0.6); }
@@ -137,6 +153,27 @@
             box-shadow: 0 0 25px rgba(255, 215, 0, 0.85); text-shadow: 0 0 8px #ff007f, 0 0 12px #ffd700;
         }
 
+        .whale-title-banner.rank-christmas-time {
+            background: linear-gradient(135deg, rgba(214, 40, 57, 0.65) 0%, rgba(21, 128, 61, 0.65) 52%, rgba(255, 200, 49, 0.55) 100%);
+            border: 2px solid #ffd166; color: #fffdf7; font-weight: 900;
+            box-shadow: 0 0 26px rgba(214, 40, 57, 0.85), 0 0 16px rgba(34, 197, 94, 0.75);
+            text-shadow: 0 1px 3px rgba(10, 25, 18, 0.9), 0 0 12px rgba(255, 209, 102, 0.85);
+            animation: xmasHollyGlow 2.2s ease-in-out infinite alternate;
+        }
+
+        .whale-title-banner.rank-xmas-card-hero {
+            background: linear-gradient(135deg, rgba(22, 101, 52, 0.62) 0%, rgba(185, 28, 28, 0.62) 55%, rgba(250, 204, 21, 0.48) 100%);
+            border: 2px solid #fde68a; color: #ffffff; font-weight: 900;
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.72), 0 0 14px rgba(239, 68, 68, 0.65);
+            text-shadow: 0 1px 3px rgba(9, 26, 17, 0.92), 0 0 10px rgba(254, 240, 138, 0.75);
+            animation: xmasHollyGlow 2.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes xmasHollyGlow {
+            0% { transform: scale(1); filter: brightness(1); }
+            100% { transform: scale(1.025); filter: brightness(1.08); }
+        }
+
         .whale-title-banner.rank-halloween-time {
             background: linear-gradient(135deg, rgba(255, 107, 0, 0.4) 0%, rgba(138, 43, 226, 0.45) 50%, rgba(255, 140, 0, 0.4) 100%);
             border: 2px solid #ff6b00; color: #ffeb3b; font-weight: 900;
@@ -169,7 +206,6 @@
             animation: titlePulse 1.2s infinite alternate;
         }
 
-        /* 🎃 สไตล์เอฟเฟกต์เฉพาะตัวสำหรับยศ "500 Lv พี่ยังไหว" */
         .whale-title-banner.rank-boss-lvl-500 {
             background: linear-gradient(270deg, #ff0055, #ff6b00, #a855f7, #00e5ff, #ff0055);
             background-size: 400% 400%;
@@ -244,7 +280,8 @@
 <div class="container" id="main-content">
     <header class="nav-header">
         <a href="index.html" class="back-btn"><i class="fas fa-chevron-left"></i> หน้าหลัก</a>
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button onclick="openBackgroundSettingsModal()" class="back-btn" style="color: #ff9000; border-color: rgba(255,144,0,0.3);" title="ปรับแต่งพื้นหลังกรอบโปรไฟล์"><i class="fas fa-image"></i> พื้นหลังกรอบ</button>
             <button onclick="openAccountSettingsModal()" class="back-btn" style="color: var(--accent); border-color: rgba(0,229,255,0.3);" title="ตั้งค่าบัญชี & รหัสผ่าน"><i class="fas fa-user-cog"></i> ตั้งค่าไอดี/รหัสผ่าน</button>
             <button onclick="logout()" class="back-btn" style="color: #ff5e5e; border-color: rgba(255,94,94,0.2);" title="ออกจากระบบ"><i class="fas fa-sign-out-alt"></i></button>
         </div>
@@ -330,6 +367,52 @@
     let globalUserData = {};
     let previousPlayerLevel = null;
 
+    // กำหนดลิงก์รูปภาพไอคอนของแต่ละยศแยกกันได้เลย (เปลี่ยน URL ของแต่ละยศตามต้องการ)
+    const TITLE_ICON_URLS = {
+        "Nicely wrapped up for the Holidays!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/9/93/Bobette_Icon.png/revision/latest?cb=20261121065242",
+        "I decorated the cookie myself! Might be a little bitter haha...": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/a/ab/Ginger_Icon.png/revision/latest?cb=20261121104303",
+        "I'm ready for more fun!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/4/40/Rudie_Icon.png/revision/latest?cb=20261121000422",
+        "Bworf! Bork!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/0/0f/Coal_Icon.png/revision/latest?cb=20261121065334"
+    };
+
+    function escapeHtml(str) {
+        return String(str || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getTitleIconHTML(titleName, extraClass = "") {
+        const iconUrl = (TITLE_ICON_URLS[titleName] || "").trim();
+        if (!iconUrl) return "";
+        const safeAlt = escapeHtml(titleName);
+        return `<img src="${iconUrl}" alt="${safeAlt}" class="title-icon-img ${extraClass}" onerror="this.style.display='none'">`;
+    }
+
+    const XMAS_CARD_TITLES = [
+        {
+            id: "bobette",
+            title: "Nicely wrapped up for the Holidays!",
+            cardName: "Bobette Carolynne Cookie",
+            desc: "ทำเควสของ Bobette Carolynne Cookie ครบ 4 เควส แล้วกดรับยศที่หน้า christmas event"
+        },
+        {
+            id: "ginger",
+            title: "I decorated the cookie myself! Might be a little bitter haha...",
+            cardName: "Ginger Cookie",
+            desc: "ทำเควสของ Ginger Cookie ครบ 4 เควส แล้วกดรับยศที่หน้า christmas event"
+        },
+        {
+            id: "rudie",
+            title: "I'm ready for more fun!",
+            cardName: "Rudie Cookie",
+            desc: "ทำเควสของ Rudie Cookie ครบ 4 เควส แล้วกดรับยศที่หน้า christmas event"
+        },
+        {
+            id: "coal",
+            title: "Bworf! Bork!",
+            cardName: "Coal Cookie",
+            desc: "ทำเควสของ Coal Cookie ครบ 4 เควส แล้วกดรับยศที่หน้า christmas event"
+        }
+    ];
+
     const rarityOrder = { 
         'SECRET': 15, 'P': 14, 'USEC': 13, 'EXR': 12, 'CBR': 11, 
         'SEC': 10, 'SUR': 9, 'SSR': 8, 'PR': 7, 'UR': 6, 
@@ -400,6 +483,20 @@
         return lv * 120;
     }
 
+    function isXmasCardTitleUnlocked(item, userData) {
+        const unlockedTitles = Array.isArray(userData?.titles)
+            ? userData.titles
+            : (Array.isArray(userData?.unlockedTitles) ? userData.unlockedTitles : []);
+        const claimedCardIds = Array.isArray(userData?.xmasClaimedCardTitles)
+            ? userData.xmasClaimedCardTitles
+            : [];
+        return (
+            unlockedTitles.includes(item.title) ||
+            claimedCardIds.includes(item.id) ||
+            userData?.currentTitle === item.title
+        );
+    }
+
     function sanitizeUserData(rawData) {
         return {
             username: rawData?.username || "COLLECTOR",
@@ -409,6 +506,7 @@
             points: Number(rawData?.points) || 0,
             collection: Array.isArray(rawData?.collection) ? rawData.collection : [],
             titles: Array.isArray(rawData?.titles) ? rawData.titles : [],
+            xmasClaimedCardTitles: Array.isArray(rawData?.xmasClaimedCardTitles) ? rawData.xmasClaimedCardTitles : [],
             claimedLevelRewards: Array.isArray(rawData?.claimedLevelRewards) ? rawData.claimedLevelRewards : [],
             currentTitle: rawData?.currentTitle || "none",
             auctionWins: Number(rawData?.auctionWins || rawData?.auction_wins) || 0,
@@ -416,7 +514,9 @@
             featuredCard: rawData?.featuredCard || null,
             cards_inventory: rawData?.cards_inventory || {},
             inventory_materials: rawData?.inventory_materials || {},
-            diamondRainPlays: Number(rawData?.diamondRainPlays) || 0
+            diamondRainPlays: Number(rawData?.diamondRainPlays) || 0,
+            customBackground: rawData?.customBackground || '',
+            backgroundSize: rawData?.backgroundSize || 'cover'
         };
     }
 
@@ -448,6 +548,7 @@
                     updateUI(userData);
                     updateProfileUI(userData);
                     updatePlayerLevelUI(userData);
+                    applyUserBackground(userData);
                     hideLoader();
                 }
             });
@@ -457,6 +558,116 @@
             window.location.href = "login.html";
         }
     });
+
+    function applyUserBackground(userData) {
+        const heroSection = document.getElementById("hero-profile-card");
+        if (userData.customBackground) {
+            heroSection.style.backgroundImage = `url('${userData.customBackground}')`;
+            heroSection.style.backgroundSize = userData.backgroundSize || 'cover';
+        } else {
+            heroSection.style.backgroundImage = `none`;
+            heroSection.style.backgroundColor = `rgba(27, 41, 46, 0.877)`;
+        }
+    }
+
+    window.openBackgroundSettingsModal = () => {
+        const currentBg = globalUserData.customBackground || '';
+        const currentBgSize = globalUserData.backgroundSize || 'cover';
+
+        Swal.fire({
+            title: '🖼️ ปรับแต่งพื้นหลังกรอบโปรไฟล์',
+            html: `
+                <div style="text-align: left; display: flex; flex-direction: column; gap: 14px; color: #fff;">
+                    <div>
+                        <label style="font-size: 0.85rem; color: #ffc831; font-weight: bold;">เลือกไฟล์รูปภาพพื้นหลัง:</label>
+                        <input type="file" id="bg-file-input" accept="image/*" style="width: 100%; margin-top: 6px; padding: 8px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff;" />
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; color: #00e5ff; font-weight: bold;">หรือใส่ลิงก์รูปภาพ (Image URL):</label>
+                        <input type="text" id="bg-url-input" value="${currentBg.startsWith('data:') ? '' : currentBg}" placeholder="https://example.com/image.jpg" style="width: 100%; padding: 10px; margin-top: 6px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-family: 'Kanit';" />
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; color: #aaa; font-weight: bold;">📏 ขนาดและการแสดงผลรูปภาพ (Background Size):</label>
+                        <select id="bg-size-select" style="width: 100%; padding: 10px; margin-top: 6px; background: #1a1a1c; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-family: 'Kanit';">
+                            <option value="cover" ${currentBgSize === 'cover' ? 'selected' : ''}>เต็มกรอบ (Cover - แนะนำ)</option>
+                            <option value="contain" ${currentBgSize === 'contain' ? 'selected' : ''}>พอดีกรอบ (Contain)</option>
+                            <option value="auto" ${currentBgSize === 'auto' ? 'selected' : ''}>ขนาดปกติ (Auto)</option>
+                            <option value="repeat" ${currentBgSize === 'repeat' ? 'selected' : ''}>ทำซ้ำกระเบื้อง (Repeat Tile)</option>
+                        </select>
+                    </div>
+                </div>
+            `,
+            showCancelButton: true,
+            showDenyButton: true,
+            confirmButtonText: '💾 บันทึกพื้นหลัง',
+            denyButtonText: '🗑️ รีเซ็ตเป็นค่าเริ่มต้น',
+            cancelButtonText: 'ยกเลิก',
+            background: '#18181b',
+            color: '#fff',
+            confirmButtonColor: '#ffc831',
+            denyButtonColor: '#ef4444',
+            cancelButtonColor: '#4b5563',
+            preConfirm: async () => {
+                const urlInput = document.getElementById('bg-url-input').value.trim();
+                const sizeSelect = document.getElementById('bg-size-select').value;
+                const fileInput = document.getElementById('bg-file-input').files[0];
+
+                let finalBg = urlInput;
+
+                if (fileInput) {
+                    if (fileInput.size > 1000000) {
+                        Swal.showValidationMessage('ขนาดไฟล์ภาพต้องไม่เกิน 1MB');
+                        return false;
+                    }
+                    const base64 = await new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = (e) => resolve(e.target.result);
+                        reader.readAsDataURL(fileInput);
+                    });
+                    finalBg = base64;
+                }
+
+                return { customBackground: finalBg, backgroundSize: sizeSelect };
+            }
+        }).then(async (result) => {
+            if (result.isConfirmed && result.value) {
+                try {
+                    await updateDoc(doc(db, "users", userUID), {
+                        customBackground: result.value.customBackground,
+                        backgroundSize: result.value.backgroundSize
+                    });
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'บันทึกพื้นหลังกรอบโปรไฟล์สำเร็จ!',
+                        timer: 1200,
+                        showConfirmButton: false,
+                        background: '#18181b',
+                        color: '#fff'
+                    });
+                } catch (err) {
+                    console.error(err);
+                    Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถบันทึกพื้นหลังได้', 'error');
+                }
+            } else if (result.isDenied) {
+                try {
+                    await updateDoc(doc(db, "users", userUID), {
+                        customBackground: '',
+                        backgroundSize: 'cover'
+                    });
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'รีเซ็ตพื้นหลังกรอบเป็นค่าเริ่มต้นแล้ว',
+                        timer: 1200,
+                        showConfirmButton: false,
+                        background: '#18181b',
+                        color: '#fff'
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        });
+    };
 
     async function uploadImage(e) {
         const file = e.target.files[0];
@@ -810,133 +1021,146 @@
         });
     };
 
+    function buildTitleCategories(userData) {
+        const unlockedTitles = Array.isArray(userData.titles)
+            ? userData.titles
+            : (Array.isArray(userData.unlockedTitles) ? userData.unlockedTitles : []);
+        const isWhale = (userData.title_prefix === "ผู้ใหญ่ใจบุญ" || userData.bought_daddy_pack === true);
+
+        const isWinnerChampion = unlockedTitles.includes("นักสู้ผู้ไม่ย่อท้อ") || 
+            (userData.grandArenaPassUnlocked === true);
+
+        const lastSeasonStr = (userData.lastSeasonRank || "").toUpperCase();
+
+        const isWarConqueror = unlockedTitles.includes("ผู้พิชิตศึกสงคราม") ||
+            lastSeasonStr.includes("MASTER 1");
+
+        const isSupremeGuardian = unlockedTitles.includes("ผู้พิทักษ์อารีน่าแห่งนี้") ||
+            lastSeasonStr.includes("SUPREME MASTER PRO");
+
+        const diamondRainPlaysCount = parseInt(userData.diamondRainPlays) || 0;
+        const isPartyDiamonds = unlockedTitles.includes("DIAMONDS") || 
+            unlockedTitles.includes("ปาร์ตีDIAMONDS") || 
+            diamondRainPlaysCount >= 5;
+
+        const auctionWinsCount = parseInt(userData.auctionWins || userData.auction_wins || 0);
+        const isAuctionStarter = unlockedTitles.includes("นักประมูลเริ่ม") || auctionWinsCount >= 5;
+        const isAuctionPro = unlockedTitles.includes("นักประมูลชำนาญ") || auctionWinsCount >= 15;
+        const isAuctionGod = unlockedTitles.includes("นักประมูลผู้ชนะตลอดกาล") || auctionWinsCount >= 20;
+
+        const isChristmasTime = unlockedTitles.includes("CHRISTMAS is Time");
+
+        const xmasCardEntries = XMAS_CARD_TITLES.map(item => ({
+            id: item.title,
+            name: item.title,
+            isUnlocked: isXmasCardTitleUnlocked(item, userData),
+            desc: item.desc
+        }));
+
+        const isHalloweenTime = unlockedTitles.includes("Halloween is Time 🎃") || 
+            (userData.halloweenTitleUnlocked === true);
+
+        const isHappyHalloween = unlockedTitles.includes("happy HALLOWEEN 🎃") || 
+            (userData.happyHalloweenUnlocked === true);
+
+        const isGhostKingParty = unlockedTitles.includes("ราชันย์ภูตผี👻") || 
+            unlockedTitles.includes("ปาร์ตี้ราชันย์ภูตผี👻") || 
+            (userData.currentTitle === "ราชันย์ภูตผี👻") || 
+            (userData.currentTitle === "ปาร์ตี้ราชันย์ภูตผี👻");
+
+        const isPumpkinKingRich = unlockedTitles.includes("เศรษฐีฟักทอง🎃") || 
+            (userData.currentTitle === "เศรษฐีฟักทอง🎃");
+
+        const isBossLv500 = unlockedTitles.includes("500 Lv พี่ยังไหว") || (userData.currentTitle === "500 Lv พี่ยังไหว");
+
+        return [
+            {
+                catName: "🎃 หมวดกิจกรรม & พิเศษ (Event & Special)",
+                titles: [
+                    { id: 'none', name: '❌ ไม่แสดงฉายา', isUnlocked: true, desc: 'ปิดการแสดงผลฉายาบนหน้าโปรไฟล์ของคุณ' },
+                    {
+                        id: 'CHRISTMAS is Time',
+                        name: 'CHRISTMAS is Time',
+                        isUnlocked: isChristmasTime,
+                        desc: 'สะสมการ์ดระดับ P CHRISTMAS ครบ 4 ใบ และกดรับยศที่หน้า christmas_event.html (หมดเขต 10 ม.ค. 2027)'
+                    },
+                    ...xmasCardEntries,
+                    { 
+                        id: '500 Lv พี่ยังไหว', 
+                        name: '500 Lv พี่ยังไหว', 
+                        isUnlocked: isBossLv500, 
+                        desc: 'ต่อสู้กับบอส ราชันย์ภูตผี (Halloween Boss) ให้ถึง LV 500',
+                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
+                    },
+                    { 
+                        id: 'เศรษฐีฟักทอง🎃', 
+                        name: 'เศรษฐีฟักทอง🎃', 
+                        isUnlocked: isPumpkinKingRich, 
+                        desc: 'รับได้จากรางวัลอันดับปาร์ตี้ Coin (บอสฟักทอง) ในกิจกรรม Halloween Arena',
+                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
+                    },
+                    { 
+                        id: 'ราชันย์ภูตผี👻', 
+                        name: 'ราชันย์ภูตผี👻', 
+                        isUnlocked: isGhostKingParty, 
+                        desc: 'รับได้จากรางวัลอันดับตีบอสราชันย์ภูตผีในกิจกรรม halloween event',
+                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
+                    },
+                    { 
+                        id: 'happy HALLOWEEN 🎃', 
+                        name: 'happy HALLOWEEN 🎃', 
+                        isUnlocked: isHappyHalloween, 
+                        desc: 'รับได้จากหน้าอีเว้นท์ halloween_event ในวันที่ 31 ตุลาคม เท่านั้น!',
+                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%A2%E0%B8%A8%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A8.png' 
+                    },
+                    { 
+                        id: 'Halloween is Time 🎃', 
+                        name: 'Halloween is Time 🎃', 
+                        isUnlocked: isHalloweenTime, 
+                        desc: 'สามารถรับได้จาก halloween_event ในราคา 20B HALLOWEEN Coin',
+                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%A2%E0%B8%A8.png' 
+                    },
+                    { id: 'DIAMONDS', name: 'DIAMONDS', isUnlocked: isPartyDiamonds, desc: `เล่นกิจกรรมฝนเพชรหน้า Banner Selection ครบ 5 ครั้ง (ปัจจุบัน: ${diamondRainPlaysCount}/5 ครั้ง)` },
+                    { id: 'ผู้ใหญ่ใจบุญ', name: 'ผู้ใหญ่ใจบุญ', isUnlocked: isWhale || unlockedTitles.includes("ผู้ใหญ่ใจบุญ"), desc: 'ปลดล็อกจากแพ็กเกจผู้ใหญ่ใจบุญ' }
+                ]
+            },
+            {
+                catName: "🏆 หมวดอารีน่า & การแข่งขัน (Arena & Combat)",
+                titles: [
+                    { id: 'ผู้พิทักษ์อารีน่าแห่งนี้', name: 'ผู้พิทักษ์อารีน่าแห่งนี้', isUnlocked: isSupremeGuardian, desc: 'มอบให้รางวัลหลังสรุปซีซั่นสำหรับผู้ที่อยู่แรงค์ Supreme MASTER PRO!! เท่านั้น' },
+                    { id: 'ผู้พิชิตศึกสงคราม', name: 'ผู้พิชิตศึกสงคราม', isUnlocked: isWarConqueror, desc: 'มอบให้รางวัลหลังสรุปซีซั่นสำหรับผู้ที่อยู่แรงค์ MASTER 1 เท่านั้น' },
+                    { id: 'นักสู้ผู้ไม่ย่อท้อ', name: 'นักสู้ผู้ไม่ย่อท้อ', isUnlocked: isWinnerChampion, desc: 'ปลดล็อกจากรางวัล Grand Arena Pass' }
+                ]
+            },
+            {
+                catName: "💰 หมวดประมูลสินค้า (Auction)",
+                titles: [
+                    { id: 'นักประมูลผู้ชนะตลอดกาล', name: 'นักประมูลผู้ชนะตลอดกาล', isUnlocked: isAuctionGod, desc: `ประมูลชนะครบ 20 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/20 ครั้ง)` },
+                    { id: 'นักประมูลชำนาญ', name: 'นักประมูลชำนาญ', isUnlocked: isAuctionPro, desc: `ประมูลชนะครบ 15 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/15 ครั้ง)` },
+                    { id: 'นักประมูลเริ่ม', name: 'นักประมูลเริ่ม', isUnlocked: isAuctionStarter, desc: `ประมูลชนะครบ 5 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/5 ครั้ง)` }
+                ]
+            },
+            {
+                catName: "⭐ หมวดเลเวลผู้เล่น (Level Progress)",
+                titles: [
+                    { id: 'นักเดินทางเลเวลขั้นสุดยอด', name: 'นักเดินทางเลเวลขั้นสุดยอด', isUnlocked: unlockedTitles.includes("นักเดินทางเลเวลขั้นสุดยอด"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 50)' },
+                    { id: 'ผู้เดินทางเลเวลชำนาน', name: 'ผู้เดินทางเลเวลชำนาน', isUnlocked: unlockedTitles.includes("ผู้เดินทางเลเวลชำนาน"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 40)' },
+                    { id: 'นักเดินทางเลเวล', name: 'นักเดินทางเลเวล', isUnlocked: unlockedTitles.includes("นักเดินทางเลเวล"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 20)' }
+                ]
+            }
+        ];
+    }
+
     window.openTitleSelector = async () => {
         if (!userUID) return;
         
         try {
             const userSnap = await getDoc(doc(db, "users", userUID));
             if (!userSnap.exists()) return;
-            const userData = userSnap.data();
+            const userData = sanitizeUserData(userSnap.data());
+            globalUserData = userData;
 
-            const unlockedTitles = Array.isArray(userData.titles) ? userData.titles : (Array.isArray(userData.unlockedTitles) ? userData.unlockedTitles : []);
-            const isWhale = (userData.title_prefix === "ผู้ใหญ่ใจบุญ" || userData.bought_daddy_pack === true);
-
-            const isWinnerChampion = unlockedTitles.includes("นักสู้ผู้ไม่ย่อท้อ") || 
-                (userData.grandArenaPassUnlocked === true);
-
-            const lastSeasonStr = (userData.lastSeasonRank || "").toUpperCase();
-
-            const isWarConqueror = unlockedTitles.includes("ผู้พิชิตศึกสงคราม") ||
-                lastSeasonStr.includes("MASTER 1");
-
-            const isSupremeGuardian = unlockedTitles.includes("ผู้พิทักษ์อารีน่าแห่งนี้") ||
-                lastSeasonStr.includes("SUPREME MASTER PRO");
-
-            const diamondRainPlaysCount = parseInt(userData.diamondRainPlays) || 0;
-            const isPartyDiamonds = unlockedTitles.includes("DIAMONDS") || 
-                unlockedTitles.includes("ปาร์ตีDIAMONDS") || 
-                diamondRainPlaysCount >= 5;
-
-            const auctionWinsCount = parseInt(userData.auctionWins || userData.auction_wins || 0);
-            const isAuctionStarter = unlockedTitles.includes("นักประมูลเริ่ม") || auctionWinsCount >= 5;
-            const isAuctionPro = unlockedTitles.includes("นักประมูลชำนาญ") || auctionWinsCount >= 15;
-            const isAuctionGod = unlockedTitles.includes("นักประมูลผู้ชนะตลอดกาล") || auctionWinsCount >= 20;
-
-            const isHalloweenTime = unlockedTitles.includes("Halloween is Time 🎃") || 
-                (userData.halloweenTitleUnlocked === true);
-
-            const isHappyHalloween = unlockedTitles.includes("happy HALLOWEEN 🎃") || 
-                (userData.happyHalloweenUnlocked === true);
-
-            const isGhostKingParty = unlockedTitles.includes("ราชันย์ภูตผี👻") || 
-                unlockedTitles.includes("ปาร์ตี้ราชันย์ภูตผี👻") || 
-                (userData.currentTitle === "ราชันย์ภูตผี👻") || 
-                (userData.currentTitle === "ปาร์ตี้ราชันย์ภูตผี👻");
-
-            const isPumpkinKingRich = unlockedTitles.includes("เศรษฐีฟักทอง🎃") || 
-                (userData.currentTitle === "เศรษฐีฟักทอง🎃");
-
-            // เงื่อนไขปลดล็อกยศ "500 Lv พี่ยังไหว" (ตรวจสอบจาก titles หรือผ่านเลเวลบอสถึง 500)
-            const isBossLv500 = unlockedTitles.includes("500 Lv พี่ยังไหว") || (userData.currentTitle === "500 Lv พี่ยังไหว");
-
-            const categories = [
-                {
-                    catName: "🎃 หมวดกิจกรรม & พิเศษ (Event & Special)",
-                    titles: [
-                        { id: 'none', name: '❌ ไม่แสดงฉายา', isUnlocked: true, desc: 'ปิดการแสดงผลฉายาบนหน้าโปรไฟล์ของคุณ' },
-                        { 
-                            id: '500 Lv พี่ยังไหว', 
-                            name: '500 Lv พี่ยังไหว', 
-                            isUnlocked: isBossLv500, 
-                            desc: 'ต่อสู้กับบอส ราชันย์ภูตผี (Halloween Boss) ให้ถึง LV 500',
-                            previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
-                        },
-                        { 
-                            id: 'เศรษฐีฟักทอง🎃', 
-                            name: 'เศรษฐีฟักทอง🎃', 
-                            isUnlocked: isPumpkinKingRich, 
-                            desc: 'รับได้จากรางวัลอันดับปาร์ตี้ Coin (บอสฟักทอง) ในกิจกรรม Halloween Arena',
-                            previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
-                        },
-                        { 
-                            id: 'ราชันย์ภูตผี👻', 
-                            name: 'ราชันย์ภูตผี👻', 
-                            isUnlocked: isGhostKingParty, 
-                            desc: 'รับได้จากรางวัลอันดับตีบอสราชันย์ภูตผีในกิจกรรม halloween event',
-                            previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
-                        },
-                        { 
-                            id: 'happy HALLOWEEN 🎃', 
-                            name: 'happy HALLOWEEN 🎃', 
-                            isUnlocked: isHappyHalloween, 
-                            desc: 'รับได้จากหน้าอีเว้นท์ halloween_event ในวันที่ 31 ตุลาคม เท่านั้น!',
-                            previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%A2%E0%B8%A8%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A8.png' 
-                        },
-                        { 
-                            id: 'Halloween is Time 🎃', 
-                            name: 'Halloween is Time 🎃', 
-                            isUnlocked: isHalloweenTime, 
-                            desc: 'สามารถรับได้จาก halloween_event ในราคา 20B HALLOWEEN Coin',
-                            previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%A2%E0%B8%A8.png' 
-                        },
-                        { id: 'DIAMONDS', name: 'DIAMONDS', isUnlocked: isPartyDiamonds, desc: `เล่นกิจกรรมฝนเพชรหน้า Banner Selection ครบ 5 ครั้ง (ปัจจุบัน: ${diamondRainPlaysCount}/5 ครั้ง)` },
-                        { id: 'ผู้ใหญ่ใจบุญ', name: 'ผู้ใหญ่ใจบุญ', isUnlocked: isWhale || unlockedTitles.includes("ผู้ใหญ่ใจบุญ"), desc: 'ปลดล็อกจากแพ็กเกจผู้ใหญ่ใจบุญ' }
-                    ]
-                },
-                {
-                    catName: "🏆 หมวดอารีน่า & การแข่งขัน (Arena & Combat)",
-                    titles: [
-                        { id: 'ผู้พิทักษ์อารีน่าแห่งนี้', name: 'ผู้พิทักษ์อารีน่าแห่งนี้', isUnlocked: isSupremeGuardian, desc: 'มอบให้รางวัลหลังสรุปซีซั่นสำหรับผู้ที่อยู่แรงค์ Supreme MASTER PRO!! เท่านั้น' },
-                        { id: 'ผู้พิชิตศึกสงคราม', name: 'ผู้พิชิตศึกสงคราม', isUnlocked: isWarConqueror, desc: 'มอบให้รางวัลหลังสรุปซีซั่นสำหรับผู้ที่อยู่แรงค์ MASTER 1 เท่านั้น' },
-                        { id: 'นักสู้ผู้ไม่ย่อท้อ', name: 'นักสู้ผู้ไม่ย่อท้อ', isUnlocked: isWinnerChampion, desc: 'ปลดล็อกจากรางวัล Grand Arena Pass' }
-                    ]
-                },
-                {
-                    catName: "💰 หมวดประมูลสินค้า (Auction)",
-                    titles: [
-                        { id: 'นักประมูลผู้ชนะตลอดกาล', name: 'นักประมูลผู้ชนะตลอดกาล', isUnlocked: isAuctionGod, desc: `ประมูลชนะครบ 20 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/20 ครั้ง)` },
-                        { id: 'นักประมูลชำนาญ', name: 'นักประมูลชำนาญ', isUnlocked: isAuctionPro, desc: `ประมูลชนะครบ 15 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/15 ครั้ง)` },
-                        { id: 'นักประมูลเริ่ม', name: 'นักประมูลเริ่ม', isUnlocked: isAuctionStarter, desc: `ประมูลชนะครบ 5 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/5 ครั้ง)` }
-                    ]
-                },
-                {
-                    catName: "⭐ หมวดเลเวลผู้เล่น (Level Progress)",
-                    titles: [
-                        { id: 'นักเดินทางเลเวลขั้นสุดยอด', name: 'นักเดินทางเลเวลขั้นสุดยอด', isUnlocked: unlockedTitles.includes("นักเดินทางเลเวลขั้นสุดยอด"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 50)' },
-                        { id: 'ผู้เดินทางเลเวลชำนาน', name: 'ผู้เดินทางเลเวลชำนาน', isUnlocked: unlockedTitles.includes("ผู้เดินทางเลเวลชำนาน"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 40)' },
-                        { id: 'นักเดินทางเลเวล', name: 'นักเดินทางเลเวล', isUnlocked: unlockedTitles.includes("นักเดินทางเลเวล"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 20)' }
-                    ]
-                },
-                {
-                    catName: " หมวด???",
-                    titles: [
-                        { id: '???', name: '???', isUnlocked: unlockedTitles.includes("???"), desc: '???' },
-                    ]
-                }
-            ];
-
-            renderTitleSelectorModal(categories);
-
+            renderTitleSelectorModal(buildTitleCategories(userData));
         } catch (error) {
             console.error("Title Selector Error:", error);
             Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถโหลดข้อมูลคลังฉายาได้', 'error');
@@ -986,11 +1210,13 @@
                         `;
                     }
 
+                    const titleIcon = getTitleIconHTML(t.name);
+
                     titleListHTML += `
                         <div ${clickAction} style="background: #121214; border: 1px solid ${t.isUnlocked ? 'rgba(34,197,94,0.4)' : '#27272a'}; border-radius: 10px; padding: 10px; ${hoverStyle} transition: all 0.2s;" onmouseover="this.style.borderColor='#ffc831'" onmouseout="this.style.borderColor='${t.isUnlocked ? 'rgba(34,197,94,0.4)' : '#27272a'}';">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                                <span style="font-weight: bold; color: ${t.isUnlocked ? '#ffc831' : '#ffffff'}; font-size: 0.95rem;">🏷️ ${t.name}</span>
-                                <span style="color: ${statusColor}; font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; gap: 4px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px;">
+                                <span style="font-weight: bold; color: ${t.isUnlocked ? '#ffc831' : '#ffffff'}; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 6px;">🏷️ ${titleIcon}<span>${t.name}</span></span>
+                                <span style="color: ${statusColor}; font-size: 0.75rem; font-weight: bold; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;">
                                     <i class="fas ${statusIcon}"></i> ${statusText} ${previewBtnHTML}
                                 </span>
                             </div>
@@ -1018,7 +1244,7 @@
             input.setSelectionRange(input.value.length, input.value.length);
         } else {
             Swal.fire({
-                title: '👑ยศของคุณ',
+                title: '👑 ยศของคุณ',
                 html: titleListHTML,
                 showConfirmButton: false,
                 showCancelButton: true,
@@ -1049,95 +1275,7 @@
     };
 
     window.filterTitles = (query) => {
-        const unlockedTitles = Array.isArray(globalUserData.titles) ? globalUserData.titles : [];
-        const isWhale = (globalUserData.title_prefix === "ผู้ใหญ่ใจบุญ" || globalUserData.bought_daddy_pack === true);
-        const isWinnerChampion = unlockedTitles.includes("นักสู้ผู้ไม่ย่อท้อ") || (globalUserData.grandArenaPassUnlocked === true);
-        const lastSeasonStr = (globalUserData.lastSeasonRank || "").toUpperCase();
-        const isWarConqueror = unlockedTitles.includes("ผู้พิชิตศึกสงคราม") || lastSeasonStr.includes("MASTER 1");
-        const isSupremeGuardian = unlockedTitles.includes("ผู้พิทักษ์อารีน่าแห่งนี้") || lastSeasonStr.includes("SUPREME MASTER PRO");
-        const diamondRainPlaysCount = parseInt(globalUserData.diamondRainPlays) || 0;
-        const isPartyDiamonds = unlockedTitles.includes("DIAMONDS") || unlockedTitles.includes("ปาร์ตีDIAMONDS") || diamondRainPlaysCount >= 5;
-        const auctionWinsCount = parseInt(globalUserData.auctionWins || globalUserData.auction_wins || 0);
-        const isAuctionStarter = unlockedTitles.includes("นักประมูลเริ่ม") || auctionWinsCount >= 5;
-        const isAuctionPro = unlockedTitles.includes("นักประมูลชำนาญ") || auctionWinsCount >= 15;
-        const isAuctionGod = unlockedTitles.includes("นักประมูลผู้ชนะตลอดกาล") || auctionWinsCount >= 20;
-        const isHalloweenTime = unlockedTitles.includes("Halloween is Time 🎃") || (globalUserData.halloweenTitleUnlocked === true);
-        const isHappyHalloween = unlockedTitles.includes("happy HALLOWEEN 🎃") || (globalUserData.happyHalloweenUnlocked === true);
-        const isGhostKingParty = unlockedTitles.includes("ราชันย์ภูตผี👻") || unlockedTitles.includes("ปาร์ตี้ราชันย์ภูตผี👻") || (globalUserData.currentTitle === "ราชันย์ภูตผี👻") || (globalUserData.currentTitle === "ปาร์ตี้ราชันย์ภูตผี👻");
-        const isPumpkinKingRich = unlockedTitles.includes("เศรษฐีฟักทอง🎃") || (globalUserData.currentTitle === "เศรษฐีฟักทอง🎃");
-        const isBossLv500 = unlockedTitles.includes("500 Lv พี่ยังไหว") || (globalUserData.currentTitle === "500 Lv พี่ยังไหว");
-
-        const categories = [
-            {
-                catName: "🎃 หมวดกิจกรรม & พิเศษ (Event & Special)",
-                titles: [
-                    { id: 'none', name: '❌ ไม่แสดงฉายา', isUnlocked: true, desc: 'ปิดการแสดงผลฉายาบนหน้าโปรไฟล์ของคุณ' },
-                    { 
-                        id: '500 Lv พี่ยังไหว', 
-                        name: '500 Lv พี่ยังไหว', 
-                        isUnlocked: isBossLv500, 
-                        desc: 'ต่อสู้กับบอส ราชันย์ภูตผี (Halloween Boss) ให้ถึง LV 500',
-                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
-                    },
-                    { 
-                        id: 'เศรษฐีฟักทอง🎃', 
-                        name: 'เศรษฐีฟักทอง🎃', 
-                        isUnlocked: isPumpkinKingRich, 
-                        desc: 'รับได้จากรางวัลอันดับปาร์ตี้ Coin (บอสฟักทอง) ในกิจกรรม Halloween Arena',
-                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
-                    },
-                    { 
-                        id: 'ราชันย์ภูตผี👻', 
-                        name: 'ราชันย์ภูตผี👻', 
-                        isUnlocked: isGhostKingParty, 
-                        desc: 'รับได้จากรางวัลอันดับตีบอสราชันย์ภูตผีในกิจกรรม halloween event',
-                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%9B%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89.png' 
-                    },
-                    { 
-                        id: 'happy HALLOWEEN 🎃', 
-                        name: 'happy HALLOWEEN 🎃', 
-                        isUnlocked: isHappyHalloween, 
-                        desc: 'รับได้จากหน้าอีเว้นท์ halloween_event ในวันที่ 31 ตุลาคม เท่านั้น!',
-                        previewImg: 'https://via.placeholder.com/400x250?text=Preview+Happy+Halloween' 
-                    },
-                    { 
-                        id: 'Halloween is Time 🎃', 
-                        name: 'Halloween is Time 🎃', 
-                        isUnlocked: isHalloweenTime, 
-                        desc: 'สามารถรับได้จาก DIAMOND SHOP ในระยะเวลาจำกัดเท่านั้น',
-                        previewImg: 'https://via.placeholder.com/400x250?text=Preview+Halloween+Time' 
-                    },
-                    { id: 'DIAMONDS', name: 'DIAMONDS', isUnlocked: isPartyDiamonds, desc: `เล่นกิจกรรมฝนเพชรหน้า Banner Selection ครบ 5 ครั้ง (ปัจจุบัน: ${diamondRainPlaysCount}/5 ครั้ง)` },
-                    { id: 'ผู้ใหญ่ใจบุญ', name: 'ผู้ใหญ่ใจบุญ', isUnlocked: isWhale || unlockedTitles.includes("ผู้ใหญ่ใจบุญ"), desc: 'ปลดล็อกจากแพ็กเกจผู้ใหญ่ใจบุญ หรือการสนับสนุนระบบ' }
-                ]
-            },
-            {
-                catName: "🏆 หมวดอารีน่า & การแข่งขัน (Arena & Combat)",
-                titles: [
-                    { id: 'ผู้พิทักษ์อารีน่าแห่งนี้', name: 'ผู้พิทักษ์อารีน่าแห่งนี้', isUnlocked: isSupremeGuardian, desc: 'มอบให้รางวัลหลังสรุปซีซั่นสำหรับผู้ที่อยู่แรงค์ Supreme MASTER PRO!! เท่านั้น' },
-                    { id: 'ผู้พิชิตศึกสงคราม', name: 'ผู้พิชิตศึกสงคราม', isUnlocked: isWarConqueror, desc: 'มอบให้รางวัลหลังสรุปซีซั่นสำหรับผู้ที่อยู่แรงค์ MASTER 1 เท่านั้น' },
-                    { id: 'นักสู้ผู้ไม่ย่อท้อ', name: 'นักสู้ผู้ไม่ย่อท้อ', isUnlocked: isWinnerChampion, desc: 'ปลดล็อกจากรางวัล Grand Arena Pass' }
-                ]
-            },
-            {
-                catName: "💰 หมวดประมูลสินค้า (Auction)",
-                titles: [
-                    { id: 'นักประมูลผู้ชนะตลอดกาล', name: 'นักประมูลผู้ชนะตลอดกาล', isUnlocked: isAuctionGod, desc: `ประมูลชนะครบ 20 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/20 ครั้ง)` },
-                    { id: 'นักประมูลชำนาญ', name: 'นักประมูลชำนาญ', isUnlocked: isAuctionPro, desc: `ประมูลชนะครบ 15 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/15 ครั้ง)` },
-                    { id: 'นักประมูลเริ่ม', name: 'นักประมูลเริ่ม', isUnlocked: isAuctionStarter, desc: `ประมูลชนะครบ 5 ครั้ง (ปัจจุบัน: ${auctionWinsCount}/5 ครั้ง)` }
-                ]
-            },
-            {
-                catName: "⭐ หมวดเลเวลผู้เล่น (Level Progress)",
-                titles: [
-                    { id: 'นักเดินทางเลเวลขั้นสุดยอด', name: 'นักเดินทางเลเวลขั้นสุดยอด', isUnlocked: unlockedTitles.includes("นักเดินทางเลเวลขั้นสุดยอด"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 50)' },
-                    { id: 'ผู้เดินทางเลเวลชำนาน', name: 'ผู้เดินทางเลเวลชำนาน', isUnlocked: unlockedTitles.includes("ผู้เดินทางเลเวลชำนาน"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 40)' },
-                    { id: 'นักเดินทางเลเวล', name: 'นักเดินทางเลเวล', isUnlocked: unlockedTitles.includes("นักเดินทางเลเวล"), desc: 'ปลดล็อกจากรางวัลเส้นทางเลเวลผู้เล่น (ไปถึงเลเวล 20)' }
-                ]
-            }
-        ];
-
-        renderTitleSelectorModal(categories, query);
+        renderTitleSelectorModal(buildTitleCategories(globalUserData), query);
     };
 
     window.selectAndEquipTitle = async (titleId) => {
@@ -1181,14 +1319,20 @@
         
         const titleContainer = document.getElementById("whale-title-container");
         const titleBanner = document.getElementById("whale-title-banner-main");
+        const xmasCardTitleNames = XMAS_CARD_TITLES.map(item => item.title);
         
         if (data.currentTitle && data.currentTitle !== "none") {
-            document.getElementById("whale-title-text").innerText = data.currentTitle;
+            const titleTextEl = document.getElementById("whale-title-text");
+            titleTextEl.innerHTML = `${getTitleIconHTML(data.currentTitle)}<span>${escapeHtml(data.currentTitle)}</span>`;
             titleContainer.style.display = "block";
             
-            titleBanner.classList.remove("rank-pro", "rank-master", "rank-level-traveler", "rank-supreme-guardian", "rank-party-diamonds", "rank-rainbow-ultimate", "rank-auction-starter", "rank-auction-pro", "rank-auction-god", "rank-halloween-time", "rank-happy-halloween", "rank-ghost-king-party", "rank-pumpkin-king-rich", "rank-boss-lvl-500");
+            titleBanner.classList.remove("rank-pro", "rank-master", "rank-level-traveler", "rank-supreme-guardian", "rank-party-diamonds", "rank-rainbow-ultimate", "rank-auction-starter", "rank-auction-pro", "rank-auction-god", "rank-christmas-time", "rank-xmas-card-hero", "rank-halloween-time", "rank-happy-halloween", "rank-ghost-king-party", "rank-pumpkin-king-rich", "rank-boss-lvl-500");
             
-            if (data.currentTitle === "500 Lv พี่ยังไหว") {
+            if (data.currentTitle === "CHRISTMAS is Time") {
+                titleBanner.classList.add("rank-christmas-time");
+            } else if (xmasCardTitleNames.includes(data.currentTitle)) {
+                titleBanner.classList.add("rank-xmas-card-hero");
+            } else if (data.currentTitle === "500 Lv พี่ยังไหว") {
                 titleBanner.classList.add("rank-boss-lvl-500");
             } else if (data.currentTitle === "เศรษฐีฟักทอง🎃") {
                 titleBanner.classList.add("rank-pumpkin-king-rich");
@@ -1212,7 +1356,7 @@
                 titleBanner.classList.add("rank-supreme-guardian");
             } else if (data.currentTitle === "นักสู้ผู้ไม่ย่อท้อ") {
                 titleBanner.classList.add("rank-pro");
-            } else if (data.currentTitle === "ผู้พิพิชศึกสงคราม") {
+            } else if (data.currentTitle === "ผู้พิชิตศึกสงคราม") {
                 titleBanner.classList.add("rank-master");
             } else if (data.currentTitle === "ผู้เดินทางเลเวลชำนาน" || data.currentTitle === "นักเดินทางเลเวล") {
                 titleBanner.classList.add("rank-level-traveler");
@@ -1320,6 +1464,5 @@
         if(confirm("ออกจากระบบใช่หรือไม่?")) signOut(auth).then(() => location.href = "login.html");
     };
 </script>
-
 </body>
 </html>
