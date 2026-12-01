@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha System - CHRISTMAS Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /* --- Style หลัก (Christmas Festive Theme) --- */
+        .modal-card-img { width: 45px; height: 65px; object-fit: cover; border-radius: 5px; border: 1px solid #ffb703; display: block; }
+        #rate-list-body tr { border-bottom: 1px solid #1a3322; }
+        #rate-list-body td { padding: 10px 5px; vertical-align: middle; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Kanit', sans-serif; margin: 0; background-color: #0b1a13; color: white; text-align: center; overflow-x: hidden; }
+        
+        .navbar { background-color: rgba(15, 35, 25, 0.95); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e63946; backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .btn-nav { background: #112a1d; color: #ffb703; border: 1px solid #e63946; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: bold; transition: 0.3s; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-nav:hover { background: #e63946; color: #fff; box-shadow: 0 0 10px #e63946; }
+        
+        .christmas-coin-box { background: #112a1d; color: #d4a373; border: 1px solid #ffb703; padding: 6px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; box-shadow: 0 0 8px rgba(255, 183, 3, 0.4); }
+        .diamond-box { background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 6px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; margin-left: 5px; }
+
+        .container { max-width: 1400px; margin: 20px auto; padding: 0 10px; }
+        .main-layout { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+        
+        /* Gacha Box CHRISTMAS Theme */
+        .gacha-box { flex: 2; background-color: #0f241a; border-radius: 20px; padding: 20px; border: 2px solid #e63946; min-height: 450px; position: relative; background-image: radial-gradient(circle at center, #1b4332 0%, #0b1a13 100%); min-width: 300px; box-shadow: 0 0 25px rgba(230, 57, 70, 0.25); width: 100%; }
+        .preview-box { flex: 0.7; background: #0f241a; border-radius: 20px; border: 1px solid #2a9d8f; padding: 15px; display: flex; flex-direction: column; align-items: center; min-width: 280px; width: 100%; }
+        
+        /* --- กล่องแชทประกาศด้านข้าง --- */
+        .broadcast-sidebar {
+            flex: 0.8;
+            background: rgba(15, 36, 26, 0.95);
+            border-radius: 20px;
+            border: 2px solid #e63946;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            min-width: 280px;
+            width: 100%;
+            height: 400px;
+            box-shadow: 0 0 15px rgba(230, 57, 70, 0.2);
+        }
+        .broadcast-header {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #ffb703;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #1a3322;
+            padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .broadcast-feed {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            padding-right: 5px;
+            scroll-behavior: smooth;
+        }
+        .broadcast-feed::-webkit-scrollbar { width: 5px; }
+        .broadcast-feed::-webkit-scrollbar-thumb { background: #e63946; border-radius: 10px; }
+        .broadcast-item {
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.9), rgba(15, 36, 26, 0.9));
+            border-left: 3px solid #ffb703;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            color: #e9f5ed;
+            animation: slide-in 0.3s ease-out;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            line-height: 1.3;
+        }
+
+        /* --- สไตล์กล่องประกาศสุ่มได้การ์ดแอดมิน (สีรุ้งคริสต์มาส) --- */
+        .broadcast-item.rainbow-broadcast {
+            background: linear-gradient(135deg, rgba(20, 0, 0, 0.95), rgba(0, 40, 20, 0.95));
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #e63946, #ffb703, #2a9d8f, #2ed573, #ff0055) 1;
+            position: relative;
+            box-shadow: 0 0 15px rgba(255, 183, 3, 0.6);
+            color: #ffffff;
+            font-weight: bold;
+            animation: slide-in 0.3s ease-out, rainbow-glow 2s linear infinite;
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(90deg, #e63946, #ffb703, #2ed573, #00e5ff, #ff0055, #e63946);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: rainbow-anim 2s linear infinite;
+            font-weight: 900;
+        }
+
+        @keyframes rainbow-anim {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes rainbow-glow {
+            0% { box-shadow: 0 0 8px rgba(230,57,70,0.6); }
+            33% { box-shadow: 0 0 15px rgba(46,213,115,0.8); }
+            66% { box-shadow: 0 0 15px rgba(255,183,3,0.8); }
+            100% { box-shadow: 0 0 8px rgba(230,57,70,0.6); }
+        }
+
+        @keyframes slide-in {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-window { width: 100%; height: 260px; overflow: hidden; position: relative; margin: 10px 0; mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent); }
+        .slide-track-v { display: flex; flex-direction: column; gap: 15px; animation: scroll-up 20s linear infinite; }
+        @keyframes scroll-up { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+        .preview-card-item { width: 120px; margin: 0 auto; border-radius: 8px; border: 2px solid #ffb703; overflow: hidden; }
+        .preview-card-item img { width: 100%; display: block; }
+        
+        .quick-rate-table { width: 100%; margin: 10px 0; font-size: 0.8rem; border-top: 1px solid #1a3322; padding-top: 10px; }
+        .rate-row { display: flex; justify-content: space-between; padding: 4px 10px; border-bottom: 1px solid #112a1d; }
+        .rate-label { font-weight: bold; }
+
+        /* --- Colors & Glows --- */
+        .color-admin { color: #ff0055; background: linear-gradient(135deg, #e63946 0%, #ffb703 50%, #2ed573 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 12px rgba(230, 57, 70, 0.8); font-weight: 900; }
+        .color-exr { color: #00e5ff; text-shadow: 0 0 5px #00e5ff; }
+        .color-secret { color: #ffffff; background: linear-gradient(135deg, #e63946 0%, #ffb703 50%, #2a9d8f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 10px rgba(255, 183, 3, 0.6); font-weight: 900; }
+        .color-usec { color: #ffb703; background: linear-gradient(135deg, #ffb703 0%, #e63946 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 8px rgba(255, 183, 3, 0.5); font-weight: 900; }
+        .color-sec { color: #2a9d8f; text-shadow: 0 0 5px #2a9d8f; }
+        .color-sur { color: #e63946; text-shadow: 0 0 5px #e63946; }
+        .color-ur { color: #2ed573; text-shadow: 0 0 5px #2ed573; }
+        .color-ssr { color: #ff6b6b; }
+        .color-sr { color: #ffb703; }
+        .color-r { color: #48cae4; text-shadow: 0 0 5px #48cae4; }
+        .color-uc { color: #a3cef1; }
+        .color-p { color: #ff2d55; }
+
+        .pity-area { max-width: 500px; margin: 0 auto 15px auto; display: flex; flex-direction: column; gap: 8px; }
+        .pity-container { background: #0b1a13; height: 8px; border-radius: 8px; border: 1px solid #e63946; overflow: hidden; position: relative; }
+        .pity-bar-sec { height: 100%; background: linear-gradient(90deg, #2a9d8f, #2ed573); width: 0%; transition: 0.5s; box-shadow: 0 0 10px #2a9d8f; }
+        .pity-bar-exr { height: 100%; background: linear-gradient(90deg, #e63946, #ffb703); width: 0%; transition: 0.5s; box-shadow: 0 0 15px #e63946; }
+        .pity-label { font-size: 0.7rem; color: #a3cef1; display: flex; justify-content: space-between; }
+        
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; margin-bottom: 20px; justify-items: center; }
+        
+        .card-container-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .card { width: 110px; position: relative; perspective: 1000px; }
+        .card-inner { width: 100%; aspect-ratio: 2/3; position: relative; transform-style: preserve-3d; transition: transform 0.8s; transform: rotateY(180deg); }
+        .card.revealed .card-inner { transform: rotateY(0deg); }
+        .card-front, .card-back { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; border-radius: 10px; border: 2px solid #ffb703; overflow: hidden; }
+        .card-back { background: #1b4332; transform: rotateY(180deg); border: 2px solid #e63946; }
+        .card-front img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .recycled-tag {
+            background: linear-gradient(135deg, #e63946, #ffb703);
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 6px;
+            box-shadow: 0 0 6px rgba(255, 183, 3, 0.6);
+            animation: bounce-tag 0.5s ease;
+            white-space: nowrap;
+        }
+        @keyframes bounce-tag {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); }
+        .modal-content { background: #0f241a; margin: 10% auto; padding: 15px; width: 92%; max-width: 600px; border-radius: 15px; text-align: left; border: 1px solid #e63946; max-height: 80vh; overflow-y: auto; }
+        
+        .btn-group { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .btn-pull { padding: 10px 18px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; cursor: pointer; border: none; background: #e63946; color: #fff; margin: 3px; transition: 0.2s; flex: 1; min-width: 100px; }
+        .btn-pull:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 12px rgba(230, 57, 70, 0.6); }
+        .btn-pull:disabled { background: #333; color: #888; }
+        
+        #cutscene-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 15px; }
+        .exr-flash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffb703; z-index: 9999; animation: flash-out 0.8s forwards; }
+        @keyframes flash-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+        .shake-heavy { animation: shake-heavy 0.5s both; }
+        @keyframes shake-heavy { 0%, 100% { transform: translate(0,0); } 10%, 30%, 50%, 70%, 90% { transform: translate(-5px, -3px); } 20%, 40%, 60%, 80% { transform: translate(5px, 3px); } }
+
+        /* --- Luck Buff Banner --- */
+        .luck-buff-banner {
+            background: linear-gradient(90deg, rgba(46, 213, 115, 0.2), rgba(255, 183, 3, 0.3));
+            border: 1px solid #2ed573;
+            color: #2ed573;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 0 8px rgba(46,213,115,0.3);
+            animation: pulse-glow 1.5s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 4px rgba(46,213,115,0.3); }
+            100% { box-shadow: 0 0 14px rgba(46,213,115,0.8); }
+        }
+
+        /* --- Style สำหรับการตั้งค่าระบบย่อยการ์ดออโต้ --- */
+        .rarity-delete-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+        @media (min-width: 480px) {
+            .rarity-delete-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .rarity-delete-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(230,57,70,0.3);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .rarity-delete-item:hover {
+            background: rgba(230,57,70,0.2);
+            border-color: #e63946;
+        }
+        .rarity-delete-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #e63946;
+            cursor: pointer;
+        }
+
+        /* --- Crafting UI Styles with Images --- */
+        .craft-recipe-card {
+            background: #112a1d;
+            border: 1px solid #2a9d8f;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .craft-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .craft-body-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .craft-materials-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+        .craft-card-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .craft-card-thumb {
+            width: 45px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ffb703;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        .craft-arrow-icon {
+            font-size: 1.2rem;
+            color: #ffb703;
+            font-weight: bold;
+        }
+        .craft-plus-icon {
+            font-size: 1rem;
+            color: #aaa;
+            font-weight: bold;
+        }
+        .btn-craft {
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .btn-craft:hover {
+            background: #2ed573;
+            box-shadow: 0 0 8px #2ed573;
+        }
+        .crafting-queue-item {
+            background: rgba(42, 157, 143, 0.15);
+            border: 1px dashed #2a9d8f;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body id="body-main">
+
+    <div id="cutscene-overlay">
+        <div class="cutscene-text" style="font-size: 2rem; font-weight: bold; text-shadow: 0 0 15px #ffb703; color: #ffb703;">🎄 Merry Christmas Magic 🎄</div>
+    </div>
+
+    <div id="rateModal" class="modal">
+        <div class="modal-content">
+            <span style="float:right; cursor:pointer; font-size:22px; color:#aaa;" onclick="closeModal()">&times;</span>
+            <h3 style="color:#ffb703; margin-top: 0; font-size: 1.1rem;">🎄 รายชื่อการ์ดและเรทตู้ CHRISTMAS</h3>
+            <table style="width:100%; border-collapse: collapse;" id="rate-list-body"></table>
+        </div>
+    </div>
+
+    <!-- Modal ระบบคราฟต์การ์ด (Crafting Modal) -->
+    <div id="craftModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span style="float:right; cursor:pointer; font-size:22px; color:#aaa;" onclick="closeCraftModal()">&times;</span>
+            <h3 style="color:#ffb703; margin-top: 0; font-size: 1.2rem;">🛠️ ระบบคราฟต์การ์ดคริสต์มาส</h3>
+            <p style="font-size: 0.8rem; color: #ccc; margin-bottom: 12px;">รวมการ์ดตามสูตรเพื่ออัปเกรด (การ์ดผลผลิตได้จากการคราฟต์เท่านั้น)</p>
+            
+            <div id="active-crafts-container" style="margin-bottom: 15px;">
+                <h4 style="font-size: 0.9rem; color: #2ed573; margin: 5px 0;">⏳ คิวคราฟต์การ์ดที่กำลังดำเนินการ</h4>
+                <div id="craft-queue-list" style="max-height: 150px; overflow-y: auto;">
+                    <div style="font-size: 0.78rem; color: #888; text-align: center; padding: 10px;">ไม่มีคิวคราฟต์ในขณะนี้</div>
+                </div>
+            </div>
+
+            <h4 style="font-size: 0.9rem; color: #ffb703; margin: 10px 0 5px 0;">📋 สูตรการคราฟต์การ์ด</h4>
+            <div id="craft-recipes-list" style="max-height: 380px; overflow-y: auto; padding-right: 5px;">
+                <!-- Recipes with Images injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal ตั้งค่าการย่อยการ์ดอัตโนมัติ (Auto-Recycle) -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <span style="float:right; cursor:pointer; font-size:22px; color:#aaa;" onclick="closeDeleteModal()">&times;</span>
+            <h3 style="color:#ffb703; margin-top: 0; font-size: 1.1rem;">♻️ ตั้งค่าย่อยการ์ดออโต้</h3>
+            <p style="font-size: 0.8rem; color: #ccc;">เลือกระดับการ์ดที่คุณต้องการให้ระบบแปลงเป็นคุกกี้อีเวนต์คริสต์มาสอัตโนมัติทันทีเมื่อสุ่มได้</p>
+            
+            <div class="rarity-delete-grid" id="delete-rarity-options">
+                <label class="rarity-delete-item">
+                    <input type="checkbox" value="C CHRISTMAS" data-coin="5"> <span class="color-uc">C CHRISTMAS <span style="font-size:0.7rem; color:#ffb703;">(+5 🍪)</span></span>
+                </label>
+                <label class="rarity-delete-item">
+                    <input type="checkbox" value="U CHRISTMAS" data-coin="10"> <span class="color-uc">U CHRISTMAS <span style="font-size:0.7rem; color:#ffb703;">(+10 🍪)</span></span>
+                </label>
+                <label class="rarity-delete-item">
+                    <input type="checkbox" value="R CHRISTMAS" data-coin="25"> <span class="color-r">R CHRISTMAS <span style="font-size:0.7rem; color:#ffb703;">(+25 🍪)</span></span>
+                </label>
+                <label class="rarity-delete-item">
+                    <input type="checkbox" value="SR CHRISTMAS" data-coin="50"> <span class="color-sr">SR CHRISTMAS <span style="font-size:0.7rem; color:#ffb703;">(+50 🍪)</span></span>
+                </label>
+                <label class="rarity-delete-item">
+                    <input type="checkbox" value="SSR CHRISTMAS" data-coin="100"> <span class="color-ssr">SSR CHRISTMAS <span style="font-size:0.7rem; color:#ffb703;">(+100 🍪)</span></span>
+                </label>
+                <label class="rarity-delete-item">
+                    <input type="checkbox" value="UR CHRISTMAS" data-coin="250"> <span class="color-ur">UR CHRISTMAS <span style="font-size:0.7rem; color:#ffb703;">(+250 🍪)</span></span>
+                </label>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 15px;">
+                <button class="btn-pull" style="background: #333; color: #fff; padding: 8px;" onclick="closeDeleteModal()">ปิด</button>
+                <button class="btn-pull" style="background: #ffb703; color: #000; padding: 8px;" onclick="saveAutoRecycleSettings()">💾 บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="christmas_event.html" class="btn-nav">🏠 อีเวนต์คริสต์มาส</a>
+            <a href="collection.html" class="btn-nav" style="border-color: #2a9d8f; color: #2a9d8f;">📖 สมุดสะสม</a>
+            <button class="btn-nav" style="border-color: #ffb703; color: #ffb703;" onclick="openCraftModal()">🛠️ คราฟต์การ์ด</button>
+            <button class="btn-nav" style="border-color: #ffb703; color: #ffb703;" onclick="openDeleteModal()">♻️ ย่อยออโต้</button>
+        </div>
+        <div style="display: flex; align-items: center;">
+            <div class="christmas-coin-box">🍪 <span id="user-christmas-coins">0</span></div>
+            <div class="diamond-box">💎 <span id="user-diamonds">0</span></div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 style="color: #ffb703; text-shadow: 0 0 10px #e63946; margin-bottom: 5px; font-size: 1.3rem;">🎄 ตู้สุ่ม CHRISTMAS EVENT 🎄</h2>
+        
+        <!-- แบนเนอร์แสดงบัฟโชคดีคริสต์มาส -->
+        <div id="luck-buff-container" style="display:none;">
+            <div class="luck-buff-banner">
+                🍀 <span>บัฟโชคดีคริสต์มาสทำงาน! (เพิ่มเรทการ์ดหายาก x50) ถึง 25 ธ.ค. 23:59</span>
+                <span id="luck-timer" style="color:#fff; margin-left: 3px;">(--:--:--)</span>
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <div class="gacha-box" id="gacha-box-container">
+                <div class="pity-area">
+                    <div class="pity-label">การันตี SEC CHRISTMAS: <b id="pity-text-sec">0 / 550</b></div>
+                    <div class="pity-container"><div id="pity-bar-sec" class="pity-bar-sec"></div></div>
+                    <div class="pity-label">การันตี EXR CHRISTMAS: <b id="pity-text-exr">0 / 900</b></div>
+                    <div class="pity-container"><div id="pity-bar-exr" class="pity-bar-exr"></div></div>
+                </div>
+                
+                <div id="display" class="card-grid"></div>
+                
+                <div class="btn-group">
+                    <button id="pull-5" class="btn-pull" onclick="pull(5)">สุ่ม 5 (100🍪)</button>
+                    <button id="pull-10" class="btn-pull" style="background: #2a9d8f; color: white;" onclick="pull(10)">สุ่ม 50 (500🍪)</button>
+                    <button id="pull-50" class="btn-pull" style="background: #e63946; color: white;" onclick="pull(50)">สุ่ม 50 (1K🍪)</button>
+                </div>
+            </div>
+
+            <!-- กล่องแชทประกาศด้านข้าง -->
+            <div class="broadcast-sidebar">
+                <div class="broadcast-header">📢 ประกาศผู้โชคดี Christmas</div>
+                <div id="broadcast-feed" class="broadcast-feed">
+                    <div class="broadcast-item">🎄 ยินดีต้อนรับสู่ตู้สุ่ม Christmas! ลุ้นรับการ์ดระดับ ADMIN จำกัดเพียง 500 ใบ!</div>
+                </div>
+            </div>
+            
+            <div class="preview-box">
+                <div style="font-size: 0.75rem; color: #ffb703; font-weight: bold; margin-bottom: 5px;">CHRISTMAS PREVIEW</div>
+                <div class="scroll-window"><div class="slide-track-v" id="v-track"></div></div>
+                
+                <div class="quick-rate-table">
+                    <div style="font-size: 0.68rem; color: #aaa; margin-bottom: 6px;">RATE BY RARITY <span id="rate-buff-tag" style="color:#2ed573; display:none;">(x50 BUFF!)</span></div>
+                    <div class="rate-row"><span class="rate-label color-admin">ADMIN</span><span id="rate-admin">0.015%</span></div>
+                    <div class="rate-row"><span class="rate-label color-secret">SECRET</span><span id="rate-secret">0.01%</span></div>
+                    <div class="rate-row"><span class="rate-label color-usec">USEC</span><span id="rate-usec">0.01%</span></div>
+                    <div class="rate-row"><span class="rate-label color-exr">EXR</span><span id="rate-exr">0.1%</span></div>
+                    <div class="rate-row"><span class="rate-label color-sec">SEC</span><span id="rate-sec">1%</span></div>
+                    <div class="rate-row"><span class="rate-label color-sur">SUR</span><span>1.75%</span></div> 
+                    <div class="rate-row"><span class="rate-label color-ur">UR</span><span>2.3%</span></div> 
+                    <div class="rate-row"><span class="rate-label color-ssr">SSR</span><span>2.0%</span></div>
+                    <div class="rate-row"><span class="rate-label color-sr">SR</span><span>6.24%</span></div>
+                    <div class="rate-row"><span class="rate-label color-r">R</span><span>10.0%</span></div>
+                    <div class="rate-row"><span class="rate-label color-uc">U / C</span><span>25.0-35.85%</span></div>
+                    <div class="rate-row"><span class="rate-label color-p">P</span><span>0.550%</span></div>
+                </div>
+                <button class="btn-nav" style="width: 100%; font-size: 0.78rem; margin-top: 5px;" onclick="openModal()">ℹ️ ดูเรทแยกใบ</button>
+            </div>
+        </div>
+    </div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, updateDoc, arrayUnion, arrayRemove, onSnapshot, increment, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCLgMyUiSZcIdBXnefK3SHQiVpSaBm8xoM",
+        authDomain: "sign-up-73f99.firebaseapp.com",
+        projectId: "sign-up-73f99",
+        storageBucket: "sign-up-73f99.appspot.com",
+        messagingSenderId: "916335559099",
+        appId: "1:916335559099:web:3a8ed896ba26e38991849e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    function formatCompactNumber(number) {
+        if (!number || isNaN(number)) return "0";
+        const num = Number(number);
+        if (num >= 1e12) return (num / 1e12).toFixed(1).replace(/\.0$/, '') + 'T';
+        if (num >= 1e9) return (num / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+        if (num >= 1e6) return (num / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (num >= 1e3) return (num / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+        return num.toString();
+    }
+
+    let userData = null;
+    let currentUserUID = null;
+    let currentUserName = "นักสุ่มผู้โชคดี";
+    let isPulling = false;
+
+    let autoRecycleRarities = JSON.parse(localStorage.getItem("christmas_auto_recycle") || "[]");
+
+    const LUCK_BUFF_END_TIME = new Date("2026-12-25T23:59:59").getTime();
+    function isLuckBuffActive() {
+        const now = Date.now();
+        return now <= LUCK_BUFF_END_TIME;
+    }
+
+    function updateLuckTimer() {
+        const now = Date.now();
+        const diff = LUCK_BUFF_END_TIME - now;
+        if (diff > 0) {
+            document.getElementById("luck-buff-container").style.display = "block";
+            document.getElementById("rate-buff-tag").style.display = "inline";
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            let timeStr = "";
+            if (days > 0) timeStr += `${days}วัน `;
+            timeStr += `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById("luck-timer").innerText = `(${timeStr})`;
+
+            document.getElementById("rate-admin").innerText = (0.015 * 50).toFixed(3) + "%";
+            document.getElementById("rate-secret").innerText = (0.01 * 50).toFixed(2) + "%";
+            document.getElementById("rate-usec").innerText = (0.01 * 50).toFixed(2) + "%";
+            document.getElementById("rate-exr").innerText = (0.1 * 50).toFixed(1) + "%";
+            document.getElementById("rate-sec").innerText = (1 * 50) + "%";
+        } else {
+            document.getElementById("luck-buff-container").style.display = "none";
+            document.getElementById("rate-buff-tag").style.display = "none";
+            document.getElementById("rate-admin").innerText = "0.015%";
+            document.getElementById("rate-secret").innerText = "0.01%";
+            document.getElementById("rate-usec").innerText = "0.01%";
+            document.getElementById("rate-exr").innerText = "0.1%";
+            document.getElementById("rate-sec").innerText = "1.0%";
+        }
+    }
+    setInterval(updateLuckTimer, 1000);
+    updateLuckTimer();
+
+    let cardStocks = {};
+
+    const allCards = [
+        { key: "admin_christmas", id: 9990, rarity: "ADMIN CHRISTMAS", name: "Bon ", rate: 0.015, img: "https://i.pinimg.com/736x/4d/01/be/4d01beb0c0e657cfad968ae30c04daa9.jpg", limitedMax: 1000 },
+
+        { key: "santa_secret", id: 9991, rarity: "SECRET CHRISTMAS", name: "Bon (SECRET)", rate: 0.01, img: "https://i.pinimg.com/736x/4d/01/be/4d01beb0c0e657cfad968ae30c04daa9.jpg", limitedMax: 5500 },
+        { key: "hollyberry_secret", id: 9991, rarity: "SECRET CHRISTMAS", name: "Shadow Milk Cookie (SECRET)", rate: 0.01, img: "https://cookierunbraverse.com/data/en_storage/_pf68FFO5vVTEUMudQycdQ.webp", limitedMax: 5500 },
+        { key: "dark_cacao_secret", id: 9991, rarity: "SECRET CHRISTMAS", name: "Sugar Globe Cookie (SECRET)", rate: 0.01, img: "https://cookierunbraverse.com/data/en_storage/Z_PXP_21iL-Xx2tdEjhscg.webp", limitedMax: 5500 },
+        { key: "frost_queen_secret", id: 9991, rarity: "SECRET CHRISTMAS", name: "Sherbet Cookie (SECRET)", rate: 0.01, img: "https://cookierunbraverse.com/data/en_storage/Z3TSotm78DXcEt-2dNSARg.webp", limitedMax: 5500 },
+
+        { key: "rudolph_usec", id: 9992, rarity: "USEC CHRISTMAS", name: "พระอิศวร (USEC)", rate: 0.01, img: "https://cdn.bottcg.com/cards/SL01-003.png", limitedMax: 6500 },
+        { key: "snowman_usec", id: 9992, rarity: "USEC CHRISTMAS", name: "อนันต์ ราชาแห่งนาค (USEC)", rate: 0.01, img: "https://cdn.bottcg.com/cards/SL02-010.png", limitedMax: 6500 },
+        { key: "elf_usec", id: 9992, rarity: "USEC CHRISTMAS", name: "เอรา นาคเกล็ดเขียว (USEC)", rate: 0.01, img: "https://cdn.bottcg.com/cards/SL02-009.png", limitedMax: 6500 },
+
+        { key: "wrath_dragons_exr", id: 2, rarity: "EXR CHRISTMAS", name: "Santa Pure Vanilla Cookie", rate: 0.1, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Santa%20Pure%20Vanilla%20Cookie.jpg" },
+        { key: "frost_queen_exr", id: 2, rarity: "EXR CHRISTMAS", name: "Arena of Glory", rate: 0.1, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Arena%20of%20Glory.jpg" },
+        { key: "sherbet_exr", id: 2, rarity: "EXR CHRISTMAS", name: "Cookies of Legend", rate: 0.1, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Cookies%20of%20Legend.jpg" },
+        
+        { key: "carol_sec", id: 3, rarity: "SEC CHRISTMAS", name: "Carol Cookie (SEC)", rate: 1, img: "https://cookierunbraverse.com/data/en_storage/SPO2L6D-iDD6-ypFihsKIw.webp" },
+        { key: "cocoa_sec", id: 3, rarity: "SEC CHRISTMAS", name: "Cocoa Cookie (SEC)", rate: 1, img: "https://cookierunbraverse.com/data/en_storage/GEXJXjdw6q6WTlEpkCds_A.webp" },
+        { key: "gingerbrave_xmas_sec", id: 5, rarity: "SEC CHRISTMAS", name: "GingerBrave X-Mas (SEC)", rate: 1, img: "https://cookierunbraverse.com/data/en_storage/HsW8Sn2BaM1JaUccRE6a9A.webp" },
+        { key: "mint_choco_sec", id: 6, rarity: "SEC CHRISTMAS", name: "Mint Choco Cookie (SEC)", rate: 1, img: "https://cookierunbraverse.com/data/en_storage/3RJJejL0v0fWyKDIJD66BA.webp" },
+        { key: "chestnut_sec", id: 6, rarity: "SEC CHRISTMAS", name: "Chestnut Cookie (SEC)", rate: 1, img: "https://cookierunbraverse.com/data/en_storage/Thflv8T2UZwOCbCAAj6ETQ.webp" },
+        { key: "fig_sec", id: 6, rarity: "SEC CHRISTMAS", name: "Fig Cookie (SEC)", rate: 1, img: "https://cookierunbraverse.com/data/en_storage/nF9jKJuspDHr_Fi_OLxTKQ.webp" },
+
+        { key: "snowflake_sur", id: 1001, rarity: "SUR CHRISTMAS", name: "Clotted Cream Cookie (SUR)", rate: 1.75, img: "https://cookierunbraverse.com/data/en_storage/xQ0t-RkTTcj3TENaQbwFpw.webp" },
+        { key: "snowflake_sur", id: 1001, rarity: "SUR CHRISTMAS", name: "Financial Cookie (SUR)", rate: 1.75, img: "https://cookierunbraverse.com/data/en_storage/L7dt66zp3ww2nsTPOK7APw.webp" },
+        { key: "nutcracker_sur", id: 1002, rarity: "SUR CHRISTMAS", name: "Apple Faerie Cookie (SUR)", rate: 1.75, img: "https://cookierunbraverse.com/data/en_storage/fqdxCs9jsr4jn9CR93GxQg.webp" },
+        { key: "reindeer_sur", id: 1002, rarity: "SUR CHRISTMAS", name: "Black Lemonade Cookie (SUR)", rate: 1.75, img: "https://cookierunbraverse.com/data/en_storage/m9PGyIIxeRyPNgzq-rar_Q.webp" },
+        { key: "grinch_sur", id: 1002, rarity: "SUR CHRISTMAS", name: "Rockstar Cookie (SUR)", rate: 1.75, img: "https://cookierunbraverse.com/data/en_storage/z0_k1JCgBHRIo4HrpmBdsA.webp" },
+        { key: "angel_xmas_sur", id: 1002, rarity: "SUR CHRISTMAS", name: "Popping Candy Cookie (SUR)", rate: 1.75, img: "https://cookierunbraverse.com/data/en_storage/AbsJqaz4t_Ma4Eeziv4vBA.webp" },
+        
+        { key: "elf_ur", id: 301, rarity: "UR CHRISTMAS", name: "Rockstar Cookie", rate: 2.3, img: "https://cookierunbraverse.com/data/en_storage/dJd9L1X61ySVlBDt8H5iSw.webp" },
+        { key: "chimney_ur", id: 302, rarity: "UR CHRISTMAS", name: "Black Lemonade Cookie", rate: 2.3, img: "https://cookierunbraverse.com/data/en_storage/xhkYJfDW2yAuju4wS0HZUw.webp" },
+        { key: "bell_ur", id: 303, rarity: "UR CHRISTMAS", name: "Popping Candy Cookie", rate: 2.3, img: "https://cookierunbraverse.com/data/en_storage/7gVOm1mP-zwQgPXFb0wn4Q.webp" },
+        { key: "star_ur", id: 304, rarity: "UR CHRISTMAS", name: "Apple Faerie Cookie", rate: 2.3, img: "https://cookierunbraverse.com/data/en_storage/kjh5VkOSlxMM1aktNqd-Yw.webp" },
+        { key: "stocking_ur", id: 304, rarity: "UR CHRISTMAS", name: "Clotted Cream Cookie", rate: 2.3, img: "https://cookierunbraverse.com/data/en_storage/giEggQUoqqz-nLBRA82DNw.webp" },
+        { key: "ribbon_ur", id: 305, rarity: "UR CHRISTMAS", name: "Financial Cookie", rate: 2.3, img: "https://cookierunbraverse.com/data/en_storage/FfzeJFLu8OBFc80_Z1yGjA.webp" },
+
+        { key: "blue_lily_ssr", id: 7, rarity: "SSR CHRISTMAS", name: "Blue Lily Cookie", rate: 2.0, img: "https://cookierunbraverse.com/data/en_storage/YPuZtYkXzdUE5YeQ9tiFTQ.webp" },
+        { key: "clotted_cream_ssr", id: 8, rarity: "SSR CHRISTMAS", name: "Pavlova Cookie", rate: 2.0, img: "https://cookierunbraverse.com/data/en_storage/tjGnGJDZigbewt1X22Ww9A.webp" },
+        { key: "eclair_ssr", id: 9, rarity: "SSR CHRISTMAS", name: "Cookie Milk", rate: 2.0, img: "https://cookierunbraverse.com/data/en_storage/DkOHZxUpWv_jVWZxYvdPfQ.webp" },
+        { key: "affogato_ssr", id: 10, rarity: "SSR CHRISTMAS", name: "Milky Way Cookie", rate: 2.0, img: "https://cookierunbraverse.com/data/en_storage/QeGZpIxvZ4ODNy317kXIdw.webp" },
+        { key: "financier_ssr", id: 10, rarity: "SSR CHRISTMAS", name: "Cream Soda Cookie", rate: 2.0, img: "https://cookierunbraverse.com/data/en_storage/FC5QIwLHijIRNrCuZuM-6A.webp" },
+        { key: "dj_miya_ssr", id: 10, rarity: "SSR CHRISTMAS", name: "DJ Miya", rate: 2.0, img: "https://cookierunbraverse.com/data/en_storage/Ai_bEbhey8AJ5U8qFU-Nsw.webp" },
+
+        { key: "dj_miya_sr", id: 13, rarity: "SR CHRISTMAS", name: "DJ Miya (SR)", rate: 6.24, img: "https://cookierunbraverse.com/data/en_storage/xfOWxLcUUMOn_SIZEM2CPA.webp" },
+        { key: "pancake_sr", id: 11, rarity: "SR CHRISTMAS", name: "Milky Way Cookie (SR)", rate: 6.24, img: "https://cookierunbraverse.com/data/en_storage/sC_osHZ-h9mnlxtjqNH6tw.webp" },
+        { key: "custard_sr", id: 12, rarity: "SR CHRISTMAS", name: "Cream Soda Cookie (SR)", rate: 6.24, img: "https://cookierunbraverse.com/data/en_storage/RQYFaY2SdSRISO1nGLBQ_g.webp" },
+        { key: "red_velvet_sr", id: 14, rarity: "SR CHRISTMAS", name: "Cookie Milk (SR)", rate: 6.24, img: "https://cookierunbraverse.com/data/en_storage/OobUcWDexyPKEspKHcBNmA.webp" },
+        { key: "pastry_sr", id: 14, rarity: "SR CHRISTMAS", name: "Bell Pepper Cookie (SR)", rate: 6.24, img: "https://cookierunbraverse.com/data/en_storage/WjR_HmPW6-2WKp1jihHIhw.webp" },
+        { key: "spooky_sr", id: 14, rarity: "SR CHRISTMAS", name: "Parfait Cookie (SR)", rate: 6.24, img: "https://cookierunbraverse.com/data/en_storage/nvrq-Oi55nA7lrdMOinMnA.webp" },
+
+        { key: "espresso_r", id: 20, rarity: "R CHRISTMAS", name: "Tropical Slushie", rate: 10.0, img: "https://cookierunbraverse.com/data/en_storage/FyvDOB3gdMqldhNVNl50Qw.webp" },
+        { key: "candy_cane_r", id: 21, rarity: "R CHRISTMAS", name: "Stollen Cookie", rate: 10.0, img: "https://cookierunbraverse.com/data/en_storage/LihCt57kmJx7SsoMwY0xBw.webp" },
+        { key: "gingerbread_r", id: 21, rarity: "R CHRISTMAS", name: "Cotton Cookie", rate: 10.0, img: "https://cookierunbraverse.com/data/en_storage/5MoysRGbHhVbme7A3yxD8w.webp" },
+        { key: "snowball_r", id: 21, rarity: "R CHRISTMAS", name: "Frost Queen Cookie", rate: 10.0, img: "https://cookierunbraverse.com/data/en_storage/dQE8GTATu6LKgmLcgR1Iow.webp" },
+        { key: "star_cookie_r", id: 21, rarity: "R CHRISTMAS", name: "Marshmallow Cookie", rate: 10.0, img: "https://cookierunbraverse.com/data/en_storage/D-aybvf4a_AyeAuuOeMkLg.webp" },
+
+        { key: "strawberry_u", id: 15, rarity: "U CHRISTMAS", name: "Dreamcatcher", rate: 25.0, img: "https://cookierunbraverse.com/data/en_storage/-6XS4T05CS6KTQUOulbf_A.webp" },
+        { key: "wizard_u", id: 16, rarity: "U CHRISTMAS", name: "Birthday Cake Cookie", rate: 25.0, img: "https://cookierunbraverse.com/data/en_storage/xyQSYIQmNW43y8eV8j-Z-w.webp" },
+        { key: "beet_u", id: 17, rarity: "U CHRISTMAS", name: "Strawberry Cream Cookie", rate: 25.0, img: "https://cookierunbraverse.com/data/en_storage/FCeBrq_BE60_JIG2t5nLVg.webp" },
+        { key: "carrot_u", id: 18, rarity: "U CHRISTMAS", name: "Carol Cookie", rate: 25.0, img: "https://cookierunbraverse.com/data/en_storage/Y9-UR4jCTJ5NYHblhWf-aw.webp" },
+        { key: "clover_u", id: 19, rarity: "U CHRISTMAS", name: "Pinecone Cookie", rate: 25.0, img: "https://cookierunbraverse.com/data/en_storage/6xUo1ukeCUHjLz3AXIjB7g.webp" },
+
+        { key: "pancake_c", id: 19, rarity: "C CHRISTMAS", name: "Pancake Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/ufEQtQoIVydnFt4FCUWrNQ.webp" },
+        { key: "frostrock_c", id: 19, rarity: "C CHRISTMAS", name: "Frostrock Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/yezR5d3aDvTacZ_htJg0sA.webp" },
+        { key: "muscle_c", id: 19, rarity: "C CHRISTMAS", name: "Peppernut Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/7VS9iYgS0IEw0AggchXn2w.webp" },
+        { key: "ninja_c", id: 19, rarity: "C CHRISTMAS", name: "Eggnog Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/Ef8aqY1zuDh4mFMqoOni8A.webp" },
+        { key: "pine_c", id: 19, rarity: "C CHRISTMAS", name: "Macaron Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/am6nM1-JtwtHQ4G6vHfsFw.webp" },
+        { key: "gift_box_c", id: 19, rarity: "C CHRISTMAS", name: "Ice Mint Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/GpgAmXDI4lFv75tfDzBKGA.webp" },
+
+        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Bobette Carolynne Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Bobette%20Carolynne%20Cookie.jpg" },
+        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Ginger Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Ginger%20Cookie.jpg" },
+        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Rudie Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Rudie%20Cookie.jpg" },
+        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Coal Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Coal%20Cookie.jpg" }
+    ];
+
+    // ข้อมูลการ์ดเฉพาะที่ได้จากการคราฟต์เท่านั้น (ไม่ได้อยู่ในตู้สุ่ม)
+    const craftOnlyCards = [
+        { name: "Sea Fairy Cookie", rarity: "SR CHRISTMAS", img: "https://cookierunbraverse.com/data/en_storage/1iHpo7ox7ETzaBOpEbXyGg.webp" },
+        { name: "Agar Agar Cookie", rarity: "SSR CHRISTMAS", img: "https://cookierunbraverse.com/data/en_storage/flDl1leMId-5F6Hvwi_zpw.webp" },
+        { name: "Eternal Sugar Cookie", rarity: "UR CHRISTMAS", img: "https://cookierunbraverse.com/data/en_storage/sq4qGzQF0bO9YG49DAoQnw.webp" },
+        { name: "Wrath of the Dragons", rarity: "EXR CHRISTMAS", img: "https://cookierunbraverse.com/data/en_storage/PZ26nDJYlZ7L3MyrYYh4WQ.webp" },
+        { name: "พระอิศวร", rarity: "USEC CHRISTMAS", img: "https://cdn.bottcg.com/cards/SL01-003.png" },
+        { name: "Icicle Yeti Cookie", rarity: "SECRET CHRISTMAS", img: "https://cookierunbraverse.com/data/en_storage/44-CpI_2ubSH85pUhAEFeg.webp" },
+        { name: "Cookiemals", rarity: "ADMIN CHRISTMAS", img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Cookiemals.jpg" }
+    ];
+
+    const ADMIN_CRAFT_MAX = 500;
+    const ADMIN_CRAFT_STOCK_KEY = "admin_craft";
+    let adminCraftStock = 0;
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            currentUserUID = user.uid;
+            
+            const userDocSnap = await getDoc(doc(db, "users", user.uid));
+            if (userDocSnap.exists()) {
+                userData = userDocSnap.data();
+                currentUserName = userData.username || userData.name || "นักสุ่มผู้โชคดี";
+                updateUI();
+                checkCompletedCrafts();
+            }
+
+            onSnapshot(doc(db, "users", user.uid), (snap) => {
+                if (snap.exists()) { 
+                    userData = snap.data(); 
+                    updateUI(); 
+                    renderCraftingRecipes();
+                }
+            });
+
+            initStockListeners();
+            initGlobalBroadcastListener();
+            setInterval(checkCompletedCrafts, 1000);
+
+        } else { window.location.href = 'login.html'; }
+    });
+
+    function updateUI() {
+        if (!userData) return;
+        const userChristmasCoins = userData.cookie_coins ?? userData.cookies ?? userData.event_coins ?? 0;
+        const userDiamonds = userData.diamonds ?? userData.diamond ?? 0;
+
+        document.getElementById("user-christmas-coins").innerText = formatCompactNumber(userChristmasCoins);
+        document.getElementById("user-diamonds").innerText = formatCompactNumber(userDiamonds);
+
+        const ps = userData.pitySEC || 0, pe = userData.pityEXR || 0;
+        document.getElementById("pity-bar-sec").style.width = (Math.min(ps, 550) / 550 * 100) + "%";
+        document.getElementById("pity-text-sec").innerText = `${ps} / 550`;
+        document.getElementById("pity-bar-exr").style.width = (Math.min(pe, 900) / 900 * 100) + "%";
+        document.getElementById("pity-text-exr").innerText = `${pe} / 900`;
+    }
+
+    function initStockListeners() {
+        allCards.forEach(c => {
+            if (c.rarity === "ADMIN CHRISTMAS" || c.rarity === "SECRET CHRISTMAS" || c.rarity === "USEC CHRISTMAS") {
+                const stockRef = doc(db, "server_stats", `christmas_stock_${c.key}`);
+                onSnapshot(stockRef, async (docSnap) => {
+                    if (docSnap.exists()) {
+                        cardStocks[c.key] = docSnap.data().count || 0;
+                    } else {
+                        await setDoc(stockRef, { count: 0 });
+                        cardStocks[c.key] = 0;
+                    }
+                });
+            }
+        });
+
+        const adminCraftRef = doc(db, "server_stats", `christmas_stock_${ADMIN_CRAFT_STOCK_KEY}`);
+        onSnapshot(adminCraftRef, async (docSnap) => {
+            if (docSnap.exists()) {
+                adminCraftStock = docSnap.data().count || 0;
+            } else {
+                await setDoc(adminCraftRef, { count: 0 });
+                adminCraftStock = 0;
+            }
+            renderCraftingRecipes();
+        });
+    }
+
+    function initGlobalBroadcastListener() {
+        const broadcastRef = doc(db, "server_stats", "christmas_broadcast");
+        onSnapshot(broadcastRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                if (data.message) appendBroadcastMessage(data.message, data.isRainbow || false);
+            }
+        });
+    }
+
+    function appendBroadcastMessage(msg, isRainbow = false) {
+        const feed = document.getElementById("broadcast-feed");
+        if (!feed) return;
+        const item = document.createElement("div");
+        item.className = "broadcast-item";
+        if (isRainbow) {
+            item.classList.add("rainbow-broadcast");
+            item.innerHTML = msg;
+        } else {
+            item.innerText = msg;
+        }
+        feed.appendChild(item);
+        if (feed.children.length > 50) feed.removeChild(feed.firstChild);
+        feed.scrollTop = feed.scrollHeight;
+    }
+
+    async function sendBroadcast(message, isRainbow = false) {
+        try {
+            const broadcastRef = doc(db, "server_stats", "christmas_broadcast");
+            await setDoc(broadcastRef, { message: message, isRainbow: isRainbow, timestamp: Date.now() });
+        } catch (err) { console.error(err); }
+    }
+
+    function getRequiredExpForLevel(lv) { return lv * 120; }
+
+    window.pull = async (amount) => {
+        if (isPulling || !userData) return;
+
+        let currentCoins = userData.cookie_coins ?? userData.cookies ?? userData.event_coins ?? 0;
+        let costCoins = amount === 5 ? 100 : (amount === 10 ? 500 : 1000);
+        let passExpGained = amount === 5 ? 50 : (amount === 50 ? 1500 : 1000);
+        let playerExpGained = amount === 5 ? 10 : (amount === 10 ? 50 : 100);
+
+        if (currentCoins < costCoins) {
+            return Swal.fire('คุกกี้อีเวนต์ไม่เพียงพอ!', `คุณต้องใช้ ${formatCompactNumber(costCoins)} คุกกี้อีเวนต์`, 'error');
+        }
+
+        let updateFields = {};
+        updateFields["cookie_coins"] = increment(-costCoins);
+        updateFields["cookies"] = increment(-costCoins);
+
+        isPulling = true; toggleButtons(true);
+        const display = document.getElementById("display");
+        display.innerHTML = "";
+        
+        const results = [];
+        let recycledCoinsGained = 0;
+        let ps = userData.pitySEC || 0, pe = userData.pityEXR || 0;
+
+        let stockUpdates = {};
+        for (const c of allCards) {
+            if (c.rarity === "ADMIN CHRISTMAS" || c.rarity === "SECRET CHRISTMAS" || c.rarity === "USEC CHRISTMAS") {
+                const stockRef = doc(db, "server_stats", `christmas_stock_${c.key}`);
+                const snap = await getDoc(stockRef);
+                cardStocks[c.key] = snap.exists() ? (snap.data().count || 0) : 0;
+            }
+        }
+
+        const hasLuckBuff = isLuckBuffActive();
+
+        const activeCards = allCards.map(c => {
+            let modRate = c.rate;
+            if (hasLuckBuff && ["ADMIN CHRISTMAS", "SECRET CHRISTMAS", "USEC CHRISTMAS", "EXR CHRISTMAS", "SEC CHRISTMAS"].includes(c.rarity)) {
+                modRate = modRate * 50;
+            }
+
+            if (c.rarity === "ADMIN CHRISTMAS" && (cardStocks[c.key] || 0) >= 1000) {
+                modRate = 0;
+            } else if (c.rarity === "SECRET CHRISTMAS" && (cardStocks[c.key] || 0) >= 5500) {
+                modRate = 0;
+            } else if (c.rarity === "USEC CHRISTMAS" && (cardStocks[c.key] || 0) >= 6500) {
+                modRate = 0;
+            }
+            return { ...c, currentRate: modRate };
+        });
+
+        const totalWeight = activeCards.reduce((s, c) => s + c.currentRate, 0);
+
+        for (let i = 0; i < amount; i++) {
+            ps++; pe++;
+            let win = null;
+            if (pe >= 900) { win = activeCards.find(c => c.rarity === "EXR CHRISTMAS"); pe = 0; }
+            else if (ps >= 550) { win = activeCards.find(c => c.rarity === "SEC CHRISTMAS"); ps = 0; }
+            else {
+                let r = Math.random() * totalWeight, curr = 0;
+                for (const c of activeCards) { curr += c.currentRate; if (r <= curr) { win = c; break; } }
+            }
+            if (!win) win = activeCards.find(c => c.rarity.startsWith("C"));
+
+            if (win.rarity === "SEC CHRISTMAS") ps = 0;
+            if (win.rarity === "EXR CHRISTMAS") { pe = 0; ps = 0; }
+
+            if (win.rarity === "ADMIN CHRISTMAS") {
+                let currentCount = cardStocks[win.key] || 0;
+                if (currentCount < 1000) {
+                    cardStocks[win.key] = currentCount + 1;
+                    stockUpdates[win.key] = cardStocks[win.key];
+                    sendBroadcast(`👑 <span class="rainbow-text">NO WAY!!!</span> คุณ <span class="rainbow-text">${currentUserName}</span> สุ่มได้การ์ดระดับ [ADMIN] ${win.name} ใบที่ ${cardStocks[win.key].toLocaleString()}/1,000! 🎄✨`, true);
+                } else {
+                    win = activeCards.find(c => c.rarity === "SECRET CHRISTMAS") || win;
+                }
+            }
+
+            if (win.rarity === "SECRET CHRISTMAS") {
+                let currentCount = cardStocks[win.key] || 0;
+                if (currentCount < 5500) {
+                    cardStocks[win.key] = currentCount + 1;
+                    stockUpdates[win.key] = cardStocks[win.key];
+                    sendBroadcast(` เมอร์รี่คริสต์มาส! คุณ ${currentUserName} สุ่มได้ [SECRET] ${win.name} (ใบที่ ${cardStocks[win.key].toLocaleString()}/5,500)!`);
+                } else { 
+                    win = activeCards.find(c => c.rarity === "EXR CHRISTMAS") || win; 
+                }
+            } else if (win.rarity === "USEC CHRISTMAS") {
+                let currentCount = cardStocks[win.key] || 0;
+                if (currentCount < 6500) {
+                    cardStocks[win.key] = currentCount + 1;
+                    stockUpdates[win.key] = cardStocks[win.key];
+                    sendBroadcast(` เมอร์รี่คริสต์มาส! คุณ ${currentUserName} สุ่มได้ [USEC] ${win.name} (ใบที่ ${cardStocks[win.key].toLocaleString()}/6,500)!`);
+                } else { 
+                    win = activeCards.find(c => c.rarity === "EXR CHRISTMAS") || win; 
+                }
+            } else if (win.rarity === "EXR CHRISTMAS") {
+                sendBroadcast(` ว้าว! คุณ ${currentUserName} สุ่มได้การ์ด [EXR] ${win.name}!`);
+            }
+
+            let isAutoRecycled = autoRecycleRarities.includes(win.rarity);
+            let coinReward = 0;
+
+            if (isAutoRecycled) {
+                if (win.rarity.includes("C")) coinReward = 5;
+                else if (win.rarity.includes("U")) coinReward = 10;
+                else if (win.rarity.includes("R")) coinReward = 25;
+                else if (win.rarity.includes("SR")) coinReward = 50;
+                else if (win.rarity.includes("SSR")) coinReward = 100;
+                else if (win.rarity.includes("UR")) coinReward = 250;
+                else coinReward = 15;
+
+                recycledCoinsGained += coinReward;
+            } else {
+                results.push({ name: win.name, rarity: win.rarity, img: win.img, obtainedDate: Date.now(), level: 1, status: "CHRISTMAS", source: "Gacha ตู้ CHRISTMAS", tag: "CHRISTMAS EVENT" });
+            }
+            
+            const wrapperEl = document.createElement("div");
+            wrapperEl.className = "card-container-wrapper";
+
+            const cardEl = document.createElement("div");
+            cardEl.className = "card";
+            cardEl.innerHTML = `<div class="card-inner"><div class="card-front"><img src="${win.img}"></div><div class="card-back"></div></div>`;
+            wrapperEl.appendChild(cardEl);
+
+            if (isAutoRecycled) {
+                const tagEl = document.createElement("div");
+                tagEl.className = "recycled-tag";
+                tagEl.innerText = `♻️ ย่อยออโต้ +${coinReward} 🍪`;
+                wrapperEl.appendChild(tagEl);
+            }
+
+            display.appendChild(wrapperEl);
+            setTimeout(() => cardEl.classList.add("revealed"), i * 150);
+
+            if (["ADMIN CHRISTMAS", "EXR CHRISTMAS", "SECRET CHRISTMAS", "USEC CHRISTMAS"].includes(win.rarity)) await playEXRCutscene();
+            else if (["SEC CHRISTMAS", "SUR CHRISTMAS", "SSR CHRISTMAS", "UR CHRISTMAS"].includes(win.rarity)) triggerShake();
+        }
+
+        let finalPlayerLv = parseInt(userData.playerLevel) || 1;
+        let finalPlayerExp = parseInt(userData.playerExp) || 0;
+        finalPlayerExp += playerExpGained;
+        let isLeveledUp = false;
+
+        while (finalPlayerExp >= getRequiredExpForLevel(finalPlayerLv)) {
+            finalPlayerExp -= getRequiredExpForLevel(finalPlayerLv);
+            finalPlayerLv++;
+            isLeveledUp = true;
+        }
+
+        updateFields["pitySEC"] = ps;
+        updateFields["pityEXR"] = pe;
+        updateFields["passExp"] = increment(passExpGained);
+        updateFields["playerLevel"] = finalPlayerLv;
+        updateFields["playerExp"] = finalPlayerExp;
+        
+        if (results.length > 0) {
+            updateFields["collection"] = arrayUnion(...results);
+        }
+
+        if (recycledCoinsGained > 0) {
+            updateFields["cookie_coins"] = increment(-costCoins + recycledCoinsGained);
+            updateFields["cookies"] = increment(-costCoins + recycledCoinsGained);
+        }
+
+        let promises = [updateDoc(doc(db, "users", currentUserUID), updateFields)];
+        for (const [key, countVal] of Object.entries(stockUpdates)) {
+            const stockRef = doc(db, "server_stats", `christmas_stock_${key}`);
+            promises.push(setDoc(stockRef, { count: countVal }));
+        }
+        await Promise.all(promises);
+
+        isPulling = false; toggleButtons(false);
+
+        const gachaBox = document.getElementById("gacha-box-container");
+        if (gachaBox) {
+            const rect = gachaBox.getBoundingClientRect();
+            if (rect.bottom > window.innerHeight) {
+                window.scrollBy({ top: rect.bottom - window.innerHeight + 20, behavior: 'smooth' });
+            }
+        }
+
+        if (isLeveledUp) {
+            Swal.fire({
+                title: '🎉 ยินดีด้วย เลเวลอัปแล้ว! 🎉',
+                html: `<div style="font-size: 1.1rem; margin: 10px 0;">คุณได้เลื่อนระดับเป็น <span style="color: #ffb703; font-weight: bold; font-size: 1.4rem;">LV. ${finalPlayerLv}</span></div>`,
+                icon: 'success', background: '#0f241a', color: '#fff', confirmButtonColor: '#e63946', confirmButtonText: 'รับทราบ!'
+            });
+        }
+    }
+
+    async function playEXRCutscene() {
+        const overlay = document.getElementById("cutscene-overlay");
+        overlay.style.display = "flex";
+        await new Promise(r => setTimeout(r, 1200));
+        overlay.style.display = "none";
+        const flash = document.createElement("div"); flash.className="exr-flash";
+        document.body.appendChild(flash); setTimeout(() => flash.remove(), 800);
+    }
+
+    function triggerShake() {
+        document.body.classList.add("shake-heavy");
+        setTimeout(() => document.body.classList.remove("shake-heavy"), 500);
+    }
+
+    function toggleButtons(d) {
+        document.getElementById("pull-5").disabled = d;
+        document.getElementById("pull-10").disabled = d;
+        document.getElementById("pull-50").disabled = d;
+    }
+
+    // --- HELPER FIND CARD IMAGE (ค้นหาทั้งจากตู้สุ่มและข้อมูลคราฟต์เฉพาะ) ---
+    function getCardImg(name, rarity) {
+        const craftFound = craftOnlyCards.find(c => c.name === name && c.rarity === rarity);
+        if (craftFound) return craftFound.img;
+
+        if (rarity === "SECRET CHRISTMAS" && name === "การ์ดระดับ SECRET") {
+            const anySecret = allCards.find(c => c.rarity === "SECRET CHRISTMAS");
+            if (anySecret) return anySecret.img;
+        }
+
+        const found = allCards.find(c => c.name === name && c.rarity === rarity);
+        if (found) return found.img;
+
+        const foundByName = allCards.find(c => c.name === name);
+        if (foundByName) return foundByName.img;
+
+        return "https://i.pinimg.com/736x/4d/01/be/4d01beb0c0e657cfad968ae30c04daa9.jpg";
+    }
+
+    // --- CRAFTING SYSTEM LOGIC ---
+    const craftRecipes = [
+        {
+            toRarity: "SR CHRISTMAS",
+            toName: "Sea Fairy Cookie",
+            durationHours: 1,
+            requirements: [
+                { name: "Frostrock Cookie", count: 5, rarity: "C CHRISTMAS" },
+                { name: "Pancake Cookie", count: 5, rarity: "C CHRISTMAS" }
+            ]
+        },
+        {
+            toRarity: "SSR CHRISTMAS",
+            toName: "Agar Agar Cookie",
+            durationHours: 2,
+            requirements: [
+                { name: "Sea Fairy Cookie", count: 5, rarity: "SR CHRISTMAS" },
+                { name: "DJ Miya (SR)", count: 5, rarity: "SR CHRISTMAS" }
+            ]
+        },
+        {
+            toRarity: "UR CHRISTMAS",
+            toName: "Eternal Sugar Cookie",
+            durationHours: 3,
+            requirements: [
+                { name: "Agar Agar Cookie", count: 3, rarity: "SSR CHRISTMAS" },
+                { name: "Blue Lily Cookie", count: 3, rarity: "SSR CHRISTMAS" }
+            ]
+        },
+        {
+            toRarity: "EXR CHRISTMAS",
+            toName: "Wrath of the Dragons",
+            durationHours: 5,
+            requirements: [
+                { name: "Eternal Sugar Cookie", count: 5, rarity: "UR CHRISTMAS" }
+            ]
+        },
+        {
+            toRarity: "USEC CHRISTMAS",
+            toName: "พระอิศวร",
+            durationHours: 7,
+            requirements: [
+                { name: "Wrath of the Dragons", count: 3, rarity: "EXR CHRISTMAS" }
+            ]
+        },
+        {
+            toRarity: "SECRET CHRISTMAS",
+            toName: "Icicle Yeti Cookie",
+            durationHours: 9,
+            requirements: [
+                { name: "พระอิศวร", count: 3, rarity: "USEC CHRISTMAS" }
+            ]
+        },
+        {
+            toRarity: "ADMIN CHRISTMAS",
+            toName: "Cookiemals",
+            durationHours: 24,
+            limitedMax: ADMIN_CRAFT_MAX,
+            isAdminCraft: true,
+            requirements: [
+                { name: "Icicle Yeti Cookie", count: 2, rarity: "SECRET CHRISTMAS", matchAnyInRarity: true }
+            ]
+        }
+    ];
+
+    function getOwnedCountForReq(collection, req) {
+        if (req.matchAnyInRarity) {
+            return collection.filter(c => c.rarity === req.rarity).length;
+        }
+        return collection.filter(c => c.name === req.name && c.rarity === req.rarity).length;
+    }
+
+    window.openCraftModal = () => {
+        renderCraftingRecipes();
+        renderCraftQueue();
+        document.getElementById("craftModal").style.display = "block";
+    };
+
+    window.closeCraftModal = () => {
+        document.getElementById("craftModal").style.display = "none";
+    };
+
+    function renderCraftingRecipes() {
+        const listEl = document.getElementById("craft-recipes-list");
+        if (!userData || !userData.collection) {
+            listEl.innerHTML = `<div style="font-size:0.8rem; color:#aaa; text-align:center;">ไม่พบข้อมูลคลังการ์ดของคุณ</div>`;
+            return;
+        }
+
+        const activeCrafts = userData.activeCrafts || [];
+
+        listEl.innerHTML = craftRecipes.map(recipe => {
+            const isAlreadyCrafting = activeCrafts.some(job => job.toRarity === recipe.toRarity && job.toName === recipe.toName);
+            let timeStr = recipe.durationHours >= 24 ? `${Math.round(recipe.durationHours / 24)} วัน` : `${recipe.durationHours} ชั่วโมง`;
+
+            const isAdminSoldOut = recipe.isAdminCraft && adminCraftStock >= ADMIN_CRAFT_MAX;
+            const remainingAdminCraft = Math.max(0, ADMIN_CRAFT_MAX - adminCraftStock);
+
+            let hasAllReqs = true;
+            let materialsHtml = recipe.requirements.map((req, idx) => {
+                const ownedCount = getOwnedCountForReq(userData.collection, req);
+                const isSufficient = ownedCount >= req.count;
+                if (!isSufficient) hasAllReqs = false;
+                const imgSrc = getCardImg(req.name, req.rarity);
+
+                let plusHtml = (idx > 0) ? `<span class="craft-plus-icon">+</span>` : '';
+
+                return `
+                    ${plusHtml}
+                    <div class="craft-card-preview" title="${req.name} (${ownedCount}/${req.count})">
+                        <img src="${imgSrc}" class="craft-card-thumb" style="border-color: ${isSufficient ? '#2ed573' : '#ff6b6b'};">
+                        <span style="font-size:0.65rem; color: ${isSufficient ? '#2ed573' : '#ff6b6b'}; font-weight:bold;">x${req.count} (${ownedCount})</span>
+                    </div>
+                `;
+            }).join('');
+
+            const resultImgSrc = getCardImg(recipe.toName, recipe.toRarity);
+
+            let btnHtml = '';
+            if (isAdminSoldOut) {
+                btnHtml = `<button class="btn-craft" style="background:#555; cursor:not-allowed;" disabled>ครบโควตา 500 ใบ</button>`;
+            } else if (isAlreadyCrafting) {
+                btnHtml = `<button class="btn-craft" style="background:#555; cursor:not-allowed;" disabled>⏳ กำลังคราฟต์</button>`;
+            } else if (!hasAllReqs) {
+                btnHtml = `<button class="btn-craft" style="background:#333; cursor:not-allowed;" disabled>วัตถุดิบไม่พอ</button>`;
+            } else {
+                btnHtml = `<button class="btn-craft" onclick='startCustomCraft(${JSON.stringify(recipe)})'>🚀 คราฟต์</button>`;
+            }
+
+            const quotaBadge = recipe.isAdminCraft
+                ? `<span style="font-size:0.72rem; color:${isAdminSoldOut ? '#ff6b6b' : '#2ed573'}; margin-left:6px;">(เหลือ ${remainingAdminCraft.toLocaleString()}/${ADMIN_CRAFT_MAX.toLocaleString()} ใบ)</span>`
+                : '';
+
+            return `
+                <div class="craft-recipe-card" style="${recipe.isAdminCraft ? 'border-color: #ff0055; box-shadow: 0 0 12px rgba(255, 0, 85, 0.25);' : ''}">
+                    <div class="craft-header-row">
+                        <span>🛠️ สูตรคราฟต์: <b style="color: ${getRarityColor(recipe.toRarity)};">[${recipe.toRarity}]</b>${quotaBadge}</span>
+                        <span style="font-size:0.75rem; color:#ffb703;">⏱️ ${timeStr}</span>
+                    </div>
+                    <div class="craft-body-flex">
+                        <div class="craft-materials-box">
+                            ${materialsHtml}
+                            <span class="craft-arrow-icon">➡️</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="craft-card-preview" title="${recipe.toName} (${recipe.toRarity})">
+                                <img src="${resultImgSrc}" class="craft-card-thumb" style="border-color: ${getRarityColor(recipe.toRarity)};">
+                                <span style="font-size:0.65rem; color: ${getRarityColor(recipe.toRarity)}; font-weight:bold;">${recipe.toName}</span>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    window.startCustomCraft = async (recipe) => {
+        if (!userData || !userData.collection) return;
+
+        const activeCrafts = userData.activeCrafts || [];
+        if (activeCrafts.some(job => job.toRarity === recipe.toRarity && job.toName === recipe.toName)) {
+            return Swal.fire('ไม่สามารถคราฟต์ซ้ำได้!', `คุณกำลังดำเนินการคราฟต์ [${recipe.toName}] ค้างไว้`, 'warning');
+        }
+
+        if (recipe.isAdminCraft) {
+            const adminCraftRef = doc(db, "server_stats", `christmas_stock_${ADMIN_CRAFT_STOCK_KEY}`);
+            const snap = await getDoc(adminCraftRef);
+            const latestAdminStock = snap.exists() ? (snap.data().count || 0) : adminCraftStock;
+            if (latestAdminStock >= ADMIN_CRAFT_MAX) {
+                return Swal.fire('โควตาคราฟต์เต็มแล้ว!', `การ์ดระดับ ADMIN จากการคราฟต์ถูกสร้างครบ ${ADMIN_CRAFT_MAX} ใบแล้ว`, 'error');
+            }
+        }
+
+        let updatedCollection = [...userData.collection];
+
+        for (const req of recipe.requirements) {
+            const ownedCount = getOwnedCountForReq(updatedCollection, req);
+            if (ownedCount < req.count) {
+                return Swal.fire('วัตถุดิบไม่เพียงพอ!', `คุณมี ${req.name} (${req.rarity}) ไม่ครบตามจำนวนที่กำหนด`, 'error');
+            }
+            for (let i = 0; i < req.count; i++) {
+                let index = req.matchAnyInRarity
+                    ? updatedCollection.findIndex(c => c.rarity === req.rarity)
+                    : updatedCollection.findIndex(c => c.name === req.name && c.rarity === req.rarity);
+                if (index !== -1) {
+                    updatedCollection.splice(index, 1);
+                }
+            }
+        }
+
+        if (!recipe.isAdminCraft && (recipe.toRarity === "SECRET CHRISTMAS" || recipe.toRarity === "ADMIN CHRISTMAS")) {
+            let targetKey = recipe.toRarity === "ADMIN CHRISTMAS" ? "admin_christmas" : "starfruit_secret";
+            let maxLimit = recipe.toRarity === "ADMIN CHRISTMAS" ? 1000 : 5500;
+            let currentStock = cardStocks[targetKey] || 0;
+            if (currentStock >= maxLimit) {
+                return Swal.fire('การ์ดหมดเขตจำกัด!', `การ์ดระดับ ${recipe.toRarity} ถูกคราฟต์เต็มจำนวนจำกัดแล้ว`, 'error');
+            }
+        }
+
+        const finishTime = Date.now() + (recipe.durationHours * 60 * 60 * 1000);
+        const newCraftJob = {
+            toRarity: recipe.toRarity,
+            toName: recipe.toName,
+            isAdminCraft: !!recipe.isAdminCraft,
+            finishTime,
+            id: 'craft_' + Date.now() + Math.random().toString(36).substr(2, 5)
+        };
+
+        activeCrafts.push(newCraftJob);
+
+        try {
+            await updateDoc(doc(db, "users", currentUserUID), {
+                collection: updatedCollection,
+                activeCrafts: activeCrafts
+            });
+
+            Swal.fire({
+                icon: 'success',
+                title: 'เริ่มคราฟต์สำเร็จ!',
+                text: `ระบบกำลังดำเนินการคราฟต์ [${recipe.toName}] ใช้เวลาประมาณ ${recipe.durationHours >= 24 ? Math.round(recipe.durationHours / 24) + ' วัน' : recipe.durationHours + ' ชม.'}`,
+                background: '#0f241a',
+                color: '#fff',
+                confirmButtonColor: '#e63946',
+                timer: 2000
+            });
+
+            renderCraftingRecipes();
+            renderCraftQueue();
+        } catch (err) {
+            console.error(err);
+            Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถเริ่มคราฟต์ได้', 'error');
+        }
+    };
+
+    function renderCraftQueue() {
+        const queueListEl = document.getElementById("craft-queue-list");
+        if (!userData || !userData.activeCrafts || userData.activeCrafts.length === 0) {
+            queueListEl.innerHTML = `<div style="font-size: 0.78rem; color: #888; text-align: center; padding: 10px;">ไม่มีคิวคราฟต์ในขณะนี้</div>`;
+            return;
+        }
+
+        const now = Date.now();
+        queueListEl.innerHTML = userData.activeCrafts.map(job => {
+            const timeLeft = job.finishTime - now;
+            let timeText = "";
+            let isReady = timeLeft <= 0;
+
+            if (isReady) {
+                timeText = `<span style="color: #2ed573; font-weight: bold;">พร้อมรับแล้ว! 🎉</span>`;
+            } else {
+                const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                const mins = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                timeText = `เหลือเวลา: ${hours}ชม. ${mins}น. ${secs}ว.`;
+            }
+
+            return `
+                <div class="crafting-queue-item">
+                    <div>
+                        <b>คราฟต์: <span style="color:${getRarityColor(job.toRarity)};">[${job.toRarity}] ${job.toName}</span></b>
+                        <div style="font-size: 0.7rem; color: #aaa;">${timeText}</div>
+                    </div>
+                    ${isReady ? `<button class="btn-craft" style="padding: 4px 8px;" onclick="claimCraft('${job.id}')">🎁 รับการ์ด</button>` : `<span style="font-size:0.75rem; color:#ffb703;">กำลังคราฟต์...</span>`}
+                </div>
+            `;
+        }).join('');
+    }
+
+    async function checkCompletedCrafts() {
+        if (!userData || !userData.activeCrafts || userData.activeCrafts.length === 0) return;
+        renderCraftQueue();
+    }
+
+    window.claimCraft = async (jobId) => {
+        if (!userData || !userData.activeCrafts) return;
+        const job = userData.activeCrafts.find(j => j.id === jobId);
+        if (!job || Date.now() < job.finishTime) return;
+
+        let selectedCardTemplate = craftOnlyCards.find(c => c.name === job.toName && c.rarity === job.toRarity);
+        if (!selectedCardTemplate) {
+            selectedCardTemplate = allCards.find(c => c.name === job.toName && c.rarity === job.toRarity) || allCards[0];
+        }
+
+        const updatedActiveCrafts = userData.activeCrafts.filter(j => j.id !== jobId);
+
+        if (job.isAdminCraft || job.toRarity === "ADMIN CHRISTMAS") {
+            const adminCraftRef = doc(db, "server_stats", `christmas_stock_${ADMIN_CRAFT_STOCK_KEY}`);
+            const snap = await getDoc(adminCraftRef);
+            const currentAdminCount = snap.exists() ? (snap.data().count || 0) : adminCraftStock;
+
+            if (currentAdminCount >= ADMIN_CRAFT_MAX) {
+                await updateDoc(doc(db, "users", currentUserUID), {
+                    activeCrafts: updatedActiveCrafts
+                });
+                renderCraftingRecipes();
+                renderCraftQueue();
+                return Swal.fire({
+                    icon: 'info',
+                    title: 'โควตาคราฟต์เต็มแล้ว!',
+                    text: `การ์ดระดับ ADMIN จากการคราฟต์ครบ ${ADMIN_CRAFT_MAX} ใบแล้ว จึงไม่สามารถรับเพิ่มได้`,
+                    background: '#0f241a',
+                    color: '#fff',
+                    confirmButtonColor: '#e63946'
+                });
+            }
+
+            const nextAdminCount = currentAdminCount + 1;
+            adminCraftStock = nextAdminCount;
+            await setDoc(adminCraftRef, { count: nextAdminCount });
+            sendBroadcast(`👑 <span class="rainbow-text">CRAFT LEGEND!</span> คุณ <span class="rainbow-text">${currentUserName}</span> คราฟต์การ์ด [ADMIN] ${selectedCardTemplate.name} ใบที่ ${nextAdminCount.toLocaleString()}/${ADMIN_CRAFT_MAX.toLocaleString()}! 🎄✨`, true);
+        } else if (job.toRarity === "SECRET CHRISTMAS" || job.toRarity === "USEC CHRISTMAS") {
+            let targetKey = job.toRarity === "SECRET CHRISTMAS" ? "starfruit_secret" : "phra_isuan_usec";
+            let maxLimit = job.toRarity === "SECRET CHRISTMAS" ? 5500 : 6500;
+            let currentStock = cardStocks[targetKey] || 0;
+
+            if (currentStock < maxLimit) {
+                cardStocks[targetKey] = currentStock + 1;
+                const stockRef = doc(db, "server_stats", `christmas_stock_${targetKey}`);
+                await setDoc(stockRef, { count: cardStocks[targetKey] });
+
+                if (job.toRarity === "SECRET CHRISTMAS") {
+                    sendBroadcast(`🎄 เมอร์รี่คริสต์มาส! คุณ ${currentUserName} คราฟต์สำเร็จการ์ด [SECRET] ${selectedCardTemplate.name} (ใบที่ ${cardStocks[targetKey].toLocaleString()}/5,500)!`);
+                }
+            }
+        }
+
+        const newCardItem = {
+            name: selectedCardTemplate.name,
+            rarity: selectedCardTemplate.rarity,
+            img: selectedCardTemplate.img,
+            obtainedDate: Date.now(),
+            level: 1,
+            status: "CHRISTMAS",
+            source: "Crafting ตู้ CHRISTMAS",
+            tag: "CHRISTMAS EVENT"
+        };
+
+        try {
+            await updateDoc(doc(db, "users", currentUserUID), {
+                collection: arrayUnion(newCardItem),
+                activeCrafts: updatedActiveCrafts
+            });
+
+            Swal.fire({
+                icon: 'success',
+                title: 'รับการ์ดสำเร็จ! 🎉',
+                html: `คุณได้รับ <b style="color:${getRarityColor(job.toRarity)}">[${job.toRarity}] ${selectedCardTemplate.name}</b> !`,
+                background: '#0f241a',
+                color: '#fff',
+                confirmButtonColor: '#e63946'
+            });
+
+            renderCraftingRecipes();
+            renderCraftQueue();
+        } catch (err) {
+            console.error(err);
+            Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถรับการ์ดได้', 'error');
+        }
+    };
+
+    window.openDeleteModal = () => {
+        const checkboxes = document.querySelectorAll("#delete-rarity-options input[type='checkbox']");
+        checkboxes.forEach(cb => {
+            cb.checked = autoRecycleRarities.includes(cb.value);
+        });
+        document.getElementById("deleteModal").style.display = "block";
+    };
+
+    window.closeDeleteModal = () => {
+        document.getElementById("deleteModal").style.display = "none";
+    };
+
+    window.saveAutoRecycleSettings = () => {
+        const checkboxes = document.querySelectorAll("#delete-rarity-options input[type='checkbox']:checked");
+        autoRecycleRarities = Array.from(checkboxes).map(cb => cb.value);
+        
+        localStorage.setItem("christmas_auto_recycle", JSON.stringify(autoRecycleRarities));
+
+        closeDeleteModal();
+        Swal.fire({
+            icon: 'success',
+            title: 'บันทึกสำเร็จ!',
+            text: 'ตั้งค่าระบบย่อยการ์ดออโต้เรียบร้อยแล้ว',
+            background: '#0f241a',
+            color: '#fff',
+            confirmButtonColor: '#e63946',
+            timer: 1500
+        });
+    };
+
+    window.openModal = () => {
+        const body = document.getElementById("rate-list-body");
+        const hasLuckBuff = isLuckBuffActive();
+
+        body.innerHTML = allCards.map(c => {
+            let stockInfo = "";
+            let displayRate = c.rate;
+
+            if (hasLuckBuff && ["ADMIN CHRISTMAS", "SECRET CHRISTMAS", "USEC CHRISTMAS", "EXR CHRISTMAS", "SEC CHRISTMAS"].includes(c.rarity)) {
+                displayRate = c.rate * 50;
+            }
+
+            if (c.rarity === "ADMIN CHRISTMAS") {
+                let current = cardStocks[c.key] || 0;
+                let remaining = 1000 - current;
+                if (remaining < 0) remaining = 0;
+                stockInfo = `<div style="font-size:0.7rem; color:#ff0055; font-weight:bold;">เหลือ: ${remaining.toLocaleString()} / 1,000 ใบ</div>`;
+            } else if (c.rarity === "SECRET CHRISTMAS") {
+                let current = cardStocks[c.key] || 0;
+                let remaining = 5500 - current;
+                if (remaining < 0) remaining = 0;
+                stockInfo = `<div style="font-size:0.7rem; color:#ffb703;">เหลือ: ${remaining.toLocaleString()} / 5,500 ใบ</div>`;
+            } else if (c.rarity === "USEC CHRISTMAS") {
+                let current = cardStocks[c.key] || 0;
+                let remaining = 6500 - current;
+                if (remaining < 0) remaining = 0;
+                stockInfo = `<div style="font-size:0.7rem; color:#ff9900;">เหลือ: ${remaining.toLocaleString()} / 6,500 ใบ</div>`;
+            }
+
+            return `
+                <tr>
+                    <td><img src="${c.img}" class="modal-card-img"></td>
+                    <td>
+                        <div style="font-weight:bold; font-size:0.85rem; color: ${getRarityColor(c.rarity)};">[${c.rarity}]</div>
+                        <div style="font-size: 0.8rem;">${c.name}</div>
+                        ${stockInfo}
+                    </td>
+                    <td style="text-align:right; font-weight:bold; font-size:0.85rem; color:#ffb703;">${displayRate}%</td>
+                </tr>
+            `;
+        }).join('');
+        document.getElementById("rateModal").style.display = "block";
+    }
+
+    window.closeModal = () => document.getElementById("rateModal").style.display = "none";
+
+    function getRarityColor(rarity) {
+        if (rarity.includes("ADMIN")) return '#ff0055';
+        if (rarity.includes("SECRET")) return '#ffffff';
+        if (rarity.includes("USEC")) return '#ffb703';
+        if (rarity.includes("EXR")) return '#00e5ff';
+        if (rarity.includes("SEC")) return '#2a9d8f';
+        if (rarity.includes("SUR")) return '#e63946';
+        if (rarity.includes("UR")) return '#2ed573';
+        if (rarity.includes("SSR")) return '#ff6b6b';
+        if (rarity.includes("SR")) return '#ffb703';
+        if (rarity.includes("R")) return '#48cae4';
+        if (rarity.includes("P")) return '#FF2D55';
+        return '#a3cef1';
+    }
+
+    const track = document.getElementById("v-track");
+    const rares = allCards.filter(c => ["ADMIN CHRISTMAS", "SECRET CHRISTMAS", "USEC CHRISTMAS", "EXR CHRISTMAS", "SEC CHRISTMAS", "SUR CHRISTMAS", "UR CHRISTMAS", "SSR CHRISTMAS", "R CHRISTMAS","P CHRISTMAS"].includes(c.rarity));
+    track.innerHTML = [...rares, ...rares].map(c => `<div class="preview-card-item"><img src="${c.img}"></div>`).join('');
+</script>
+</body>
+</html>
