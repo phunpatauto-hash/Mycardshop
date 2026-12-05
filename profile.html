@@ -169,6 +169,14 @@
             animation: xmasHollyGlow 2.4s ease-in-out infinite alternate;
         }
 
+        .whale-title-banner.rank-happy-day-dad {
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.45) 0%, rgba(251, 133, 0, 0.45) 55%, rgba(34, 197, 94, 0.35) 100%);
+            border: 2px solid #ffd166; color: #fffdf7; font-weight: 900;
+            box-shadow: 0 0 24px rgba(255, 183, 3, 0.75), 0 0 14px rgba(34, 197, 94, 0.55);
+            text-shadow: 0 1px 3px rgba(15, 23, 42, 0.9), 0 0 10px rgba(255, 209, 102, 0.75);
+            animation: xmasHollyGlow 2.2s ease-in-out infinite alternate;
+        }
+
         @keyframes xmasHollyGlow {
             0% { transform: scale(1); filter: brightness(1); }
             100% { transform: scale(1.025); filter: brightness(1.08); }
@@ -367,6 +375,9 @@
     let globalUserData = {};
     let previousPlayerLevel = null;
 
+    const FREE_TITLE_NAME = "Happy Day Dad";
+    const FREE_TITLE_DEADLINE = new Date("2026-12-31T23:59:59").getTime();
+
     // กำหนดลิงก์รูปภาพไอคอนของแต่ละยศแยกกันได้เลย (เปลี่ยน URL ของแต่ละยศตามต้องการ)
     const TITLE_ICON_URLS = {
         "Nicely wrapped up for the Holidays!": "https://static.wikia.nocookie.net/dandys-world-robloxhorror/images/9/93/Bobette_Icon.png/revision/latest?cb=20261121065242",
@@ -497,6 +508,17 @@
         );
     }
 
+    function isHappyDayDadUnlocked(userData) {
+        const unlockedTitles = Array.isArray(userData?.titles)
+            ? userData.titles
+            : (Array.isArray(userData?.unlockedTitles) ? userData.unlockedTitles : []);
+        return (
+            Boolean(userData?.happyDayDadClaimed) ||
+            unlockedTitles.includes(FREE_TITLE_NAME) ||
+            userData?.currentTitle === FREE_TITLE_NAME
+        );
+    }
+
     function sanitizeUserData(rawData) {
         return {
             username: rawData?.username || "COLLECTOR",
@@ -507,6 +529,7 @@
             collection: Array.isArray(rawData?.collection) ? rawData.collection : [],
             titles: Array.isArray(rawData?.titles) ? rawData.titles : [],
             xmasClaimedCardTitles: Array.isArray(rawData?.xmasClaimedCardTitles) ? rawData.xmasClaimedCardTitles : [],
+            happyDayDadClaimed: Boolean(rawData?.happyDayDadClaimed),
             claimedLevelRewards: Array.isArray(rawData?.claimedLevelRewards) ? rawData.claimedLevelRewards : [],
             currentTitle: rawData?.currentTitle || "none",
             auctionWins: Number(rawData?.auctionWins || rawData?.auction_wins) || 0,
@@ -1049,6 +1072,8 @@
         const isAuctionGod = unlockedTitles.includes("นักประมูลผู้ชนะตลอดกาล") || auctionWinsCount >= 20;
 
         const isChristmasTime = unlockedTitles.includes("CHRISTMAS is Time");
+        const happyDayDadUnlocked = isHappyDayDadUnlocked(userData);
+        const happyDayDadExpired = Date.now() > FREE_TITLE_DEADLINE;
 
         const xmasCardEntries = XMAS_CARD_TITLES.map(item => ({
             id: item.title,
@@ -1078,6 +1103,16 @@
                 catName: "🎃 หมวดกิจกรรม & พิเศษ (Event & Special)",
                 titles: [
                     { id: 'none', name: '❌ ไม่แสดงฉายา', isUnlocked: true, desc: 'ปิดการแสดงผลฉายาบนหน้าโปรไฟล์ของคุณ' },
+                    {
+                        id: FREE_TITLE_NAME,
+                        name: FREE_TITLE_NAME,
+                        isUnlocked: happyDayDadUnlocked,
+                        desc: happyDayDadUnlocked
+                            ? 'ปลดล็อกจากกิจกรรมกดรับยศฟรีที่หน้าอีเวนต์คริสต์มาส (รับได้ถึง 31 ธ.ค. 2026)'
+                            : (happyDayDadExpired
+                                ? 'หมดเวลากดรับฟรีแล้ว (เปิดรับได้ถึง 31 ธันวาคม 2026 เวลา 23:59:59 น.)'
+                                : 'กดรับฟรีได้ที่หน้าอีเวนต์คริสต์มาส (รับได้ถึงวันที่ 31 ธันวาคม 2026)')
+                    },
                     {
                         id: 'CHRISTMAS is Time',
                         name: 'CHRISTMAS is Time',
@@ -1111,7 +1146,7 @@
                         name: 'happy HALLOWEEN 🎃', 
                         isUnlocked: isHappyHalloween, 
                         desc: 'รับได้จากหน้าอีเว้นท์ halloween_event ในวันที่ 31 ตุลาคม เท่านั้น!',
-                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%A2%E0%B8%A8%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A8.png' 
+                        previewImg: 'https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/%E0%B8%A2%E0%B8%A8%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9.png' 
                     },
                     { 
                         id: 'Halloween is Time 🎃', 
@@ -1326,9 +1361,11 @@
             titleTextEl.innerHTML = `${getTitleIconHTML(data.currentTitle)}<span>${escapeHtml(data.currentTitle)}</span>`;
             titleContainer.style.display = "block";
             
-            titleBanner.classList.remove("rank-pro", "rank-master", "rank-level-traveler", "rank-supreme-guardian", "rank-party-diamonds", "rank-rainbow-ultimate", "rank-auction-starter", "rank-auction-pro", "rank-auction-god", "rank-christmas-time", "rank-xmas-card-hero", "rank-halloween-time", "rank-happy-halloween", "rank-ghost-king-party", "rank-pumpkin-king-rich", "rank-boss-lvl-500");
+            titleBanner.classList.remove("rank-pro", "rank-master", "rank-level-traveler", "rank-supreme-guardian", "rank-party-diamonds", "rank-rainbow-ultimate", "rank-auction-starter", "rank-auction-pro", "rank-auction-god", "rank-christmas-time", "rank-xmas-card-hero", "rank-happy-day-dad", "rank-halloween-time", "rank-happy-halloween", "rank-ghost-king-party", "rank-pumpkin-king-rich", "rank-boss-lvl-500");
             
-            if (data.currentTitle === "CHRISTMAS is Time") {
+            if (data.currentTitle === FREE_TITLE_NAME) {
+                titleBanner.classList.add("rank-happy-day-dad");
+            } else if (data.currentTitle === "CHRISTMAS is Time") {
                 titleBanner.classList.add("rank-christmas-time");
             } else if (xmasCardTitleNames.includes(data.currentTitle)) {
                 titleBanner.classList.add("rank-xmas-card-hero");
