@@ -132,6 +132,75 @@
             gap: 10px;
         }
 
+        /* --- Free Title Gift Box --- */
+        .free-title-box {
+            background: linear-gradient(135deg, rgba(255, 45, 85, 0.16) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(255, 183, 3, 0.14) 100%);
+            border: 2px solid rgba(255, 183, 3, 0.65);
+            border-radius: 22px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 183, 3, 0.14);
+        }
+        .free-title-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 1.15rem;
+            color: #ffd166;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .free-title-badge {
+            background: rgba(46, 213, 115, 0.18);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.4);
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+        .free-title-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+        .free-title-deadline {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #ffccd5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-claim-free-title {
+            background: linear-gradient(135deg, #2ed573, #ffb703);
+            color: #0b1325;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 16px rgba(46, 213, 115, 0.35);
+        }
+        .btn-claim-free-title:hover:not(:disabled) {
+            transform: scale(1.04);
+            box-shadow: 0 0 22px rgba(255, 183, 3, 0.65);
+        }
+        .btn-claim-free-title:disabled {
+            background: #334155;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
         /* --- Special Card Event Inline Section (Redesigned Showcase) --- */
         .special-event-box {
             width: 100%;
@@ -622,6 +691,24 @@
 
     <main class="container">
 
+        <!-- ==================== FREE TITLE GIFT (HAPPY DAY DAD) ==================== -->
+        <div class="free-title-box" id="free-title-section">
+            <div class="free-title-info">
+                <h4>
+                    🎁 กดรับยศฟรี: "Happy Day Dad"
+                    <span class="free-title-badge">รับฟรีไม่มีเงื่อนไข</span>
+                </h4>
+                <p>รับยศ <b>"Happy Day Dad"</b> รับได้ทันทีช่วงกิจกรรมส่งท้ายปี</p>
+                <div class="free-title-deadline">
+                    <span><i class="fas fa-calendar-times" style="color:#ffb703;"></i> รับได้ถึง: <b>31 ธันวาคม 2026</b></span>
+                    <span id="free-title-countdown" style="color:#ffd166; font-weight:700;">กำลังคำนวณเวลา...</span>
+                </div>
+            </div>
+            <button id="btn-claim-free-title" class="btn-claim-free-title" onclick="claimFreeHappyDayDadTitle()" disabled>
+                🎁 กดรับยศ Happy Day Dad
+            </button>
+        </div>
+
         <!-- ==================== 0. SPECIAL CARD EVENT (SHOW INLINE) ==================== -->
         <div class="category-title" id="special-event-section">
             <i class="fas fa-crown"></i> กิจกรรมพิเศษสะสมการ์ด
@@ -765,6 +852,9 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const FREE_TITLE_NAME = "Happy Day Dad";
+    const FREE_TITLE_DEADLINE = new Date("2026-12-31T23:59:59").getTime();
+
     const SPECIAL_EVENT_TITLE = "CHRISTMAS is Time";
     const SPECIAL_EVENT_DEADLINE = new Date("2027-01-10T23:59:59").getTime();
     const SPECIAL_P_CARDS = [
@@ -831,6 +921,93 @@
     window.toggleSidebar = () => {
         document.getElementById("sidebarMenu").classList.toggle("active");
         document.getElementById("sidebarOverlay").classList.toggle("active");
+    };
+
+    function isFreeTitleActive() {
+        return Date.now() <= FREE_TITLE_DEADLINE;
+    }
+
+    function updateFreeTitleCountdown() {
+        const el = document.getElementById("free-title-countdown");
+        if (!el) return;
+        const diff = FREE_TITLE_DEADLINE - Date.now();
+        if (diff <= 0) {
+            el.innerText = "(หมดเวลารับยศฟรีแล้ว — สิ้นสุด 31 ธ.ค. 2026)";
+            el.style.color = "#ff6b6b";
+            return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        el.innerText = `(เหลือเวลา: ${days} วัน ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')})`;
+        el.style.color = "#ffd166";
+    }
+
+    function renderFreeTitleSection() {
+        const btn = document.getElementById("btn-claim-free-title");
+        if (!btn) return;
+        updateFreeTitleCountdown();
+
+        const ownedTitles = (currentUserData && Array.isArray(currentUserData.titles))
+            ? currentUserData.titles
+            : [];
+        const alreadyClaimed = Boolean(currentUserData && currentUserData.happyDayDadClaimed) ||
+            ownedTitles.includes(FREE_TITLE_NAME) ||
+            (currentUserData && currentUserData.currentTitle === FREE_TITLE_NAME);
+
+        if (!currentUserId) {
+            btn.disabled = true;
+            btn.innerText = "กรุณาเข้าสู่ระบบก่อน";
+        } else if (alreadyClaimed) {
+            btn.disabled = true;
+            btn.innerText = "ได้รับยศนี้แล้ว ✔";
+        } else if (!isFreeTitleActive()) {
+            btn.disabled = true;
+            btn.innerText = "หมดเวลารับฟรีแล้ว";
+        } else {
+            btn.disabled = false;
+            btn.innerText = "🎁 กดรับยศ Happy Day Dad";
+        }
+    }
+
+    window.claimFreeHappyDayDadTitle = async () => {
+        if (!currentUserId || !currentUserData) {
+            return Swal.fire("กรุณาเข้าสู่ระบบ", "เข้าสู่ระบบเพื่อกดรับยศฟรี", "warning");
+        }
+
+        if (!isFreeTitleActive()) {
+            return Swal.fire("หมดเวลารับยศฟรี", "สามารถรับยศฟรี Happy Day Dad ได้ถึงวันที่ 31 ธันวาคม 2026 เท่านั้น", "error");
+        }
+
+        const ownedTitles = Array.isArray(currentUserData.titles) ? currentUserData.titles : [];
+        if (currentUserData.happyDayDadClaimed || ownedTitles.includes(FREE_TITLE_NAME) || currentUserData.currentTitle === FREE_TITLE_NAME) {
+            return Swal.fire("ได้รับยศไปแล้ว", `คุณมียศ "${FREE_TITLE_NAME}" เรียบร้อยแล้วครับ`, "info");
+        }
+
+        try {
+            const nextCompleted = getCompletedQuestsCount(currentUserData) + 1;
+            await updateDoc(doc(db, "users", currentUserId), {
+                titles: arrayUnion(FREE_TITLE_NAME),
+                currentTitle: FREE_TITLE_NAME,
+                happyDayDadClaimed: true,
+                happyDayDadClaimedAt: Date.now(),
+                xmasCompletedQuestsCount: nextCompleted
+            });
+
+            renderFreeTitleSection();
+            Swal.fire({
+                title: "🎁 รับยศฟรีสำเร็จ!",
+                html: `คุณได้รับยศ <b style="color:#ffb703;">"${FREE_TITLE_NAME}"</b> เรียบร้อยแล้ว!`,
+                icon: "success",
+                background: "#0f172a",
+                color: "#fff",
+                confirmButtonColor: "#ffb703"
+            });
+        } catch (err) {
+            console.error(err);
+            Swal.fire("เกิดข้อผิดพลาด", "ไม่สามารถรับยศฟรีได้ในขณะนี้", "error");
+        }
     };
 
     window.previewSpecialCard = (encodedCard) => {
@@ -1207,6 +1384,7 @@
         let derived = 0;
         if (userData.lastQuestClaimCycle) derived += 1;
         if (userData.xmasPassLv50ClaimedSeason) derived += 1;
+        if (userData.happyDayDadClaimed) derived += 1;
         const claimedP = Array.isArray(userData.xmasClaimedPCardQuests) ? userData.xmasClaimedPCardQuests : [];
         derived += claimedP.length;
         return derived;
@@ -1629,6 +1807,7 @@
         const eventState = getChristmasEventState();
         updateStatusBanner(eventState);
         updateSpecialCountdown();
+        updateFreeTitleCountdown();
 
         if (currentUserData && lastRenderedEventDay !== null && lastRenderedEventDay !== eventState.day) {
             renderCalendar(currentUserData);
@@ -1658,6 +1837,7 @@
                     document.getElementById("nav-avatar-img").src = avatarUrl;
                     document.getElementById("sidebar-avatar-img").src = avatarUrl;
 
+                    renderFreeTitleSection();
                     renderCalendar(data);
                     updateQuestButtonUI(data);
                     renderSpecialCardSection();
@@ -1668,6 +1848,7 @@
         } else {
             document.getElementById("profile-container").style.display = "none";
             document.getElementById("sidebar-user-card").style.display = "none";
+            renderFreeTitleSection();
             renderCalendar({});
             updateQuestButtonUI({});
             renderSpecialCardSection();
