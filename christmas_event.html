@@ -88,11 +88,6 @@
         .diamond-text { color: #00e5ff; font-weight: bold; }
         .cookie-coin-text { color: #d4a373; font-weight: bold; text-shadow: 0 0 5px rgba(212, 163, 115, 0.5); }
 
-        .btn-blue { 
-            background: linear-gradient(135deg, #2b52ff, #1a36b1); 
-            padding: 10px 22px; border-radius: 12px; font-weight: 600; cursor: pointer; border: none; color: white; text-decoration: none;
-        }
-
         /* --- Christmas Hero --- */
         .hero-christmas { 
             height: 380px; display: flex; flex-direction: column; justify-content: center; align-items: center; 
@@ -618,6 +613,11 @@
             border-color: #c084fc;
             box-shadow: 0 10px 25px rgba(192, 132, 252, 0.3);
         }
+        .event-banner-card.tree {
+            background: linear-gradient(135deg, #134e3a 0%, #0f172a 100%);
+            border-color: #2da87e;
+            box-shadow: 0 10px 25px rgba(45, 168, 126, 0.3);
+        }
         .event-banner-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(230, 57, 70, 0.5); }
         .event-banner-card h3 { font-size: 1.8rem; margin: 0; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         .event-banner-card p { margin: 8px 0 0 0; font-size: 0.95rem; color: #ffccd5; max-width: 75%; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
@@ -646,6 +646,7 @@
         <ul class="sidebar-menu">
             <li><a href="index.html"><i class="fas fa-home"></i> กลับหน้าหลัก</a></li>
             <li><a href="javascript:void(0)" onclick="scrollToSpecialEvent(); toggleSidebar();" style="color: #ffb703;"><i class="fas fa-crown"></i> กิจกรรมพิเศษ</a></li>
+            <li><a href="Tree.html" style="color: #4ade80;"><i class="fas fa-tree"></i> ต้นคริสต์มาสส่วนร่วม</a></li>
             <li><a href="javascript:void(0)" style="color: #ff4d6d;"><i class="fas fa-holly-berry"></i> CHRISTMAS EVENT</a></li>
             <li><a href="event_battle_pass.html"><i class="fas fa-ticket-alt"></i> XMAS BATTLE PASS</a></li>
             <li><a href="collection.html"><i class="fas fa-book-open"></i> สมุดสะสม</a></li>
@@ -679,7 +680,6 @@
                     </div>
                 </div>
             </li>
-            <li><a href="login.html" id="auth-btn" class="btn-blue">เข้าสู่ระบบ</a></li>
         </ul>
     </nav>
 
@@ -830,22 +830,29 @@
                 <p>เข้าสู่หน้าหอคอยแห่งการต่อสู้</p>
                 <i class="fas fa-chess-rook main-icon"></i>
             </div>
+
+            <!-- ต้นคริสต์มาสส่วนร่วม -->
+            <div class="event-banner-card tree" onclick="window.location.href='christmas_Tree.html'">
+                <h3>🎄 ต้นคริสต์มาสส่วนร่วม</h3>
+                <p>ร่วมตกแต่งต้นคริสต์มาส เขียนคำขอพร และเปิดกล่องของขวัญใต้ต้นไม้!</p>
+                <i class="fas fa-tree main-icon"></i>
+            </div>
         </div>
 
     </main>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, doc, onSnapshot, updateDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyCLgMyUiSZcIdBXnefK3SHQiVpSaBm8xoM",
-        authDomain: "sign-up-73f99.firebaseapp.com",
-        projectId: "sign-up-73f99",
-        storageBucket: "sign-up-73f99.appspot.com",
-        messagingSenderId: "916335559099",
-        appId: "1:916335559099:web:3a8ed896ba26e38991849e"
+    const firebaseConfig = { 
+        apiKey: "AIzaSyCLgMyUiSZcIdBXnefK3SHQiVpSaBm8xoM", 
+        authDomain: "sign-up-73f99.firebaseapp.com", 
+        projectId: "sign-up-73f99", 
+        storageBucket: "sign-up-73f99.appspot.com", 
+        messagingSenderId: "916335559099", 
+        appId: "1:916335559099:web:3a8ed896ba26e38991849e" 
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1843,8 +1850,6 @@
                     renderSpecialCardSection();
                 }
             });
-            document.getElementById("auth-btn").innerText = "ออกจากระบบ";
-            document.getElementById("auth-btn").onclick = () => signOut(auth).then(()=>location.reload());
         } else {
             document.getElementById("profile-container").style.display = "none";
             document.getElementById("sidebar-user-card").style.display = "none";
