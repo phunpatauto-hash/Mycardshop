@@ -3,109 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ห้องคราฟต์วัตถุดิบ - My card game</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>ห้องคราฟต์วัตถุดิบ - My Card Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        :root {
+            --bg-main: #0a0b10;
+            --panel-bg: rgba(20, 22, 34, 0.75);
+            --gold-accent: #ffc831;
+            --gold-glow: rgba(255, 200, 49, 0.35);
+            --cyan-accent: #00e5ff;
+            --purple-accent: #a29bfe;
+            --red-ss: #ff3d00;
+        }
+
         * { box-sizing: border-box; }
-        body { font-family: 'Kanit', sans-serif; margin: 0; background-color: #0f0f0f; color: white; line-height: 1.6; }
+        body { 
+            font-family: 'Kanit', sans-serif; 
+            margin: 0; 
+            background: radial-gradient(circle at 50% 0%, #1a1c2e 0%, #0a0b10 80%);
+            background-attachment: fixed;
+            color: white; 
+            line-height: 1.6; 
+            min-height: 100vh;
+        }
         
         /* --- Navbar --- */
         .navbar { 
-            background: rgba(30, 30, 30, 0.8); backdrop-filter: blur(15px);
-            padding: 0 50px; display: flex; justify-content: space-between; align-items: center; 
-            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); height: 75px; 
+            background: rgba(13, 14, 22, 0.85); 
+            backdrop-filter: blur(20px);
+            padding: 0 40px; display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.08); height: 75px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .navbar .logo { font-size: 1.6rem; font-weight: 700; color: #ffc831; text-transform: uppercase; }
+        .navbar .logo { font-size: 1.7rem; font-weight: 700; color: var(--gold-accent); text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 15px var(--gold-glow); }
         .nav-links { list-style: none; display: flex; gap: 25px; margin: 0; align-items: center; }
-        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s; font-size: 0.95rem; cursor: pointer; }
-        .nav-links a:hover { color: #ffc831; }
+        .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s; font-size: 0.95rem; cursor: pointer; font-weight: 400; }
+        .nav-links a:hover { color: var(--gold-accent); text-shadow: 0 0 10px var(--gold-glow); }
         
         .profile-link { 
             text-decoration: none; display: flex; align-items: center; gap: 12px;
-            padding: 6px 18px; border-radius: 50px; background: rgba(255, 255, 255, 0.03); 
-            border: 1px solid rgba(255, 200, 49, 0.2); cursor: pointer; 
+            padding: 6px 18px; border-radius: 50px; background: rgba(255, 255, 255, 0.04); 
+            border: 1px solid rgba(255, 200, 49, 0.3); cursor: pointer; transition: 0.3s;
         }
-        .nav-avatar { width: 35px; height: 35px; border-radius: 12px; border: 2px solid #ffc831; background: #222; object-fit: cover; }
+        .profile-link:hover { border-color: var(--gold-accent); box-shadow: 0 0 15px var(--gold-glow); }
+        .nav-avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold-accent); background: #222; object-fit: cover; }
         
-        .currency-display { display: flex; gap: 12px; font-size: 0.85rem; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 12px; }
-        .point-text { color: #ffc831; font-weight: bold; }
-        .diamond-text { color: #00e5ff; font-weight: bold; }
+        .currency-display { display: flex; gap: 12px; font-size: 0.85rem; border-left: 1px solid rgba(255,255,255,0.15); padding-left: 12px; }
+        .point-text { color: var(--gold-accent); font-weight: bold; }
+        .diamond-text { color: var(--cyan-accent); font-weight: bold; }
         .ticket-normal-text { color: #cbd5e1; font-weight: bold; }
-        .ticket-premium-text { color: #ffc831; font-weight: bold; }
-
-        .btn-blue { 
-            background: linear-gradient(135deg, #2b52ff, #1a36b1); 
-            padding: 10px 22px; border-radius: 12px; font-weight: 600; cursor: pointer; border: none; color: white; text-decoration: none;
-        }
+        .ticket-premium-text { color: var(--gold-accent); font-weight: bold; }
 
         /* --- Crafting Layout --- */
-        .container { max-width: 1140px; margin: 0 auto; padding: 40px 20px; }
+        .container { max-width: 1240px; margin: 0 auto; padding: 36px 20px 64px; }
         
         .page-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 15px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+            margin-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 18px;
         }
-        .page-title { font-size: 2rem; color: #ffc831; font-weight: bold; margin: 0; display: flex; align-items: center; gap: 12px; }
+        .page-title { 
+            font-size: 2.1rem; color: var(--gold-accent); font-weight: 700; margin: 0; 
+            display: flex; align-items: center; gap: 14px; text-shadow: 0 0 20px var(--gold-glow); 
+        }
+        .monthly-quota-pill {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* Multi-Search Toolbar */
+        .search-toolbar {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .search-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .search-box-field {
+            flex: 1;
+            min-width: 240px;
+            background: rgba(10, 11, 16, 0.75);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 13px;
+            padding: 11px 16px;
+            color: #fff;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.94rem;
+            outline: none;
+            transition: 0.25s;
+        }
+        .search-box-field:focus {
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+        .btn-clear-search {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-clear-search:hover {
+            border-color: var(--gold-accent);
+            color: var(--gold-accent);
+        }
+        .search-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+        .search-tags-list {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .search-term-chip {
+            background: rgba(255, 200, 49, 0.14);
+            border: 1px solid rgba(255, 200, 49, 0.38);
+            color: var(--gold-accent);
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
 
         .crafting-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 25px;
         }
 
         /* Crafting Card Style */
         .craft-card {
-            background: linear-gradient(135deg, #1e1e1e 0%, #151515 100%);
-            border: 1px solid rgba(255,255,255,0.05); border-radius: 24px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 24px;
             padding: 25px; display: flex; flex-direction: column; justify-content: space-between;
-            transition: transform 0.3s, border-color 0.3s; position: relative;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
-        .craft-card:hover { transform: translateY(-5px); border-color: #ffc831; }
+        .craft-card::before {
+            content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 1px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+        }
+        .craft-card:hover { transform: translateY(-6px); border-color: var(--gold-accent); box-shadow: 0 15px 30px rgba(255, 200, 49, 0.2); }
 
-        .craft-target { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
-        .target-icon { font-size: 2.5rem; color: #ffc831; background: rgba(255,200,49,0.1); padding: 15px; border-radius: 16px; border: 1px solid rgba(255,200,49,0.2); width: 70px; height: 70px; display: flex; justify-content: center; align-items: center; }
-        .target-info h3 { margin: 0; font-size: 1.2rem; color: #fff; }
-        .target-info p { margin: 4px 0 0 0; font-size: 0.85rem; color: #a0aec0; }
+        .craft-target { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+        .target-icon { 
+            font-size: 2.5rem; color: var(--gold-accent); background: rgba(255,200,49,0.1); 
+            padding: 15px; border-radius: 18px; border: 1px solid rgba(255,200,49,0.3); 
+            width: 75px; height: 75px; display: flex; justify-content: center; align-items: center; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); flex-shrink: 0; overflow: hidden;
+        }
+        .target-icon img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block;
+        }
+        .target-info h3 { margin: 0; font-size: 1.2rem; color: #fff; font-weight: 700; }
+        .target-info p { margin: 6px 0 0 0; font-size: 0.85rem; color: #94a3b8; line-height: 1.4; }
+
+        .quota-subnote {
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: #7dd3fc;
+            font-weight: 600;
+        }
 
         /* --- Rarity Badges Style --- */
         .rarity-badge {
-            padding: 2px 8px;
-            border-radius: 6px;
+            padding: 2px 10px;
+            border-radius: 8px;
             font-size: 0.7rem;
-            font-weight: bold;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             display: inline-block;
-            margin-top: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-top: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
         }
-        /* สีกำกับระดับความหายาก */
-        .rarity-c   { background: #a0aec0; color: #1a202c; } /* Common */
-        .rarity-r   { background: #4299e1; color: #fff; }    /* Rare */
-        .rarity-sr  { background: #9f7aea; color: #fff; }    /* Super Rare */
-        .rarity-ur  { background: linear-gradient(135deg, #ff3d00, #ff9f00); color: #fff; animation: glow 1.5s infinite alternate; } /* Ultra Rare */
+        .rarity-c   { background: #64748b; color: #fff; }
+        .rarity-r   { background: #3b82f6; color: #fff; }
+        .rarity-sr  { background: #8b5cf6; color: #fff; }
+        .rarity-ur  { background: linear-gradient(135deg, #ff3d00, #ff9f00); color: #fff; animation: glow 1.5s infinite alternate; }
 
         @keyframes glow {
-            from { box-shadow: 0 0 5px rgba(255,61,0,0.5); }
-            to { box-shadow: 0 0 15px rgba(255,159,0,0.8); }
+            from { box-shadow: 0 0 6px rgba(255,61,0,0.6); }
+            to { box-shadow: 0 0 16px rgba(255,159,0,0.9); }
         }
 
         /* สูตรผสมไอเทม */
-        .recipe-section { background: rgba(0,0,0,0.2); padding: 15px; border-radius: 16px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.02); }
-        .recipe-title { font-size: 0.85rem; color: #ffc831; font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .recipe-section { background: rgba(10, 11, 16, 0.5); padding: 16px; border-radius: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.05); }
+        .recipe-title { font-size: 0.85rem; color: var(--gold-accent); font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
         .recipe-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 8px; }
         .recipe-item:last-child { margin-bottom: 0; }
         
-        .status-valid { color: #00e676; font-weight: bold; }
-        .status-invalid { color: #ff1744; font-weight: bold; }
+        .status-valid { color: #10b981; font-weight: 700; text-shadow: 0 0 8px rgba(16,185,129,0.3); }
+        .status-invalid { color: #ef4444; font-weight: 700; }
+
+        /* Quantity Stepper (- / +) */
+        .craft-qty-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .craft-qty-label {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .craft-stepper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-qty-step {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 200, 49, 0.35);
+            background: rgba(255, 200, 49, 0.1);
+            color: var(--gold-accent);
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Kanit', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .btn-qty-step:hover:not(:disabled) {
+            background: var(--gold-accent);
+            color: #0a0b10;
+        }
+        .btn-qty-step:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .craft-qty-value {
+            min-width: 46px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+        }
 
         .btn-craft {
-            width: 100%; padding: 14px; border-radius: 14px; font-weight: bold; font-size: 1rem;
-            font-family: 'Kanit', sans-serif; cursor: pointer; border: none; transition: 0.2s;
-            background: linear-gradient(135deg, #ffc831, #ff9f00); color: #000;
-            box-shadow: 0 4px 15px rgba(255,200,49,0.2);
+            width: 100%; padding: 14px; border-radius: 14px; font-weight: 700; font-size: 1rem;
+            font-family: 'Kanit', sans-serif; cursor: pointer; border: none; transition: all 0.3s;
+            background: linear-gradient(135deg, #ffc831, #f59e0b); color: #0a0b10;
+            box-shadow: 0 4px 15px var(--gold-glow);
         }
+        .btn-craft:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,200,49,0.5); }
         .btn-craft:disabled {
-            background: #333; color: #666; cursor: not-allowed; box-shadow: none;
+            background: #1e2030; color: #64748b; cursor: not-allowed; box-shadow: none; border: 1px solid rgba(255,255,255,0.05);
         }
     </style>
 </head>
@@ -117,8 +297,8 @@
             <li><a href="index.html">หน้าแรก</a></li>
             <li><a href="collection.html">สมุดสะสม</a></li>
             <li><a href="bag.html">กระเป๋า</a></li>
-            <li><a href="crafting.html" style="color: #ffc831;">ห้องคราฟต์</a></li>
-            <li id="redeem-tab" style="display: none;"><a href="redeem.html" style="color: #ffc831;">แลกโค้ด</a></li>
+            <li><a href="crafting.html" style="color: var(--gold-accent);">ห้องคราฟต์</a></li>
+            <li id="redeem-tab" style="display: none;"><a href="redeem.html" style="color: var(--gold-accent);">แลกโค้ด</a></li>
             <li><a href="Cookie city.html">Cookie city</a></li>
             <li>
                 <div class="profile-link" id="profile-container" style="display: none;">
@@ -136,13 +316,33 @@
                     </div>
                 </div>
             </li>
-            <li><a href="login.html" id="auth-btn" class="btn-blue">เข้าสู่ระบบ</a></li>
         </ul>
     </nav>
     <main class="container">
         <div class="page-header">
             <h1 class="page-title"><i class="fas fa-cubes"></i> โรงหลอมวัตถุดิบ</h1>
+            <div class="monthly-quota-pill" id="potionA-monthly-header">🧪 potionA เดือนนี้: 0 / 500 ขวด</div>
         </div>
+
+        <section class="search-toolbar">
+            <div class="search-input-wrap">
+                <input
+                    type="text"
+                    id="multiMaterialSearchInput"
+                    class="search-box-field"
+                    placeholder="🔍 ค้นหาหลายชื่อวัตถุดิบหรือไอเทม คั่นด้วยจุลภาค (,) เช่น เกล็ดหิมะ, น้ำตาลก้อน, potionA"
+                >
+                <button type="button" id="btnClearMaterialSearch" class="btn-clear-search">
+                    <i class="fas fa-times"></i> ล้างคำค้นหา
+                </button>
+            </div>
+            <div class="search-meta-row">
+                <div class="search-tags-list" id="activeSearchChips">
+                    <span>พิมพ์หลายชื่อคั่นด้วยเครื่องหมายจุลภาค (,) หรือขึ้นบรรทัดใหม่เพื่อค้นหาพร้อมกัน</span>
+                </div>
+                <span id="searchResultCount">แสดง 0 สูตร</span>
+            </div>
+        </section>
 
         <div class="crafting-grid" id="crafting-container">
             <!-- รายการของสำหรับคราฟต์จะแสดงตรงนี้ -->
@@ -151,7 +351,7 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, doc, onSnapshot, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -168,8 +368,53 @@
     const db = getFirestore(app);
 
     const craftingContainer = document.getElementById("crafting-container");
+    const searchInputEl = document.getElementById("multiMaterialSearchInput");
+    const clearSearchBtnEl = document.getElementById("btnClearMaterialSearch");
+    const activeChipsEl = document.getElementById("activeSearchChips");
+    const searchCountEl = document.getElementById("searchResultCount");
+    const monthlyHeaderEl = document.getElementById("potionA-monthly-header");
+
     let globalUserData = null;
     let currentUserUid = null;
+    let multiSearchRaw = "";
+    const craftQuantities = {};
+    const POTION_A_MONTHLY_LIMIT = 500;
+
+    function getCurrentMonthKey() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        return `${year}-${month}`;
+    }
+
+    function getPotionAMonthlyCrafted(data) {
+        if (!data) return 0;
+        const monthKey = getCurrentMonthKey();
+        const tracker = data.potionAMonthlyCrafted;
+        if (tracker && typeof tracker === "object") {
+            return Math.max(0, Number(tracker[monthKey]) || 0);
+        }
+        return 0;
+    }
+
+    function getPotionARemainingMonthlyQuota(data) {
+        return Math.max(0, POTION_A_MONTHLY_LIMIT - getPotionAMonthlyCrafted(data));
+    }
+
+    function parseMultiSearchTerms(rawText) {
+        return String(rawText || "")
+            .split(/[,;\n]+/)
+            .map(s => s.trim().toLowerCase())
+            .filter(Boolean);
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
 
     // รายชื่อสูตรวัตถุดิบทั้งหมด เรียงลำดับความหายากจาก COMMON -> RARE -> SUPER RARE -> ULTRA RARE
     const craftRecipes = [
@@ -351,7 +596,7 @@
             },
             rewardField: "materials.snowflake.qty",
             rewardName: "เกล็ดหิมะ",
-            rewardDesc: "ผลึกเยือกแข็งลึกลับ มีไอความเย็นแผ่ออกมาตลอดเวลา",
+            rewardDesc: "ผลึกเยือกแข็งลึลับ มีไอความเย็นแผ่ออกมาตลอดเวลา",
             rewardQty: 1,
             isNestedMaterial: true
         },
@@ -524,6 +769,29 @@
 
         // --- ระดับ ULTRA RARE ---
         {
+            id: "potionA",
+            category: "materials",
+            name: "potionA",
+            rarity: "ur",
+            rarityLabel: "ULTRA RARE",
+            desc: "โพชันพิเศษสำหรับใช้ทดแทนการ์ดซ้ำที่ขาดในการอัปเลเวลการ์ด (คราฟต์ได้สูงสุด 500 ขวด/เดือน)",
+            imgSrc: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/potionA.png",
+            styleClass: "background: rgba(56,189,248,0.12); border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.3);",
+            costPoints: 0,
+            monthlyLimit: POTION_A_MONTHLY_LIMIT,
+            reqMaterials: {
+                "materials.special_water_drop.qty": { name: "หยดน้ำพิเศษ", amount: 10, isNested: true, keyPath: "special_water_drop" },
+                "materials.enchanted_stone.qty": { name: "หินอัปเกรดการ์ด", amount: 20, isNested: true, keyPath: "enchanted_stone" },
+                "materials.empty_glass.qty": { name: "แก้วใบเปล่า", amount: 1, isNested: true, keyPath: "empty_glass" }
+            },
+            rewardField: "upgrade_potions",
+            extraRewardField: "materials.potionA.qty",
+            rewardName: "potionA",
+            rewardDesc: "โพชันสำหรับใช้แทนการ์ดซ้ำที่ขาดในการอัปเลเวลการ์ด",
+            rewardQty: 1,
+            isNestedMaterial: false
+        },
+        {
             id: "fluid_iron",
             category: "materials",
             name: "[SS] เหล็กไหล",
@@ -602,6 +870,89 @@
         }
     ];
 
+    function getMaxCraftableCount(recipe) {
+        if (!globalUserData) return 0;
+        let maxCount = Infinity;
+
+        if (recipe.id === "potionA" || recipe.monthlyLimit) {
+            const limit = recipe.monthlyLimit || POTION_A_MONTHLY_LIMIT;
+            const remainingQuota = getPotionARemainingMonthlyQuota(globalUserData);
+            const perCraftGain = Math.max(1, recipe.rewardQty || 1);
+            const possibleByMonthly = Math.floor(Math.min(limit, remainingQuota) / perCraftGain);
+            maxCount = Math.min(maxCount, possibleByMonthly);
+        }
+
+        if (recipe.costPoints > 0) {
+            const possibleByPoints = Math.floor((globalUserData.points || 0) / recipe.costPoints);
+            maxCount = Math.min(maxCount, possibleByPoints);
+        }
+
+        Object.keys(recipe.reqMaterials).forEach(matKey => {
+            const req = recipe.reqMaterials[matKey];
+            let currentOwnQty = 0;
+
+            if (req.isNested) {
+                if (globalUserData.materials && globalUserData.materials[req.keyPath]) {
+                    currentOwnQty = globalUserData.materials[req.keyPath].qty || 0;
+                }
+            } else {
+                currentOwnQty = globalUserData[matKey] || 0;
+            }
+
+            const possibleByMat = Math.floor(currentOwnQty / req.amount);
+            maxCount = Math.min(maxCount, possibleByMat);
+        });
+
+        return maxCount === Infinity ? 999 : Math.max(0, maxCount);
+    }
+
+    function getRecipeQuantity(recipe) {
+        const maxCraftable = getMaxCraftableCount(recipe);
+        const upperLimit = Math.max(1, maxCraftable || 1);
+        const current = craftQuantities[recipe.id] || 1;
+        const clamped = Math.min(Math.max(1, current), upperLimit);
+        craftQuantities[recipe.id] = clamped;
+        return clamped;
+    }
+
+    function doesRecipeMatchSearch(recipe, terms) {
+        if (!terms || terms.length === 0) return true;
+        const searchableNames = [
+            recipe.name,
+            recipe.rewardName,
+            recipe.desc,
+            recipe.rarityLabel,
+            ...Object.values(recipe.reqMaterials || {}).map(m => m.name)
+        ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+        return terms.some(term => searchableNames.includes(term));
+    }
+
+    function updateSearchChipsUI(terms, matchedCount) {
+        searchCountEl.innerText = `แสดง ${matchedCount} / ${craftRecipes.length} สูตร`;
+        if (!terms || terms.length === 0) {
+            activeChipsEl.innerHTML = `<span>พิมพ์หลายชื่อคั่นด้วยเครื่องหมายจุลภาค (,) หรือขึ้นบรรทัดใหม่เพื่อค้นหาพร้อมกัน</span>`;
+            return;
+        }
+        activeChipsEl.innerHTML = terms
+            .map(t => `<span class="search-term-chip"><i class="fas fa-tag"></i> ${escapeHtml(t)}</span>`)
+            .join("");
+    }
+
+    searchInputEl.addEventListener("input", (e) => {
+        multiSearchRaw = e.target.value;
+        renderCraftingRecipes();
+    });
+
+    clearSearchBtnEl.addEventListener("click", () => {
+        multiSearchRaw = "";
+        searchInputEl.value = "";
+        renderCraftingRecipes();
+    });
+
     onAuthStateChanged(auth, (user) => {
         if (user) {
             currentUserUid = user.uid;
@@ -609,6 +960,10 @@
                 if (docSnap.exists()) {
                     const data = docSnap.data();
                     globalUserData = data;
+
+                    const craftedThisMonth = getPotionAMonthlyCrafted(data);
+                    const remainingQuota = getPotionARemainingMonthlyQuota(data);
+                    monthlyHeaderEl.innerHTML = `🧪 potionA เดือนนี้ (${getCurrentMonthKey()}): <b>${craftedThisMonth.toLocaleString()} / ${POTION_A_MONTHLY_LIMIT.toLocaleString()}</b> ขวด (เหลือ ${remainingQuota.toLocaleString()})`;
 
                     document.getElementById("profile-container").style.display = "flex";
                     document.getElementById("user-display").innerText = data.username;
@@ -626,8 +981,6 @@
                     renderCraftingRecipes();
                 }
             });
-            document.getElementById("auth-btn").innerText = "ออกจากระบบ";
-            document.getElementById("auth-btn").onclick = () => signOut(auth).then(()=>location.reload());
             document.getElementById("redeem-tab").style.display = "block";
         } else {
             alert("กรุณาเข้าสู่ระบบก่อนใช้งานหน้าคราฟต์");
@@ -639,23 +992,44 @@
         if (!globalUserData) return;
         craftingContainer.innerHTML = "";
 
-        if(craftRecipes.length === 0) {
-            craftingContainer.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #666; padding: 40px;">ไม่มีรายการคราฟต์ในขณะนี้</div>`;
+        const terms = parseMultiSearchTerms(multiSearchRaw);
+        const filteredRecipes = craftRecipes.filter(r => doesRecipeMatchSearch(r, terms));
+        updateSearchChipsUI(terms, filteredRecipes.length);
+
+        if (filteredRecipes.length === 0) {
+            craftingContainer.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 48px 20px; background: rgba(20,22,34,0.5); border-radius: 20px; border: 1px dashed rgba(255,255,255,0.12);">ไม่พบสูตรคราฟต์ที่ตรงกับชื่อวัตถุดิบที่ค้นหา</div>`;
             return;
         }
 
-        craftRecipes.forEach(recipe => {
-            let canCraft = true;
+        const craftedThisMonth = getPotionAMonthlyCrafted(globalUserData);
+        const remainingPotionAQuota = getPotionARemainingMonthlyQuota(globalUserData);
+
+        filteredRecipes.forEach(recipe => {
+            const qty = getRecipeQuantity(recipe);
+            const maxCraftable = getMaxCraftableCount(recipe);
+            const totalPointsCost = (recipe.costPoints || 0) * qty;
+            const totalRewardQty = (recipe.rewardQty || 1) * qty;
+
+            let canCraft = maxCraftable >= qty;
+            let disabledReasonText = "❌ วัตถุดิบไม่เพียงพอ";
+
+            if (recipe.id === "potionA" && totalRewardQty > remainingPotionAQuota) {
+                canCraft = false;
+                disabledReasonText = remainingPotionAQuota <= 0
+                    ? "🔒 ครบโควต้า 500 ขวด/เดือนนี้แล้ว"
+                    : `🔒 เกินโควต้าเดือนนี้ (เหลือ ${remainingPotionAQuota} ขวด)`;
+            }
+
             let recipeItemsMarkup = "";
 
             if (recipe.costPoints > 0) {
-                const hasPoints = (globalUserData.points || 0) >= recipe.costPoints;
+                const hasPoints = (globalUserData.points || 0) >= totalPointsCost;
                 if (!hasPoints) canCraft = false;
                 recipeItemsMarkup += `
                     <div class="recipe-item">
                         <span>🪙 ทองที่ใช้</span>
                         <span class="${hasPoints ? 'status-valid' : 'status-invalid'}">
-                            ${(globalUserData.points || 0).toLocaleString()} / ${recipe.costPoints.toLocaleString()}
+                            ${(globalUserData.points || 0).toLocaleString()} / ${totalPointsCost.toLocaleString()}
                         </span>
                     </div>
                 `;
@@ -663,6 +1037,7 @@
 
             Object.keys(recipe.reqMaterials).forEach(matKey => {
                 const req = recipe.reqMaterials[matKey];
+                const neededAmount = req.amount * qty;
                 let currentOwnQty = 0;
 
                 if (req.isNested) {
@@ -673,82 +1048,136 @@
                     currentOwnQty = globalUserData[matKey] || 0;
                 }
 
-                const hasEnoughMat = currentOwnQty >= req.amount;
+                const hasEnoughMat = currentOwnQty >= neededAmount;
                 if (!hasEnoughMat) canCraft = false;
 
                 recipeItemsMarkup += `
                     <div class="recipe-item">
-                        <span>📦 ${req.name}</span>
+                        <span>📦 ${escapeHtml(req.name)}</span>
                         <span class="${hasEnoughMat ? 'status-valid' : 'status-invalid'}">
-                            ${currentOwnQty.toLocaleString()} / ${req.amount.toLocaleString()}
+                            ${currentOwnQty.toLocaleString()} / ${neededAmount.toLocaleString()}
                         </span>
                     </div>
                 `;
             });
 
+            const quotaNoteHtml = recipe.id === "potionA"
+                ? `<div class="quota-subnote">โควต้ารายเดือน: คราฟต์ไปแล้ว ${craftedThisMonth.toLocaleString()} / ${POTION_A_MONTHLY_LIMIT.toLocaleString()} ขวด (เหลือ ${remainingPotionAQuota.toLocaleString()})</div>`
+                : "";
+
             const card = document.createElement("div");
             card.className = "craft-card";
+            const iconMarkup = recipe.imgSrc
+                ? `<img src="${escapeHtml(recipe.imgSrc)}" alt="${escapeHtml(recipe.name)}">`
+                : `<i class="${escapeHtml(recipe.icon)}"></i>`;
+
+            const plusDisabled = qty >= Math.max(1, maxCraftable);
 
             card.innerHTML = `
                 <div>
                     <div class="craft-target">
-                        <div class="target-icon" style="${recipe.styleClass}"><i class="${recipe.icon}"></i></div>
+                        <div class="target-icon" style="${recipe.styleClass}">${iconMarkup}</div>
                         <div class="target-info">
                             <h3 style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px;">
-                                ${recipe.name}
-                                ${recipe.rarity ? `<span class="rarity-badge rarity-${recipe.rarity}">${recipe.rarityLabel}</span>` : ''}
+                                ${escapeHtml(recipe.name)}
+                                ${recipe.rarity ? `<span class="rarity-badge rarity-${recipe.rarity}">${escapeHtml(recipe.rarityLabel)}</span>` : ''}
                             </h3>
-                            <p>${recipe.desc}</p>
+                            <p>${escapeHtml(recipe.desc)}</p>
+                            ${quotaNoteHtml}
                         </div>
                     </div>
                     <div class="recipe-section">
-                        <div class="recipe-title">วัตถุดิบที่ต้องการ</div>
+                        <div class="recipe-title">วัตถุดิบที่ต้องการ (ได้รับ x${totalRewardQty.toLocaleString()})</div>
                         ${recipeItemsMarkup}
                     </div>
                 </div>
-                <button class="btn-craft" ${!canCraft ? 'disabled' : ''} id="btn-${recipe.id}">
-                    ${canCraft ? '⚒️ เริ่มกระบวนการคราฟต์' : '❌ วัตถุดิบไม่เพียงพอ'}
-                </button>
+                <div>
+                    <div class="craft-qty-row">
+                        <span class="craft-qty-label">จำนวนที่คราฟต์ (ทำได้สูงสุด ${maxCraftable.toLocaleString()})</span>
+                        <div class="craft-stepper">
+                            <button type="button" class="btn-qty-step" id="minus-${recipe.id}" ${qty <= 1 ? 'disabled' : ''}>-</button>
+                            <span class="craft-qty-value" id="qty-val-${recipe.id}">x${qty}</span>
+                            <button type="button" class="btn-qty-step" id="plus-${recipe.id}" ${plusDisabled ? 'disabled' : ''}>+</button>
+                        </div>
+                    </div>
+                    <button class="btn-craft" ${!canCraft ? 'disabled' : ''} id="btn-${recipe.id}">
+                        ${canCraft ? `⚒️ คราฟต์ x${qty}` : disabledReasonText}
+                    </button>
+                </div>
             `;
 
+            card.querySelector(`#minus-${recipe.id}`).addEventListener("click", () => {
+                craftQuantities[recipe.id] = Math.max(1, qty - 1);
+                renderCraftingRecipes();
+            });
+
+            card.querySelector(`#plus-${recipe.id}`).addEventListener("click", () => {
+                craftQuantities[recipe.id] = Math.min(Math.max(1, maxCraftable), qty + 1);
+                renderCraftingRecipes();
+            });
+
             card.querySelector(`#btn-${recipe.id}`).addEventListener("click", () => {
-                executeCraft(recipe);
+                executeCraft(recipe, qty);
             });
 
             craftingContainer.appendChild(card);
         });
     }
 
-    async function executeCraft(recipe) {
+    async function executeCraft(recipe, craftCount = 1) {
         if (!currentUserUid || !globalUserData) return;
 
-        const confirmAction = confirm(`คุณต้องการใช้ทรัพยากรเพื่อคราฟต์ "${recipe.name}" ใช่หรือไม่?`);
+        const qty = Math.max(1, Number(craftCount) || 1);
+        const totalPointsCost = (recipe.costPoints || 0) * qty;
+        const totalRewardQty = (recipe.rewardQty || 1) * qty;
+
+        if (recipe.id === "potionA") {
+            const remainingQuota = getPotionARemainingMonthlyQuota(globalUserData);
+            if (remainingQuota <= 0 || totalRewardQty > remainingQuota) {
+                alert(`❌ potionA คราฟต์ได้สูงสุด ${POTION_A_MONTHLY_LIMIT} ขวดต่อเดือนเท่านั้น (โควต้าคงเหลือเดือนนี้: ${remainingQuota} ขวด)`);
+                return;
+            }
+        }
+
+        const confirmAction = confirm(`คุณต้องการใช้ทรัพยากรเพื่อคราฟต์ "${recipe.name}" จำนวน ${qty} ครั้ง (ได้รับ ${totalRewardQty} ชิ้น) ใช่หรือไม่?`);
         if (!confirmAction) return;
 
         try {
             const userRef = doc(db, "users", currentUserUid);
             let updatePayload = {};
 
-            if (recipe.costPoints > 0) {
-                updatePayload["points"] = increment(-recipe.costPoints);
+            if (totalPointsCost > 0) {
+                updatePayload["points"] = increment(-totalPointsCost);
             }
 
             Object.keys(recipe.reqMaterials).forEach(matKey => {
                 const req = recipe.reqMaterials[matKey];
-                updatePayload[matKey] = increment(-req.amount);
+                updatePayload[matKey] = increment(-(req.amount * qty));
             });
 
             if (recipe.isNestedMaterial) {
                 const baseField = recipe.rewardField.replace(".qty", "");
                 updatePayload[`${baseField}.name`] = recipe.rewardName;
                 updatePayload[`${baseField}.desc`] = recipe.rewardDesc;
-                updatePayload[recipe.rewardField] = increment(recipe.rewardQty);
+                updatePayload[recipe.rewardField] = increment(totalRewardQty);
             } else {
-                updatePayload[recipe.rewardField] = increment(recipe.rewardQty);
+                updatePayload[recipe.rewardField] = increment(totalRewardQty);
+                if (recipe.extraRewardField) {
+                    const extraBase = recipe.extraRewardField.replace(".qty", "");
+                    updatePayload[`${extraBase}.name`] = recipe.rewardName;
+                    updatePayload[`${extraBase}.desc`] = recipe.rewardDesc;
+                    updatePayload[recipe.extraRewardField] = increment(totalRewardQty);
+                }
+            }
+
+            if (recipe.id === "potionA") {
+                const monthKey = getCurrentMonthKey();
+                updatePayload[`potionAMonthlyCrafted.${monthKey}`] = increment(totalRewardQty);
             }
 
             await updateDoc(userRef, updatePayload);
-            alert(`⚒️ คราฟต์สำเร็จ! คุณได้รับ "${recipe.name}" เรียบร้อยแล้ว สามารถตรวจสอบได้ที่หน้ากระเป๋าของคุณ`);
+            craftQuantities[recipe.id] = 1;
+            alert(`⚒️ คราฟต์สำเร็จ! คุณได้รับ "${recipe.name}" จำนวน ${totalRewardQty.toLocaleString()} ชิ้น`);
 
         } catch (error) {
             console.error("Crafting Error:", error);
