@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ต้นคริสต์มาสส่วนร่วม & Leaderboard • Cozy Winter Night</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        kanit: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        night: '#0b1325',
+                        nightCard: '#111d36',
+                        nightPanel: '#162442',
+                        goldWarm: '#ffb703',
+                        goldSoft: '#ffd166',
+                        crimsonFestive: '#ff4d6d',
+                        pineDeep: '#134e3a',
+                        pineMid: '#1e795a',
+                        pineLight: '#2da87e',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        :root {
+            --bg-night: #0b1325;
+            --gold: #ffb703;
+            --crimson: #ff4d6d;
+            --pine: #1b6b50;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        input, textarea, select {
+            user-select: text;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: radial-gradient(circle at 20% 10%, #17284b 0%, #0b1325 55%, #060b16 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .night-stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.75), transparent),
+                radial-gradient(1.5px 1.5px at 28% 9%, rgba(255, 209, 102, 0.8), transparent),
+                radial-gradient(2px 2px at 45% 24%, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 67% 14%, rgba(255, 255, 255, 0.75), transparent),
+                radial-gradient(2.5px 2.5px at 82% 21%, rgba(255, 183, 3, 0.8), transparent),
+                radial-gradient(1.5px 1.5px at 91% 11%, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 74% 34%, rgba(255, 204, 213, 0.6), transparent);
+            animation: starPulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes starPulse {
+            0% { opacity: 0.65; }
+            100% { opacity: 1; }
+        }
+
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -16px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+            animation: snowFall linear infinite;
+        }
+
+        @keyframes snowFall {
+            0% { transform: translate3d(0, -16px, 0) rotate(0deg); }
+            50% { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
+            100% { transform: translate3d(-12px, 105vh, 0) rotate(360deg); }
+        }
+
+        .tree-stage {
+            position: relative;
+            width: 100%;
+            min-height: 595px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0d1b36 0%, #13294b 58%, #1c3554 100%);
+            border: 1px solid rgba(255, 183, 3, 0.25);
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.55),
+                inset 0 0 60px rgba(255, 183, 3, 0.06);
+        }
+
+        .tree-stage.celebrating {
+            animation: stageCelebrateGlow 0.9s ease-in-out infinite alternate;
+            border-color: rgba(255, 183, 3, 0.85);
+        }
+
+        @keyframes stageCelebrateGlow {
+            0% { box-shadow: 0 22px 55px rgba(255, 183, 3, 0.28), inset 0 0 50px rgba(255, 183, 3, 0.14); }
+            100% { box-shadow: 0 25px 75px rgba(255, 77, 109, 0.36), inset 0 0 75px rgba(255, 209, 102, 0.24); }
+        }
+
+        .snow-ground {
+            position: absolute;
+            left: -8%;
+            right: -8%;
+            bottom: -24px;
+            height: 152px;
+            background: radial-gradient(ellipse at 50% 0%, #f8fafc 0%, #dbeafe 62%, #bfdbfe 100%);
+            border-radius: 50% 50% 0 0 / 38px 38px 0 0;
+            box-shadow: 0 -6px 24px rgba(224, 242, 254, 0.35);
+            z-index: 2;
+        }
+
+        .tree-container {
+            position: relative;
+            width: 360px;
+            max-width: 88%;
+            height: 435px;
+            margin: 8px auto 0;
+            z-index: 6;
+            touch-action: none;
+        }
+
+        @media (max-width: 640px) {
+            .tree-stage { min-height: 550px; }
+            .tree-container {
+                width: 300px;
+                height: 385px;
+                margin-top: 6px;
+            }
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 64px;
+            background: linear-gradient(90deg, #4a2511 0%, #7c3f1d 45%, #582c14 100%);
+            border-radius: 6px 6px 12px 12px;
+            box-shadow: inset -6px 0 10px rgba(0, 0, 0, 0.45), 0 8px 16px rgba(0, 0, 0, 0.45);
+            z-index: 3;
+        }
+
+        .tree-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-style: solid;
+            filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.35));
+        }
+
+        .tree-layer-back-3 {
+            bottom: 62px;
+            border-width: 0 156px 150px 156px;
+            border-color: transparent transparent #0f3f2f transparent;
+            z-index: 3;
+        }
+
+        .tree-layer-3 {
+            bottom: 68px;
+            border-width: 0 148px 144px 148px;
+            border-color: transparent transparent #176148 transparent;
+            z-index: 4;
+        }
+
+        .tree-layer-snow-3 {
+            bottom: 68px;
+            border-width: 0 148px 26px 148px;
+            border-color: transparent transparent rgba(248, 250, 252, 0.22) transparent;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .tree-layer-2 {
+            bottom: 144px;
+            border-width: 0 122px 124px 122px;
+            border-color: transparent transparent #1d7557 transparent;
+            z-index: 5;
+        }
+
+        .tree-layer-1 {
+            bottom: 210px;
+            border-width: 0 94px 102px 94px;
+            border-color: transparent transparent #248b68 transparent;
+            z-index: 6;
+        }
+
+        .tree-layer-top {
+            bottom: 264px;
+            border-width: 0 66px 82px 66px;
+            border-color: transparent transparent #2ca37a transparent;
+            z-index: 7;
+        }
+
+        .fairy-bulb {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            transform: translate(-50%, -50%);
+            z-index: 8;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .fairy-bulb.mode-off { opacity: 0; }
+
+        .fairy-bulb.mode-warm {
+            background: #ffd166;
+            box-shadow: 0 0 10px #ffb703, 0 0 20px rgba(255, 183, 3, 0.85);
+            animation: bulbTwinkleWarm 1.8s ease-in-out infinite alternate;
+        }
+
+        .fairy-bulb.mode-rainbow {
+            animation: bulbTwinkleRainbow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes bulbTwinkleWarm {
+            0% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.85); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+        }
+
+        @keyframes bulbTwinkleRainbow {
+            0% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.85); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.22); }
+        }
+
+        .placed-ornament {
+            position: absolute;
+            transform: translate(-50%, -50%) scale(var(--orn-scale, 1)) rotate(var(--orn-rot, 0deg));
+            z-index: 12;
+            transition: filter 0.15s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+        }
+
+        .placed-ornament.is-mine {
+            cursor: grab;
+        }
+
+        .placed-ornament.is-mine:hover {
+            filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.95));
+            z-index: 18;
+        }
+
+        .placed-ornament.is-other {
+            cursor: help;
+        }
+
+        .placed-ornament.is-other:hover {
+            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85));
+            z-index: 17;
+        }
+
+        .placed-ornament:active,
+        .placed-ornament.dragging {
+            cursor: grabbing;
+            z-index: 25;
+            filter: drop-shadow(0 8px 16px rgba(255, 183, 3, 0.85));
+        }
+
+        .owner-badge-dot {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            background: #ffb703;
+            border: 1.5px solid #0b1325;
+            box-shadow: 0 0 6px rgba(255, 183, 3, 0.9);
+            pointer-events: none;
+        }
+
+        .wish-indicator-badge {
+            position: absolute;
+            top: -8px;
+            left: -7px;
+            font-size: 11px;
+            line-height: 1;
+            background: rgba(11, 19, 37, 0.9);
+            border: 1px solid rgba(255, 209, 102, 0.7);
+            border-radius: 9999px;
+            padding: 1px 3px;
+            pointer-events: none;
+        }
+
+        .ornament-owner-tooltip {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) scale(calc(1 / var(--orn-scale, 1))) rotate(calc(-1 * var(--orn-rot, 0deg)));
+            background: rgba(11, 19, 37, 0.96);
+            border: 1px solid rgba(255, 183, 3, 0.6);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 14px;
+            font-size: 11px;
+            max-width: 220px;
+            white-space: normal;
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            pointer-events: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+            z-index: 40;
+        }
+
+        .placed-ornament:hover .ornament-owner-tooltip {
+            display: flex;
+        }
+
+        /* Gift Boxes Placed Physically on Snow Under Tree */
+        .snow-gift-zone {
+            position: relative;
+            z-index: 22;
+            margin-top: -26px;
+            padding: 6px 12px 8px;
+            min-height: 86px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .snow-gift-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.35));
+        }
+
+        .snow-gift-item.is-fresh-arrival {
+            animation: giftLandUnderTree 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes giftLandUnderTree {
+            0% {
+                opacity: 0;
+                transform: translateY(-42px) scale(0.65);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(4px) scale(1.08);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .snow-gift-item:hover {
+            transform: translateY(-4px) scale(1.06);
+            z-index: 30;
+        }
+
+        .snow-gift-item.is-mine-unclaimed {
+            animation: giftWiggle 2.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px rgba(255, 183, 3, 0.85));
+        }
+
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            15% { transform: rotate(-5deg) scale(1.04); }
+            30% { transform: rotate(5deg) scale(1.04); }
+            45% { transform: rotate(-3deg); }
+            60% { transform: rotate(0deg); }
+        }
+
+        .snow-gift-item.is-claimed {
+            opacity: 0.72;
+            filter: grayscale(0.25) drop-shadow(0 4px 5px rgba(15, 23, 42, 0.25));
+        }
+
+        .gift-owner-tag {
+            margin-top: -3px;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 600;
+            max-width: 96px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 35;
+            animation: sparklePop 0.75s ease-out forwards;
+        }
+
+        @keyframes sparklePop {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -28px))) scale(1.5);
+            }
+        }
+
+        .palette-item {
+            background: rgba(17, 29, 54, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .palette-item:hover {
+            border-color: rgba(255, 183, 3, 0.65);
+            background: rgba(25, 42, 77, 0.95);
+            transform: translateY(-2px);
+        }
+
+        .palette-item.selected {
+            border-color: #ffb703;
+            background: rgba(255, 183, 3, 0.16);
+            box-shadow: 0 0 16px rgba(255, 183, 3, 0.28);
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0b1325; }
+        ::-webkit-scrollbar-thumb { background: #233863; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffb703; }
+    </style>
+</head>
+<body class="font-kanit antialiased selection:bg-goldWarm selection:text-night">
+    <div class="night-stars" aria-hidden="true"></div>
+    <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
+    <!-- Toast Notification Banner -->
+    <div
+        id="toastBanner"
+        class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-nightPanel/95 border border-goldWarm/60 text-goldSoft text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 max-w-[92vw]"
+        role="status"
+        aria-live="polite"
+    >
+        <i class="fa-solid fa-sparkles text-goldWarm shrink-0"></i>
+        <span id="toastText">ยินดีต้อนรับสู่ต้นคริสต์มาสส่วนร่วม!</span>
+    </div>
+
+    <!-- Sticky Top Navbar -->
+    <nav class="sticky top-0 z-40 bg-night/85 backdrop-blur-xl border-b border-crimsonFestive/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Left: Back & Brand -->
+            <div class="flex items-center gap-3">
+                <a
+                    href="christmas_event.html"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-nightPanel hover:bg-crimsonFestive/20 border border-white/10 hover:border-crimsonFestive/50 text-slate-100 text-xs sm:text-sm font-medium transition"
+                >
+                    <i class="fa-solid fa-arrow-left text-crimsonFestive"></i>
+                    <span>กลับหน้าอีเวนต์</span>
+                </a>
+                <div class="hidden sm:flex items-center gap-2">
+                    <span class="text-lg font-bold text-crimsonFestive tracking-wide uppercase">CO-OP XMAS TREE 🎄</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-[11px]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        ออนไลน์เรียลไทม์
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right: Player Profile Pill -->
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <div class="flex items-center gap-3 bg-white/[0.04] border border-crimsonFestive/35 rounded-2xl px-3.5 py-1.5 shadow-md">
+                    <div class="relative shrink-0">
+                        <img
+                            id="playerAvatarImg"
+                            src="https://api.dicebear.com/7.x/avataaars/svg?seed=santa"
+                            alt="โปรไฟล์ผู้เล่น"
+                            class="w-10 h-10 rounded-full border-2 border-goldWarm object-cover bg-slate-800"
+                        />
+                        <span
+                            id="playerAuthDot"
+                            class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-night"
+                            title="สถานะผู้เล่น"
+                        ></span>
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span id="playerNameDisplay" class="text-xs sm:text-sm font-bold text-white truncate max-w-[140px] sm:max-w-[180px]">
+                                กำลังโหลด...
+                            </span>
+                            <span id="playerTitleBadge" class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-goldWarm/15 border border-goldWarm/40 text-goldSoft font-semibold truncate max-w-[130px]">
+                                นักตกแต่งฝึกหัด
+                            </span>
+                        </div>
+                        <div id="playerCurrencyRow" class="flex items-center gap-3 text-[11px] text-slate-300 mt-0.5">
+                            <span class="text-cyan-300 font-semibold">💎 <span id="playerDiamondsText">0</span></span>
+                            <span class="text-amber-300 font-semibold">🍪 <span id="playerCookiesText">0</span></span>
+                        </div>
+                    </div>
+
+                    <button
+                        id="editNameBtn"
+                        type="button"
+                        class="ml-1 px-2.5 py-1.5 rounded-xl text-xs bg-nightPanel border border-white/10 hover:border-goldWarm/60 text-goldSoft transition flex items-center gap-1 shrink-0"
+                        title="ตั้งชื่อเล่นสำหรับโหมดผู้เยี่ยมชม"
+                    >
+                        <i class="fa-solid fa-pen text-[10px]"></i>
+                        <span class="hidden md:inline">ตั้งชื่อ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
+        <!-- Compact Hero & Stats Bar -->
+        <header class="mb-6 bg-gradient-to-r from-nightCard/95 via-[#18284a]/90 to-nightCard/95 backdrop-blur-md border border-goldWarm/25 rounded-3xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center relative z-10">
+                <!-- Left Intro (5 cols) -->
+                <div class="lg:col-span-5 space-y-1.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimsonFestive/15 border border-crimsonFestive/40 text-rose-200 text-xs">
+                        <i class="fa-solid fa-people-group text-goldWarm"></i>
+                        <span>กิจกรรมตกแต่งต้นไม้ส่วนร่วม & ขอพร</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2.5">
+                        <span>ต้นคริสต์มาสแห่งคำขอพร</span>
+                        <span class="text-goldWarm">✨</span>
+                    </h1>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        เขียนคำขอพรลงในของตกแต่งของคุณ แล้วรอรับ <b class="text-goldSoft">กล่องของขวัญใต้ต้นไม้</b> (คนอื่นดูของข้างในได้แต่กดรับแทนเราไม่ได้)
+                    </p>
+                </div>
+
+                <!-- Right Metrics Cards (7 cols) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Card 1: Personal Score -->
+                    <div class="bg-night/85 border border-goldWarm/40 rounded-2xl p-3.5 shadow-lg flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+                            <span class="flex items-center gap-1.5 font-medium">
+                                <i class="fa-solid fa-fire-flame-curved text-goldWarm"></i> แต้มของคุณ
+                            </span>
+                            <span id="myScoreText" class="text-goldWarm font-bold text-base">0</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden my-1">
+                            <div
+                                id="myScoreBar"
+                                class="h-full rounded-full bg-gradient-to-r from-crimsonFestive via-goldWarm to-emerald-400 transition-all duration-500"
+                                style="width: 0%;"
+                            ></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1">
+                            <span id="myRankTitle" class="truncate">❄️ นักตกแต่งฝึกหัด</span>
+                            <span id="myOrnamentCountText" class="shrink-0">0/30 ชิ้น</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Leaderboard Rank -->
+                    <div class="bg-night/85 border border-amber-400/30 rounded-2xl p-3.5 shadow-lg flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-xs text-slate-300">
+                            <span class="flex items-center gap-1.5 font-medium">
+                                <i class="fa-solid fa-trophy text-amber-400"></i> อันดับของคุณ
+                            </span>
+                            <span id="myLeaderboardRankText" class="text-amber-300 font-bold text-base">-</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 mt-2">
+                            คำขอพรที่เขียนไว้: <b id="myWishCountText" class="text-goldSoft">0 ชิ้น</b>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Shared Tree Total -->
+                    <div class="bg-night/85 border border-sky-400/30 rounded-2xl p-3.5 shadow-lg flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-xs text-slate-300">
+                            <span class="flex items-center gap-1.5 font-medium">
+                                <i class="fa-solid fa-tree text-emerald-400"></i> ของประดับทั้งต้น
+                            </span>
+                            <span id="sharedTotalCountText" class="text-sky-300 font-bold text-base">0 ชิ้น</span>
+                        </div>
+                        <div id="syncStatusBadge" class="text-[11px] text-emerald-300 flex items-center gap-1.5 mt-2">
+                            <i class="fa-solid fa-circle-check"></i> กล่องของขวัญใต้ต้นไม้: <b id="giftSpotCountText">0 กล่อง</b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout: Tree Stage (7 cols) + Ornament Palette, Wish Wall & Leaderboard (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left / Center: Shared Christmas Tree Stage (7 cols) -->
+            <section class="lg:col-span-7 flex flex-col gap-4">
+                <!-- Top Tree Controls Bar -->
+                <div class="bg-nightCard/85 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+                    <!-- Fairy Light Modes (Shared) -->
+                    <div class="flex items-center gap-1.5 flex-wrap" role="group" aria-label="โหมดไฟประดับส่วนร่วม">
+                        <span class="text-xs sm:text-sm text-slate-300 mr-1 flex items-center gap-1">
+                            <i class="fa-solid fa-lightbulb text-goldWarm"></i> ไฟส่วนร่วม:
+                        </span>
+                        <button
+                            type="button"
+                            data-light-mode="warm"
+                            class="light-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-goldWarm text-night shadow transition"
+                        >
+                            ✨ ทองอบอุ่น
+                        </button>
+                        <button
+                            type="button"
+                            data-light-mode="rainbow"
+                            class="light-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-nightPanel text-slate-200 border border-white/10 hover:border-goldWarm/50 transition"
+                        >
+                            🌈 รุ้งระยิบ
+                        </button>
+                        <button
+                            type="button"
+                            data-light-mode="off"
+                            class="light-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-nightPanel text-slate-200 border border-white/10 hover:border-goldWarm/50 transition"
+                        >
+                            🌙 ปิดไฟ
+                        </button>
+                    </div>
+
+                    <!-- Action Buttons (Personal Only) -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button
+                            id="editLastWishBtn"
+                            type="button"
+                            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-500/20 text-goldSoft border border-amber-400/40 hover:bg-amber-500/30 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5"
+                            disabled
+                            title="แก้ไขคำขอพรของของประดับชิ้นล่าสุดของคุณ"
+                        >
+                            <i class="fa-solid fa-feather-pointed"></i>
+                            <span>แก้คำขอพร</span>
+                        </button>
+                        <button
+                            id="undoBtn"
+                            type="button"
+                            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-nightPanel text-slate-200 border border-white/10 hover:border-goldWarm/50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5"
+                            disabled
+                            title="ลบของประดับชิ้นล่าสุดของคุณ"
+                        >
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>ถอดชิ้นล่าสุด</span>
+                        </button>
+                        <button
+                            id="clearMineBtn"
+                            type="button"
+                            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-crimsonFestive/20 text-rose-200 border border-crimsonFestive/40 hover:bg-crimsonFestive/35 transition flex items-center gap-1.5"
+                            title="ล้างเฉพาะของประดับที่คุณวางไว้"
+                        >
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>ล้างของฉัน</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wish Composer Strip for Next Ornament -->
+                <div class="bg-nightCard/85 backdrop-blur-md border border-goldWarm/25 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-md">
+                    <div class="flex items-center gap-2 text-xs text-goldSoft shrink-0">
+                        <i class="fa-solid fa-wand-sparkles text-goldWarm"></i>
+                        <span class="font-semibold">คำขอพรในของตกแต่ง:</span>
+                    </div>
+                    <input
+                        id="nextWishInput"
+                        type="text"
+                        maxlength="90"
+                        placeholder="พิมพ์คำขอพรอะไรก็ได้ (เช่น ขอให้สุ่มได้การ์ด P หรือขอพรให้ปีหน้าโชคดี)..."
+                        class="w-full px-3.5 py-2 rounded-xl bg-night border border-white/15 focus:border-goldWarm outline-none text-xs sm:text-sm text-white placeholder:text-slate-500"
+                    />
+                </div>
+
+                <!-- Interactive Shared Tree Canvas / Stage -->
+                <div id="treeStage" class="tree-stage flex flex-col justify-between p-4">
+                    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2">
+                        <div class="px-3 py-1.5 rounded-xl bg-night/75 backdrop-blur-sm border border-white/10 text-xs text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-goldWarm"></i>
+                            <span id="activeSelectionHint">เลือกของประดับทางขวาแล้วจิ้มบนต้นเพื่อสะสมแต้ม</span>
+                        </div>
+
+                        <button
+                            id="celebrateBtn"
+                            type="button"
+                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-goldWarm to-amber-400 text-night shadow-lg shadow-goldWarm/25 hover:brightness-105 active:scale-95 transition flex items-center gap-2"
+                        >
+                            <i class="fa-solid fa-star"></i>
+                            <span>ฉลองวิบวับ!</span>
+                        </button>
+                    </div>
+
+                    <!-- Layered Tree -->
+                    <div id="treeContainer" class="tree-container" aria-label="พื้นที่ต้นคริสต์มาสส่วนร่วมสำหรับตกแต่ง">
+                        <div class="tree-trunk"></div>
+                        <div class="tree-layer tree-layer-back-3"></div>
+                        <div class="tree-layer tree-layer-3"></div>
+                        <div class="tree-layer tree-layer-snow-3"></div>
+                        <div class="tree-layer tree-layer-2"></div>
+                        <div class="tree-layer tree-layer-1"></div>
+                        <div class="tree-layer tree-layer-top"></div>
+
+                        <div id="fairyLightsLayer"></div>
+                        <div id="placedOrnamentsLayer"></div>
+                    </div>
+
+                    <!-- Physical Gift Boxes Sitting on the Snow Under the Tree -->
+                    <div id="snowGiftZone" class="snow-gift-zone" aria-label="กล่องของขวัญใต้ต้นไม้"></div>
+
+                    <!-- Bottom cozy status bar -->
+                    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 font-medium px-1 mt-1">
+                        <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow">
+                            🎁 กดกล่องของขวัญใต้ต้นไม้เพื่อดูของข้างใน (🔒 กล่องของคนอื่นดูได้อย่างเดียว)
+                        </span>
+                        <span id="lastActivityBadge" class="bg-night/85 text-goldSoft px-3 py-1 rounded-full shadow border border-goldWarm/30">
+                            <i class="fa-solid fa-sparkles mr-1"></i> พร้อมร่วมตกแต่ง!
+                        </span>
+                    </div>
+
+                    <div class="snow-ground" aria-hidden="true"></div>
+                </div>
+
+                <!-- Fine-tune personal last ornament bar -->
+                <div class="bg-nightCard/85 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span class="text-xs sm:text-sm text-slate-300 font-medium">ปรับขนาดของประดับชิ้นล่าสุดของคุณ:</span>
+                        <button
+                            id="scaleDownBtn"
+                            type="button"
+                            class="w-8 h-8 rounded-lg bg-nightPanel border border-white/10 hover:border-goldWarm/60 text-white flex items-center justify-center transition disabled:opacity-40"
+                            title="ย่อขนาด"
+                        >
+                            <i class="fa-solid fa-minus text-xs"></i>
+                        </button>
+                        <span id="scaleValueLabel" class="text-xs sm:text-sm font-semibold text-goldWarm min-w-[44px] text-center">100%</span>
+                        <button
+                            id="scaleUpBtn"
+                            type="button"
+                            class="w-8 h-8 rounded-lg bg-nightPanel border border-white/10 hover:border-goldWarm/60 text-white flex items-center justify-center transition disabled:opacity-40"
+                            title="ขยายขนาด"
+                        >
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                        <button
+                            id="rotateBtn"
+                            type="button"
+                            class="px-3 py-1.5 rounded-lg bg-nightPanel border border-white/10 hover:border-goldWarm/60 text-xs text-slate-200 flex items-center gap-1.5 transition disabled:opacity-40"
+                            title="เอียงเล็กน้อย"
+                        >
+                            <i class="fa-solid fa-rotate-right text-goldWarm"></i>
+                            <span>เอียง</span>
+                        </button>
+                    </div>
+
+                    <div class="text-xs text-slate-400">
+                        *จำกัดสูงสุดคนละ <b class="text-goldSoft">30 ชิ้น</b> บนต้นส่วนร่วม
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Ornament Palette, Wish Wall & Leaderboard (5 cols) -->
+            <aside class="lg:col-span-5 flex flex-col gap-6">
+                <!-- Ornament Palette Box -->
+                <div class="bg-nightCard/85 backdrop-blur-md border border-white/10 rounded-3xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-gift text-crimsonFestive"></i>
+                                <span>กล่องของประดับคริสต์มาส</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-400">เลือกหมวดหมู่ แล้วลากหรือคลิกเพื่อวางพร้อมคำขอพร</p>
+                        </div>
+                    </div>
+
+                    <!-- Category Tabs -->
+                    <div class="grid grid-cols-3 gap-2 bg-night/80 p-1.5 rounded-2xl border border-white/5 mb-4" role="tablist">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            data-category="balls"
+                            class="category-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-goldWarm text-night shadow transition"
+                        >
+                            🔴 ลูกบอลสี
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            data-category="gifts"
+                            class="category-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition"
+                        >
+                            🎀 ของขวัญและโบว์
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            data-category="special"
+                            class="category-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition"
+                        >
+                            ⭐ ดาวและของพิเศษ
+                        </button>
+                    </div>
+
+                    <!-- Palette Grid -->
+                    <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Wish Wall Card -->
+                <div class="bg-nightCard/90 backdrop-blur-md border border-crimsonFestive/35 rounded-3xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <span>📜 กระดานคำขอพรบนต้นไม้</span>
+                            </h2>
+                            <p class="text-xs text-slate-400">คำขอพรที่ผู้เล่นเขียนไว้ในของตกแต่งบนต้นไม้</p>
+                        </div>
+                        <span id="wishWallCountBadge" class="px-2.5 py-1 rounded-full bg-crimsonFestive/15 border border-crimsonFestive/40 text-rose-200 text-xs font-semibold">
+                            0 คำขอ
+                        </span>
+                    </div>
+
+                    <div id="wishWallList" class="space-y-2 max-h-[220px] overflow-y-auto pr-1">
+                        <div class="text-center text-xs text-slate-400 py-5 bg-night/50 rounded-2xl border border-white/5">
+                            ยังไม่มีคำขอพรบนต้นไม้ • ลองเขียนคำขอพรด้านบนแล้ววางของประดับดูสิ!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Card with Profiles -->
+                <div class="bg-nightCard/90 backdrop-blur-md border border-goldWarm/35 rounded-3xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-trophy text-goldWarm"></i>
+                                <span>อันดับนักตกแต่งสูงสุด</span>
+                            </h2>
+                            <p class="text-xs text-slate-400">แสดงโปรไฟล์และแต้มตกแต่งส่วนตัวแบบเรียลไทม์</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-goldWarm/15 border border-goldWarm/40 text-goldWarm text-xs font-semibold">
+                            TOP 20
+                        </span>
+                    </div>
+
+                    <div id="leaderboardList" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                        <div class="text-center text-sm text-slate-400 py-6">
+                            <i class="fa-solid fa-spinner fa-spin text-goldWarm mr-1"></i> กำลังโหลดอันดับผู้เล่น...
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Gift Inspection Modal (Shows Contents to Owner & Other Players) -->
+    <div id="giftInspectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-nightCard border border-goldWarm/60 rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <div id="inspectGiftStatusPill" class="inline-block text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-goldWarm/20 text-goldSoft mb-1">
+                        กล่องของขวัญใต้ต้นไม้
+                    </div>
+                    <h3 id="inspectGiftTitle" class="text-lg font-bold text-white">🎁 กล่องของขวัญ</h3>
+                    <p id="inspectGiftMeta" class="text-xs text-slate-400 mt-0.5">ผู้รับ: - • จาก: -</p>
+                </div>
+                <button
+                    id="closeGiftInspectBtn"
+                    type="button"
+                    class="w-8 h-8 rounded-xl bg-nightPanel border border-white/10 hover:border-goldWarm/50 text-slate-300 hover:text-white flex items-center justify-center transition shrink-0"
+                    aria-label="ปิดหน้าต่าง"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-night/90 border border-white/10">
+                <div class="text-[11px] text-slate-400 mb-0.5">ข้อความอวยพร</div>
+                <p id="inspectGiftMessage" class="text-xs sm:text-sm text-goldSoft">“...”</p>
+            </div>
+
+            <div>
+                <div class="text-xs font-semibold text-slate-300 mb-2">✨ ของที่อยู่ข้างในกล่อง</div>
+                <div id="inspectGiftContents" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button
+                    id="dismissGiftInspectBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm bg-nightPanel text-slate-200 border border-white/10 hover:border-goldWarm/40 transition"
+                >
+                    ปิดหน้าต่าง
+                </button>
+                <button
+                    id="confirmClaimGiftBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-goldWarm text-night shadow-lg hover:brightness-105 transition flex items-center gap-1.5"
+                >
+                    <i class="fa-solid fa-gift"></i>
+                    <span>กดรับของขวัญเข้าตัว</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Name Modal (For Guest Players) -->
+    <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-nightCard border border-goldWarm/50 rounded-3xl p-6 w-full max-w-md shadow-2xl">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-id-badge text-goldWarm"></i>
+                <span>ตั้งชื่อนักตกแต่งของคุณ</span>
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">ชื่อและอวตารนี้จะแสดงบน Leaderboard และบนของประดับที่คุณวางบนต้นไม้</p>
+            <input
+                id="playerNameInput"
+                type="text"
+                maxlength="24"
+                placeholder="พิมพ์ชื่อเล่นของคุณ..."
+                class="w-full px-4 py-2.5 rounded-xl bg-night border border-white/15 focus:border-goldWarm outline-none text-white text-sm mb-4"
+            />
+            <div class="flex justify-end gap-2">
+                <button
+                    id="cancelNameModalBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm bg-nightPanel text-slate-300 hover:text-white transition"
+                >
+                    ยกเลิก
+                </button>
+                <button
+                    id="saveNameModalBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-goldWarm text-night hover:brightness-105 transition"
+                >
+                    บันทึกชื่อ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Wish Modal -->
+    <div id="wishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-nightCard border border-goldWarm/50 rounded-3xl p-6 w-full max-w-md shadow-2xl">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-1">
+                <span>📜 แก้ไขคำขอพรในของตกแต่ง</span>
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">เขียนคำขอพรที่ต้องการซ่อนไว้ในของประดับชิ้นนี้</p>
+            <textarea
+                id="editWishTextarea"
+                rows="3"
+                maxlength="100"
+                placeholder="พิมพ์คำขอพรของคุณ..."
+                class="w-full px-4 py-2.5 rounded-xl bg-night border border-white/15 focus:border-goldWarm outline-none text-white text-sm mb-4 resize-none"
+            ></textarea>
+            <div class="flex justify-end gap-2">
+                <button
+                    id="cancelWishModalBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm bg-nightPanel text-slate-300 hover:text-white transition"
+                >
+                    ยกเลิก
+                </button>
+                <button
+                    id="saveWishModalBtn"
+                    type="button"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-goldWarm text-night hover:brightness-105 transition"
+                >
+                    บันทึกคำขอพร
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            onSnapshot,
+            runTransaction,
+            collection,
+            query,
+            orderBy,
+            limit,
+            serverTimestamp,
+            increment
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCLgMyUiSZcIdBXnefK3SHQiVpSaBm8xoM",
+            authDomain: "sign-up-73f99.firebaseapp.com",
+            projectId: "sign-up-73f99",
+            storageBucket: "sign-up-73f99.appspot.com",
+            messagingSenderId: "916335559099",
+            appId: "1:916335559099:web:3a8ed896ba26e38991849e"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const SHARED_TREE_REF = doc(db, "xmas_shared_tree", "global_tree");
+        const MAX_ORNAMENTS_PER_PLAYER = 30;
+        const MAX_TOTAL_TREE_ORNAMENTS = 180;
+        const GUEST_ID_KEY = "xmas_coop_guest_id_v1";
+        const GUEST_NAME_KEY = "xmas_coop_guest_name_v1";
+
+        const ORNAMENTS = {
+            balls: [
+                { id: 'ball-crimson', name: 'บอลแดงกำมะหยี่', category: 'balls', points: 15, size: 34, svg: renderBallSvg('#ff4d6d', '#9e1932', '#ffd166') },
+                { id: 'ball-gold', name: 'บอลทองอร่าม', category: 'balls', points: 18, size: 34, svg: renderBallSvg('#ffb703', '#b57400', '#fff3b0') },
+                { id: 'ball-emerald', name: 'บอลเขียวสน', category: 'balls', points: 15, size: 34, svg: renderBallSvg('#2ec4b6', '#146c64', '#ffd166') },
+                { id: 'ball-ice', name: 'บอลฟ้าหิมะ', category: 'balls', points: 16, size: 34, svg: renderBallSvg('#60a5fa', '#1d4ed8', '#f8fafc') },
+                { id: 'ball-plum', name: 'บอลม่วงเทศกาล', category: 'balls', points: 17, size: 34, svg: renderBallSvg('#c084fc', '#7e22ce', '#fde68a') },
+                { id: 'ball-striped', name: 'บอลลายทางแคนดี้', category: 'balls', points: 20, size: 36, svg: renderStripedBallSvg() },
+            ],
+            gifts: [
+                { id: 'bow-red', name: 'โบว์แดงผูกใจ', category: 'gifts', points: 20, size: 38, svg: renderBowSvg('#ff4d6d', '#be123c') },
+                { id: 'bow-gold', name: 'โบว์ทองหรูหรา', category: 'gifts', points: 22, size: 38, svg: renderBowSvg('#ffb703', '#b45309') },
+                { id: 'gift-red', name: 'กล่องของขวัญแดง', category: 'gifts', points: 25, size: 40, svg: renderGiftSvg('#e63946', '#ffd166') },
+                { id: 'gift-mint', name: 'กล่องของขวัญมินต์', category: 'gifts', points: 25, size: 40, svg: renderGiftSvg('#10b981', '#fef08a') },
+                { id: 'cane-candy', name: 'ลูกอมไม้เท้า', category: 'gifts', points: 18, size: 38, svg: renderCandyCaneSvg() },
+                { id: 'stocking', name: 'ถุงเท้าคริสต์มาส', category: 'gifts', points: 22, size: 38, svg: renderStockingSvg() },
+            ],
+            special: [
+                { id: 'star-topper', name: 'ดาวประดับยอดต้น', category: 'special', points: 40, size: 48, svg: renderStarSvg('#ffd166', '#f59e0b') },
+                { id: 'bell-gold', name: 'ระฆังทองกังวาน', category: 'special', points: 26, size: 38, svg: renderBellSvg() },
+                { id: 'gingerbread', name: 'ขนมปังขิงยิ้ม', category: 'special', points: 28, size: 40, svg: renderGingerbreadSvg() },
+                { id: 'snowflake-crystal', name: 'เกล็ดหิมะคริสตัล', category: 'special', points: 24, size: 40, svg: renderSnowflakeOrnamentSvg() },
+                { id: 'wreath-mini', name: 'พวงมาลัยจิ๋ว', category: 'special', points: 26, size: 38, svg: renderWreathSvg() },
+            ],
+        };
+
+        const FAIRY_BULB_COORDS = [
+            { x: 50, y: 24 }, { x: 43, y: 31 }, { x: 57, y: 31 },
+            { x: 37, y: 40 }, { x: 48, y: 39 }, { x: 61, y: 40 },
+            { x: 31, y: 50 }, { x: 42, y: 49 }, { x: 53, y: 51 }, { x: 66, y: 50 },
+            { x: 25, y: 61 }, { x: 36, y: 60 }, { x: 48, y: 62 }, { x: 60, y: 60 }, { x: 72, y: 61 },
+            { x: 21, y: 72 }, { x: 33, y: 71 }, { x: 45, y: 73 }, { x: 57, y: 71 }, { x: 69, y: 72 }, { x: 79, y: 72 },
+        ];
+
+        const RAINBOW_COLORS = ['#ff4d6d', '#ffb703', '#4ade80', '#38bdf8', '#c084fc', '#fb7185'];
+
+        const GIFT_STYLES = {
+            crimson: { boxColor: '#e63946', ribbonColor: '#ffd166' },
+            emerald: { boxColor: '#10b981', ribbonColor: '#fef08a' },
+            royal: { boxColor: '#f59e0b', ribbonColor: '#ffffff' },
+        };
+
+        function formatCompactNumber(num) {
+            if (!num || isNaN(num)) return "0";
+            return new Intl.NumberFormat('en-US', {
+                notation: 'compact',
+                maximumFractionDigits: 1
+            }).format(num);
+        }
+
+        function buildDefaultAvatar(name) {
+            return `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name || 'santa')}`;
+        }
+
+        function buildDefaultCardImage(rarity, name) {
+            return `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent(`${rarity || 'SSR'}-${name || 'card'}`)}`;
+        }
+
+        function getOrCreateGuestId() {
+            let gid = localStorage.getItem(GUEST_ID_KEY);
+            if (!gid) {
+                gid = "guest_" + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem(GUEST_ID_KEY, gid);
+            }
+            return gid;
+        }
+
+        function getOrCreateGuestName() {
+            let gname = localStorage.getItem(GUEST_NAME_KEY);
+            if (!gname) {
+                const suffix = Math.floor(100 + Math.random() * 900);
+                gname = `ซานต้าฝึกหัด #${suffix}`;
+                localStorage.setItem(GUEST_NAME_KEY, gname);
+            }
+            return gname;
+        }
+
+        const initialGuestName = getOrCreateGuestName();
+
+        const state = {
+            playerId: getOrCreateGuestId(),
+            playerName: initialGuestName,
+            playerPhoto: buildDefaultAvatar(initialGuestName),
+            playerTitle: "ผู้เยี่ยมชมเทศกาล",
+            diamonds: 0,
+            cookies: 0,
+            isLoggedIn: false,
+            activeCategory: 'balls',
+            selectedOrnamentId: 'ball-crimson',
+            lightMode: 'warm',
+            placed: [],
+            gifts: [],
+            knownGiftIds: new Set(),
+            freshGiftIds: new Set(),
+            lastPlacedUid: null,
+            editingWishUid: null,
+            inspectedGiftId: null,
+            leaderboard: [],
+            isBusy: false,
+        };
+
+        let dragState = null;
+        let toastTimer = null;
+        let userUnsubscribe = null;
+
+        // DOM Refs
+        const snowLayer = document.getElementById('snowLayer');
+        const treeStage = document.getElementById('treeStage');
+        const treeContainer = document.getElementById('treeContainer');
+        const fairyLightsLayer = document.getElementById('fairyLightsLayer');
+        const placedOrnamentsLayer = document.getElementById('placedOrnamentsLayer');
+        const snowGiftZone = document.getElementById('snowGiftZone');
+        const paletteGrid = document.getElementById('paletteGrid');
+        const undoBtn = document.getElementById('undoBtn');
+        const editLastWishBtn = document.getElementById('editLastWishBtn');
+        const clearMineBtn = document.getElementById('clearMineBtn');
+        const celebrateBtn = document.getElementById('celebrateBtn');
+        const scaleDownBtn = document.getElementById('scaleDownBtn');
+        const scaleUpBtn = document.getElementById('scaleUpBtn');
+        const rotateBtn = document.getElementById('rotateBtn');
+        const scaleValueLabel = document.getElementById('scaleValueLabel');
+        const activeSelectionHint = document.getElementById('activeSelectionHint');
+        const lastActivityBadge = document.getElementById('lastActivityBadge');
+        const nextWishInput = document.getElementById('nextWishInput');
+
+        // Gift Inspection Modal Refs
+        const giftInspectModal = document.getElementById('giftInspectModal');
+        const inspectGiftStatusPill = document.getElementById('inspectGiftStatusPill');
+        const inspectGiftTitle = document.getElementById('inspectGiftTitle');
+        const inspectGiftMeta = document.getElementById('inspectGiftMeta');
+        const inspectGiftMessage = document.getElementById('inspectGiftMessage');
+        const inspectGiftContents = document.getElementById('inspectGiftContents');
+        const closeGiftInspectBtn = document.getElementById('closeGiftInspectBtn');
+        const dismissGiftInspectBtn = document.getElementById('dismissGiftInspectBtn');
+        const confirmClaimGiftBtn = document.getElementById('confirmClaimGiftBtn');
+
+        // Wish wall & modal refs
+        const wishWallList = document.getElementById('wishWallList');
+        const wishWallCountBadge = document.getElementById('wishWallCountBadge');
+        const wishModal = document.getElementById('wishModal');
+        const editWishTextarea = document.getElementById('editWishTextarea');
+        const cancelWishModalBtn = document.getElementById('cancelWishModalBtn');
+        const saveWishModalBtn = document.getElementById('saveWishModalBtn');
+
+        // Profile Navbar Refs
+        const playerAvatarImg = document.getElementById('playerAvatarImg');
+        const playerAuthDot = document.getElementById('playerAuthDot');
+        const playerNameDisplay = document.getElementById('playerNameDisplay');
+        const playerTitleBadge = document.getElementById('playerTitleBadge');
+        const playerCurrencyRow = document.getElementById('playerCurrencyRow');
+        const playerDiamondsText = document.getElementById('playerDiamondsText');
+        const playerCookiesText = document.getElementById('playerCookiesText');
+        const editNameBtn = document.getElementById('editNameBtn');
+
+        // Name Modal Refs
+        const nameModal = document.getElementById('nameModal');
+        const playerNameInput = document.getElementById('playerNameInput');
+        const cancelNameModalBtn = document.getElementById('cancelNameModalBtn');
+        const saveNameModalBtn = document.getElementById('saveNameModalBtn');
+
+        function findOrnamentById(id) {
+            for (const cat of Object.keys(ORNAMENTS)) {
+                const found = ORNAMENTS[cat].find((item) => item.id === id);
+                if (found) return found;
+            }
+            return ORNAMENTS.balls[0];
+        }
+
+        function calculatePlayerStats(placedList, giftsList, playerId) {
+            const mine = placedList.filter((item) => item.ownerId === playerId);
+            const claimedMyGifts = (giftsList || []).filter(
+                (g) => g.recipientId === playerId && g.claimed
+            );
+            const ornamentScore = mine.reduce((sum, item) => {
+                const def = findOrnamentById(item.ornamentId);
+                return sum + (def ? def.points : 10);
+            }, 0);
+            const giftBonusScore = claimedMyGifts.reduce((sum, g) => {
+                return sum + (Number(g.rewardScore) || 0);
+            }, 0);
+            const wishCount = mine.filter((item) => item.wishText && item.wishText.trim().length > 0).length;
+
+            return {
+                count: mine.length,
+                score: ornamentScore + giftBonusScore,
+                wishCount,
+                items: mine,
+            };
+        }
+
+        function showToast(message) {
+            const toastText = document.getElementById('toastText');
+            const toastBanner = document.getElementById('toastBanner');
+            toastText.textContent = message;
+            toastBanner.classList.remove('opacity-0', 'pointer-events-none');
+            toastBanner.classList.add('opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBanner.classList.remove('opacity-100');
+                toastBanner.classList.add('opacity-0', 'pointer-events-none');
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function buildGiftContentsSummary(gift) {
+            const parts = [];
+            const d = Number(gift.rewardDiamonds) || 0;
+            const c = Number(gift.rewardCookies) || 0;
+            const s = Number(gift.rewardScore) || 0;
+            const card = gift.rewardCard && Number(gift.rewardCard.qty) > 0 ? gift.rewardCard : null;
+
+            if (d > 0) parts.push(`${d.toLocaleString()} เพชร`);
+            if (c > 0) parts.push(`${c.toLocaleString()} คุกกี้`);
+            if (card) parts.push(`[${card.rarity}] ${card.name} x${Number(card.qty)}`);
+            if (s > 0) parts.push(`+${s} แต้ม`);
+
+            return parts.length > 0 ? parts.join(' • ') : 'กล่องของขวัญอวยพร';
+        }
+
+        function openGiftInspectModal(giftId) {
+            const targetGift = state.gifts.find((g) => g.giftId === giftId);
+            if (!targetGift) return;
+
+            state.inspectedGiftId = giftId;
+            const isMine = targetGift.recipientId === state.playerId;
+            const diamonds = Number(targetGift.rewardDiamonds) || 0;
+            const cookies = Number(targetGift.rewardCookies) || 0;
+            const score = Number(targetGift.rewardScore) || 0;
+            const card = targetGift.rewardCard && Number(targetGift.rewardCard.qty) > 0
+                ? targetGift.rewardCard
+                : null;
+
+            inspectGiftTitle.textContent = `🎁 กล่องของขวัญของ ${targetGift.recipientName || 'ผู้เล่น'}`;
+            inspectGiftMeta.textContent = `ผู้รับ: ${targetGift.recipientName || '-'} • ผู้ส่ง: ${targetGift.senderName || 'แอดมินซานต้า'}`;
+            inspectGiftMessage.textContent = `“${targetGift.message || 'สุขสันต์วันคริสต์มาส!'}”`;
+
+            if (targetGift.claimed) {
+                inspectGiftStatusPill.className = "inline-block text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-emerald-500/20 text-emerald-300 mb-1";
+                inspectGiftStatusPill.textContent = "✓ เปิดรับแล้ว";
+                confirmClaimGiftBtn.style.display = "none";
+            } else if (isMine) {
+                inspectGiftStatusPill.className = "inline-block text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-goldWarm/20 text-goldSoft mb-1";
+                inspectGiftStatusPill.textContent = "🎁 ของขวัญของคุณ (พร้อมกดรับ)";
+                confirmClaimGiftBtn.style.display = "inline-flex";
+                confirmClaimGiftBtn.disabled = false;
+            } else {
+                inspectGiftStatusPill.className = "inline-block text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-sky-500/20 text-sky-300 mb-1";
+                inspectGiftStatusPill.textContent = "🔒 กล่องของผู้อื่น (ดูของข้างในได้เท่านั้น)";
+                confirmClaimGiftBtn.style.display = "none";
+            }
+
+            const rows = [];
+            if (diamonds > 0) {
+                rows.push(`
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-nightPanel/80 border border-cyan-400/25">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">💎</span>
+                            <span class="text-xs sm:text-sm font-semibold text-cyan-200">เพชร (Diamonds)</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-cyan-300">+${diamonds.toLocaleString()}</span>
+                    </div>
+                `);
+            }
+
+            if (cookies > 0) {
+                rows.push(`
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-nightPanel/80 border border-amber-400/25">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">🍪</span>
+                            <span class="text-xs sm:text-sm font-semibold text-amber-200">คุกกี้ (Cookie Coins)</span>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-amber-300">+${cookies.toLocaleString()}</span>
+                    </div>
+                `);
+            }
+
+            if (card) {
+                const rarity = card.rarity || 'SSR';
+                const cardName = card.name || `การ์ดระดับ ${rarity}`;
+                const cardQty = Number(card.qty) || 1;
+                const cardImg = card.image || buildDefaultCardImage(rarity, cardName);
+
+                rows.push(`
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-nightPanel via-[#1c2f56] to-nightPanel border border-goldWarm/50 shadow-md">
+                        <img
+                            src="${escapeHtml(cardImg)}"
+                            alt="${escapeHtml(cardName)}"
+                            onerror="this.src='${buildDefaultCardImage(rarity, cardName)}'"
+                            class="w-12 h-16 rounded-xl object-cover border border-goldWarm/60 bg-night shrink-0"
+                        />
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-goldWarm text-night font-bold">${escapeHtml(rarity)}</span>
+                                <span class="text-xs font-bold text-goldSoft">การ์ดรางวัล</span>
+                            </div>
+                            <div class="text-sm font-bold text-white truncate mt-0.5">${escapeHtml(cardName)}</div>
+                            <div class="text-xs text-emerald-300 font-semibold">จำนวน ${cardQty} ใบ</div>
+                        </div>
+                    </div>
+                `);
+            }
+
+            if (score > 0) {
+                rows.push(`
+                    <div class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-nightPanel/70 border border-white/10">
+                        <span class="text-xs text-slate-300">⭐ แต้มกิจกรรมต้นไม้</span>
+                        <span class="text-xs font-bold text-goldWarm">+${score} แต้ม</span>
+                    </div>
+                `);
+            }
+
+            if (rows.length === 0) {
+                rows.push(`
+                    <div class="text-center text-xs text-slate-400 py-4 rounded-2xl bg-night/60 border border-white/5">
+                        ไม่มีไอเทมรางวัลในกล่องนี้ (มีเฉพาะข้อความอวยพร)
+                    </div>
+                `);
+            }
+
+            inspectGiftContents.innerHTML = rows.join('');
+            giftInspectModal.classList.remove('hidden');
+            giftInspectModal.classList.add('flex');
+        }
+
+        function closeGiftInspectModal() {
+            state.inspectedGiftId = null;
+            giftInspectModal.classList.add('hidden');
+            giftInspectModal.classList.remove('flex');
+        }
+
+        function updatePlayerHeaderUI() {
+            playerNameDisplay.textContent = state.playerName;
+            playerAvatarImg.src = state.playerPhoto || buildDefaultAvatar(state.playerName);
+            playerAvatarImg.onerror = () => {
+                playerAvatarImg.src = buildDefaultAvatar(state.playerName);
+            };
+
+            const displayTitle = (state.playerTitle && state.playerTitle !== "none")
+                ? state.playerTitle
+                : (state.isLoggedIn ? "ผู้เล่นการ์ดเกม" : "ผู้เยี่ยมชมเทศกาล");
+
+            playerTitleBadge.textContent = displayTitle;
+            playerTitleBadge.classList.remove('hidden');
+
+            if (state.isLoggedIn) {
+                playerAuthDot.className = "absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-night";
+                playerCurrencyRow.style.display = 'flex';
+                playerDiamondsText.textContent = formatCompactNumber(state.diamonds);
+                playerCookiesText.textContent = formatCompactNumber(state.cookies);
+                editNameBtn.style.display = 'none';
+            } else {
+                playerAuthDot.className = "absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-night";
+                playerCurrencyRow.style.display = 'none';
+                editNameBtn.style.display = 'inline-flex';
+            }
+        }
+
+        async function syncMyLeaderboardEntry(placedList, giftsList) {
+            try {
+                const myStats = calculatePlayerStats(placedList, giftsList, state.playerId);
+                const lbRef = doc(db, "xmas_tree_leaderboard", state.playerId);
+                await setDoc(lbRef, {
+                    playerId: state.playerId,
+                    playerName: state.playerName,
+                    playerPhoto: state.playerPhoto || buildDefaultAvatar(state.playerName),
+                    playerTitle: (state.playerTitle && state.playerTitle !== "none") ? state.playerTitle : "",
+                    score: myStats.score,
+                    ornamentCount: myStats.count,
+                    isRegistered: state.isLoggedIn,
+                    updatedAt: serverTimestamp(),
+                }, { merge: true });
+            } catch (err) {
+                console.error("Leaderboard sync error:", err);
+            }
+        }
+
+        async function ensureSharedTreeExists() {
+            try {
+                const snap = await getDoc(SHARED_TREE_REF);
+                if (!snap.exists()) {
+                    await setDoc(SHARED_TREE_REF, {
+                        placed: [],
+                        gifts: [],
+                        lightMode: 'warm',
+                        lastActor: 'ระบบเริ่มต้น',
+                        updatedAt: serverTimestamp(),
+                    });
+                }
+            } catch (err) {
+                console.error("Init shared tree error:", err);
+            }
+        }
+
+        function startRealtimeListeners() {
+            let isFirstSnapshot = true;
+
+            onSnapshot(SHARED_TREE_REF, (docSnap) => {
+                if (!docSnap.exists()) return;
+                const data = docSnap.data();
+                state.placed = Array.isArray(data.placed) ? data.placed : [];
+                const nextGifts = Array.isArray(data.gifts) ? data.gifts : [];
+
+                if (!isFirstSnapshot) {
+                    nextGifts.forEach((g) => {
+                        if (g.giftId && !state.knownGiftIds.has(g.giftId)) {
+                            state.freshGiftIds.add(g.giftId);
+                            setTimeout(() => {
+                                state.freshGiftIds.delete(g.giftId);
+                            }, 1200);
+                        }
+                    });
+                }
+
+                state.knownGiftIds = new Set(nextGifts.map((g) => g.giftId).filter(Boolean));
+                state.gifts = nextGifts;
+                isFirstSnapshot = false;
+
+                if (data.lightMode && ['warm', 'rainbow', 'off'].includes(data.lightMode)) {
+                    state.lightMode = data.lightMode;
+                }
+
+                const myItems = state.placed.filter((p) => p.ownerId === state.playerId);
+                if (!myItems.some((p) => p.uid === state.lastPlacedUid)) {
+                    state.lastPlacedUid = myItems.length ? myItems[myItems.length - 1].uid : null;
+                }
+
+                if (data.lastActor) {
+                    lastActivityBadge.innerHTML = `<i class="fa-solid fa-sparkles mr-1"></i> ล่าสุด: ${escapeHtml(data.lastActor)}`;
+                }
+
+                syncLightModeButtons();
+                renderFairyLights();
+                renderPlacedOrnaments();
+                renderSnowGifts();
+                renderWishWall();
+                updatePersonalAndSharedMeters();
+                updateControlsState();
+
+                if (state.inspectedGiftId && !giftInspectModal.classList.contains('hidden')) {
+                    if (state.gifts.some((g) => g.giftId === state.inspectedGiftId)) {
+                        openGiftInspectModal(state.inspectedGiftId);
+                    } else {
+                        closeGiftInspectModal();
+                    }
+                }
+            });
+
+            const lbQuery = query(
+                collection(db, "xmas_tree_leaderboard"),
+                orderBy("score", "desc"),
+                limit(20)
+            );
+
+            onSnapshot(lbQuery, (querySnap) => {
+                const list = [];
+                querySnap.forEach((docItem) => {
+                    list.push(docItem.data());
+                });
+                list.sort((a, b) => (b.score - a.score) || (b.ornamentCount - a.ornamentCount));
+                state.leaderboard = list;
+                renderLeaderboard();
+                updatePersonalAndSharedMeters();
+            });
+        }
+
+        async function claimSnowGiftBox(giftId) {
+            if (state.isBusy) return;
+            const targetGift = state.gifts.find((g) => g.giftId === giftId);
+            if (!targetGift) return;
+
+            if (targetGift.recipientId !== state.playerId) {
+                showToast(`🔒 กล่องของขวัญชิ้นนี้เป็นของ "${targetGift.recipientName}" (คุณกดรับแทนไม่ได้)`);
+                return;
+            }
+
+            if (targetGift.claimed) {
+                showToast(`🎁 คุณเปิดรับกล่องของขวัญนี้ไปแล้ว: "${targetGift.message}"`);
+                return;
+            }
+
+            if (!state.isLoggedIn || !auth.currentUser) {
+                showToast("⚠️ กรุณาล็อกอินก่อนกดรับของขวัญ เพื่อบันทึกการ์ดเข้า collection.html");
+                return;
+            }
+
+            state.isBusy = true;
+            confirmClaimGiftBtn.disabled = true;
+            const rewardDiamonds = Number(targetGift.rewardDiamonds) || 0;
+            const rewardCookies = Number(targetGift.rewardCookies) || 0;
+            const rewardScore = Number(targetGift.rewardScore) || 0;
+            const rewardCard = targetGift.rewardCard && Number(targetGift.rewardCard.qty) > 0
+                ? targetGift.rewardCard
+                : null;
+
+            try {
+                let updatedGifts = [];
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(SHARED_TREE_REF);
+                    const currentGifts = snap.exists() && Array.isArray(snap.data().gifts)
+                        ? [...snap.data().gifts]
+                        : [];
+
+                    const idx = currentGifts.findIndex((g) => g.giftId === giftId);
+                    if (idx === -1) throw new Error("NOT_FOUND");
+                    if (currentGifts[idx].recipientId !== state.playerId) throw new Error("NOT_OWNER");
+                    if (currentGifts[idx].claimed) throw new Error("ALREADY_CLAIMED");
+
+                    currentGifts[idx] = {
+                        ...currentGifts[idx],
+                        claimed: true,
+                        claimedAt: Date.now(),
+                    };
+                    updatedGifts = currentGifts;
+
+                    tx.set(SHARED_TREE_REF, {
+                        gifts: currentGifts,
+                        lastActor: `🎉 ${state.playerName} เปิดกล่องของขวัญใต้ต้นไม้`,
+                        updatedAt: serverTimestamp(),
+                    }, { merge: true });
+                });
+
+                const userRef = doc(db, "users", auth.currentUser.uid);
+                const userSnap = await getDoc(userRef);
+                const existingCollection = userSnap.exists() && Array.isArray(userSnap.data().collection)
+                    ? [...userSnap.data().collection]
+                    : [];
+
+                const userPayload = {};
+                if (rewardCookies > 0) userPayload.cookie_coins = increment(rewardCookies);
+                if (rewardDiamonds > 0) userPayload.diamonds = increment(rewardDiamonds);
+
+                if (rewardCard) {
+                    const qty = Math.max(1, Number(rewardCard.qty) || 1);
+                    const cardId = rewardCard.cardId || rewardCard.id || `xmas_gift_${Date.now()}`;
+                    const cardName = rewardCard.name || `การ์ดคริสต์มาส ${rewardCard.rarity || 'P'}`;
+                    const rawRarity = String(rewardCard.rarity || 'P').trim().toUpperCase();
+                    const cardRarity = rawRarity.endsWith("CHRISTMAS")
+                        ? rawRarity
+                        : `${rawRarity} CHRISTMAS`;
+                    const cardImg = rewardCard.image || rewardCard.img || buildDefaultCardImage(cardRarity, cardName);
+                    const nowMs = Date.now();
+
+                    for (let i = 0; i < qty; i++) {
+                        existingCollection.push({
+                            instanceId: `xmasgift_${nowMs}_${Math.random().toString(36).slice(2, 6)}_${i}`,
+                            id: cardId,
+                            cardId,
+                            name: cardName,
+                            rarity: cardRarity,
+                            type: "CARD",
+                            source: "christmas_tree_gift",
+                            level: 1,
+                            stars: 0,
+                            awakening: 0,
+                            isLocked: false,
+                            img: cardImg,
+                            image: cardImg,
+                            obtainedAt: nowMs,
+                        });
+                    }
+                    userPayload.collection = existingCollection;
+                }
+
+                if (Object.keys(userPayload).length > 0) {
+                    await setDoc(userRef, userPayload, { merge: true });
+                }
+
+                await syncMyLeaderboardEntry(state.placed, updatedGifts);
+                spawnSparklesAt(50, 86, 14);
+                closeGiftInspectModal();
+
+                const rewardParts = [];
+                if (rewardDiamonds > 0) rewardParts.push(`+${rewardDiamonds} 💎`);
+                if (rewardCookies > 0) rewardParts.push(`+${rewardCookies} 🍪`);
+                if (rewardCard) rewardParts.push(`🃏 [${rewardCard.rarity || 'SSR'}] ${rewardCard.name || 'การ์ดรางวัล'} x${Number(rewardCard.qty) || 1}`);
+                if (rewardScore > 0) rewardParts.push(`+${rewardScore} แต้ม`);
+
+                showToast(`🎉 เปิดกล่องของขวัญสำเร็จ! (${rewardParts.join(' ')}) — "${targetGift.message}"`);
+            } catch (err) {
+                if (err.message === "NOT_OWNER") {
+                    showToast("🔒 กดรับของขวัญได้เฉพาะเจ้าของกล่องเท่านั้น");
+                } else if (err.message === "ALREADY_CLAIMED") {
+                    showToast("กล่องของขวัญนี้ถูกเปิดรับไปแล้ว");
+                } else {
+                    console.error(err);
+                    showToast("เปิดกล่องของขวัญไม่สำเร็จ");
+                }
+            } finally {
+                state.isBusy = false;
+                confirmClaimGiftBtn.disabled = false;
+            }
+        }
+
+        function renderSnowGifts() {
+            const countTextEl = document.getElementById('giftSpotCountText');
+            if (countTextEl) {
+                countTextEl.textContent = `${state.gifts.length} กล่อง`;
+            }
+            if (!snowGiftZone) return;
+
+            if (state.gifts.length === 0) {
+                snowGiftZone.innerHTML = `
+                    <div class="px-3 py-1 rounded-full bg-night/75 border border-white/10 text-[11px] text-slate-300 backdrop-blur-sm">
+                        ❄️ ยังไม่มีกล่องของขวัญใต้ต้นไม้
+                    </div>
+                `;
+                return;
+            }
+
+            snowGiftZone.innerHTML = state.gifts.map((gift) => {
+                const isMine = gift.recipientId === state.playerId;
+                const styleDef = GIFT_STYLES[gift.style] || GIFT_STYLES.crimson;
+                const isFresh = state.freshGiftIds.has(gift.giftId);
+                const stateClass = gift.claimed
+                    ? 'is-claimed'
+                    : (isMine ? 'is-mine-unclaimed' : '');
+
+                const tagClass = isMine
+                    ? 'bg-goldWarm text-night border border-night/20'
+                    : 'bg-night/90 text-slate-200 border border-white/15';
+
+                const badgeHtml = gift.claimed
+                    ? `<span class="absolute -top-2 -right-2 px-1.5 py-0.2 rounded-full bg-emerald-500 text-night text-[9px] font-bold shadow">✓ เปิดแล้ว</span>`
+                    : (isMine
+                        ? `<span class="absolute -top-2 -right-2 px-1.5 py-0.2 rounded-full bg-crimsonFestive text-white text-[9px] font-bold shadow animate-bounce">กดรับ!</span>`
+                        : `<span class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-night/95 border border-white/25 text-[10px] flex items-center justify-center shadow" title="ของคนอื่น กดดูของข้างในได้">👀</span>`
+                    );
+
+                const boxSvg = gift.claimed
+                    ? renderOpenedGiftBoxSvg(styleDef.boxColor, styleDef.ribbonColor)
+                    : renderClosedGiftBoxSvg(styleDef.boxColor, styleDef.ribbonColor);
+
+                const summaryText = buildGiftContentsSummary(gift);
+
+                return `
+                    <div
+                        class="snow-gift-item ${stateClass} ${isFresh ? 'is-fresh-arrival' : ''}"
+                        data-snow-gift-id="${escapeHtml(gift.giftId)}"
+                        title="${escapeHtml(gift.recipientName || 'ผู้เล่น')} • ข้างในมี: ${escapeHtml(summaryText)}"
+                    >
+                        <div class="relative w-12 h-12 sm:w-14 sm:h-14">
+                            ${boxSvg}
+                            ${badgeHtml}
+                        </div>
+                        <span class="gift-owner-tag ${tagClass}">
+                            ${isMine ? '🎁 ของคุณ' : escapeHtml(gift.recipientName || 'ผู้เล่น')}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            snowGiftZone.querySelectorAll('.snow-gift-item').forEach((el) => {
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openGiftInspectModal(el.dataset.snowGiftId);
+                });
+            });
+        }
+
+        async function placeOrnamentShared(ornamentId, xPct, yPct) {
+            if (state.isBusy) return;
+            const def = findOrnamentById(ornamentId);
+            if (!def) return;
+
+            const myCurrent = state.placed.filter((p) => p.ownerId === state.playerId);
+            if (myCurrent.length >= MAX_ORNAMENTS_PER_PLAYER) {
+                showToast(`คุณวางครบสูงสุด ${MAX_ORNAMENTS_PER_PLAYER} ชิ้นแล้ว (ลบของเดิมออกก่อนได้)`);
+                return;
+            }
+
+            state.isBusy = true;
+            const clampedX = Number(Math.max(14, Math.min(86, xPct)).toFixed(1));
+            const clampedY = Number(Math.max(15, Math.min(84, yPct)).toFixed(1));
+            const uid = `orn-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+            const wishText = (nextWishInput.value || "").trim().slice(0, 100);
+
+            const newItem = {
+                uid,
+                ornamentId: def.id,
+                xPct: clampedX,
+                yPct: clampedY,
+                scale: 1,
+                rot: 0,
+                wishText,
+                ownerId: state.playerId,
+                ownerName: state.playerName,
+                ownerPhoto: state.playerPhoto || buildDefaultAvatar(state.playerName),
+                ownerTitle: (state.playerTitle && state.playerTitle !== "none") ? state.playerTitle : "",
+            };
+
+            try {
+                let updatedPlaced = [];
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(SHARED_TREE_REF);
+                    const currentPlaced = snap.exists() && Array.isArray(snap.data().placed)
+                        ? [...snap.data().placed]
+                        : [];
+
+                    const myCount = currentPlaced.filter((p) => p.ownerId === state.playerId).length;
+                    if (myCount >= MAX_ORNAMENTS_PER_PLAYER) {
+                        throw new Error("LIMIT_PLAYER");
+                    }
+
+                    if (currentPlaced.length >= MAX_TOTAL_TREE_ORNAMENTS) {
+                        currentPlaced.shift();
+                    }
+
+                    currentPlaced.push(newItem);
+                    updatedPlaced = currentPlaced;
+
+                    const actorLabel = wishText
+                        ? `${state.playerName} ขอพร "${wishText}"`
+                        : `${state.playerName} วาง ${def.name}`;
+
+                    tx.set(SHARED_TREE_REF, {
+                        placed: currentPlaced,
+                        lastActor: actorLabel,
+                        updatedAt: serverTimestamp(),
+                    }, { merge: true });
+                });
+
+                state.lastPlacedUid = uid;
+                if (wishText) {
+                    nextWishInput.value = "";
+                }
+                spawnSparklesAt(clampedX, clampedY, 8);
+                await syncMyLeaderboardEntry(updatedPlaced, state.gifts);
+                showToast(
+                    wishText
+                        ? `+${def.points} แต้ม! วาง "${def.name}" พร้อมคำขอพรแล้ว`
+                        : `+${def.points} แต้มส่วนตัว! วาง "${def.name}" บนต้นไม้แล้ว`
+                );
+            } catch (err) {
+                if (err.message === "LIMIT_PLAYER") {
+                    showToast(`คุณวางครบสูงสุด ${MAX_ORNAMENTS_PER_PLAYER} ชิ้นแล้ว`);
+                } else {
+                    console.error(err);
+                    showToast("วางของประดับไม่สำเร็จ กรุณาลองใหม่");
+                }
+            } finally {
+                state.isBusy = false;
+            }
+        }
+
+        function openWishModalForUid(uid) {
+            const target = state.placed.find((item) => item.uid === uid && item.ownerId === state.playerId);
+            if (!target) {
+                showToast("แก้ไขคำขอพรได้เฉพาะของประดับของคุณเอง");
+                return;
+            }
+            state.editingWishUid = uid;
+            editWishTextarea.value = target.wishText || "";
+            wishModal.classList.remove('hidden');
+            wishModal.classList.add('flex');
+            editWishTextarea.focus();
+        }
+
+        async function saveWishForUid(uid, newWish) {
+            if (!uid || state.isBusy) return;
+            state.isBusy = true;
+            const cleanWish = (newWish || "").trim().slice(0, 100);
+
+            try {
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(SHARED_TREE_REF);
+                    const currentPlaced = snap.exists() && Array.isArray(snap.data().placed)
+                        ? [...snap.data().placed]
+                        : [];
+
+                    const updatedPlaced = currentPlaced.map((item) => {
+                        if (item.uid === uid && item.ownerId === state.playerId) {
+                            return { ...item, wishText: cleanWish };
+                        }
+                        return item;
+                    });
+
+                    tx.set(SHARED_TREE_REF, {
+                        placed: updatedPlaced,
+                        lastActor: cleanWish
+                            ? `${state.playerName} ขอพร "${cleanWish}"`
+                            : `${state.playerName} ลบคำขอพร`,
+                        updatedAt: serverTimestamp(),
+                    }, { merge: true });
+                });
+
+                showToast(cleanWish ? `บันทึกคำขอพร "${cleanWish}" แล้ว` : "ลบคำขอพรออกจากของประดับแล้ว");
+            } catch (err) {
+                console.error(err);
+                showToast("บันทึกคำขอพรไม่สำเร็จ");
+            } finally {
+                state.isBusy = false;
+                state.editingWishUid = null;
+                wishModal.classList.add('hidden');
+                wishModal.classList.remove('flex');
+            }
+        }
+
+        function renderWishWall() {
+            if (!wishWallList || !wishWallCountBadge) return;
+            const wishedItems = state.placed.filter((item) => item.wishText && item.wishText.trim().length > 0);
+            wishWallCountBadge.textContent = `${wishedItems.length} คำขอ`;
+
+            if (wishedItems.length === 0) {
+                wishWallList.innerHTML = `
+                    <div class="text-center text-xs text-slate-400 py-5 bg-night/50 rounded-2xl border border-white/5">
+                        ยังไม่มีคำขอพรบนต้นไม้ • ลองเขียนคำขอพรด้านบนแล้ววางของประดับดูสิ!
+                    </div>
+                `;
+                return;
+            }
+
+            wishWallList.innerHTML = wishedItems.slice().reverse().map((item) => {
+                const def = findOrnamentById(item.ornamentId);
+                const isMine = item.ownerId === state.playerId;
+                const avatarSrc = item.ownerPhoto || buildDefaultAvatar(item.ownerName);
+
+                return `
+                    <div class="flex items-start justify-between gap-2.5 px-3 py-2.5 rounded-2xl border ${
+                        isMine ? 'bg-goldWarm/10 border-goldWarm/40' : 'bg-night/75 border-white/5'
+                    }">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <img
+                                src="${escapeHtml(avatarSrc)}"
+                                alt=""
+                                onerror="this.src='${buildDefaultAvatar(item.ownerName)}'"
+                                class="w-8 h-8 rounded-full object-cover border border-white/15 shrink-0 mt-0.5"
+                            />
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-xs font-bold text-white truncate">${escapeHtml(item.ownerName || 'ผู้เล่น')}</span>
+                                    ${isMine ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-goldWarm text-night font-bold">คุณ</span>' : ''}
+                                    <span class="text-[10px] text-slate-400">• ${escapeHtml(def.name)}</span>
+                                </div>
+                                <p class="text-xs text-goldSoft mt-0.5 break-words">“${escapeHtml(item.wishText)}”</p>
+                            </div>
+                        </div>
+                        ${
+                            isMine
+                                ? `<button
+                                    type="button"
+                                    data-edit-wish-uid="${escapeHtml(item.uid)}"
+                                    class="edit-wish-item-btn text-[11px] px-2 py-1 rounded-lg bg-nightPanel border border-white/10 hover:border-goldWarm/60 text-slate-200 shrink-0"
+                                    title="แก้ไขคำขอพร"
+                                >
+                                    <i class="fa-solid fa-pen text-[10px] text-goldWarm"></i>
+                                </button>`
+                                : ''
+                        }
+                    </div>
+                `;
+            }).join('');
+
+            wishWallList.querySelectorAll('.edit-wish-item-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    openWishModalForUid(btn.dataset.editWishUid);
+                });
+            });
+        }
+
+        async function removeMyOrnamentShared(uid) {
+            if (state.isBusy) return;
+            const target = state.placed.find((item) => item.uid === uid);
+            if (!target) return;
+
+            if (target.ownerId !== state.playerId) {
+                showToast(`ของประดับชิ้นนี้เป็นของ "${target.ownerName || 'ผู้เล่นอื่น'}" ลบไม่ได้`);
+                return;
+            }
+
+            state.isBusy = true;
+            try {
+                let updatedPlaced = [];
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(SHARED_TREE_REF);
+                    const currentPlaced = snap.exists() && Array.isArray(snap.data().placed)
+                        ? [...snap.data().placed]
+                        : [];
+                    updatedPlaced = currentPlaced.filter(
+                        (item) => !(item.uid === uid && item.ownerId === state.playerId)
+                    );
+
+                    tx.set(SHARED_TREE_REF, {
+                        placed: updatedPlaced,
+                        lastActor: `${state.playerName} ถอดของประดับ`,
+                        updatedAt: serverTimestamp(),
+                    }, { merge: true });
+                });
+
+                spawnSparklesAt(target.xPct, target.yPct, 5);
+                await syncMyLeaderboardEntry(updatedPlaced, state.gifts);
+                showToast("ถอดของประดับของคุณออกแล้ว");
+            } catch (err) {
+                console.error(err);
+                showToast("ไม่สามารถลบของประดับได้");
+            } finally {
+                state.isBusy = false;
+            }
+        }
+
+        async function updateMyOrnamentTransformShared(uid, changes) {
+            if (state.isBusy) return;
+            state.isBusy = true;
+            try {
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(SHARED_TREE_REF);
+                    const currentPlaced = snap.exists() && Array.isArray(snap.data().placed)
+                        ? [...snap.data().placed]
+                        : [];
+                    const updatedPlaced = currentPlaced.map((item) => {
+                        if (item.uid === uid && item.ownerId === state.playerId) {
+                            return {
+                                ...item,
+                                ...changes,
+                                ownerName: state.playerName,
+                                ownerPhoto: state.playerPhoto || buildDefaultAvatar(state.playerName),
+                                ownerTitle: (state.playerTitle && state.playerTitle !== "none") ? state.playerTitle : "",
+                            };
+                        }
+                        return item;
+                    });
+
+                    tx.set(SHARED_TREE_REF, {
+                        placed: updatedPlaced,
+                        updatedAt: serverTimestamp(),
+                    }, { merge: true });
+                });
+            } catch (err) {
+                console.error(err);
+            } finally {
+                state.isBusy = false;
+            }
+        }
+
+        async function clearAllMyOrnamentsShared() {
+            const myCount = state.placed.filter((p) => p.ownerId === state.playerId).length;
+            if (myCount === 0) {
+                showToast("คุณยังไม่ได้วางของประดับบนต้นไม้เลย");
+                return;
+            }
+            if (state.isBusy) return;
+            state.isBusy = true;
+
+            try {
+                let updatedPlaced = [];
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(SHARED_TREE_REF);
+                    const currentPlaced = snap.exists() && Array.isArray(snap.data().placed)
+                        ? [...snap.data().placed]
+                        : [];
+                    updatedPlaced = currentPlaced.filter((item) => item.ownerId !== state.playerId);
+
+                    tx.set(SHARED_TREE_REF, {
+                        placed: updatedPlaced,
+                        lastActor: `${state.playerName} ล้างของประดับตัวเอง`,
+                        updatedAt: serverTimestamp(),
+                    }, { merge: true });
+                });
+
+                state.lastPlacedUid = null;
+                await syncMyLeaderboardEntry(updatedPlaced, state.gifts);
+                showToast("🧹 ล้างเฉพาะของประดับของคุณเรียบร้อยแล้ว");
+            } catch (err) {
+                console.error(err);
+                showToast("เกิดข้อผิดพลาดในการล้างของประดับ");
+            } finally {
+                state.isBusy = false;
+            }
+        }
+
+        async function updateSharedLightMode(mode) {
+            state.lightMode = mode;
+            syncLightModeButtons();
+            renderFairyLights();
+            try {
+                await setDoc(SHARED_TREE_REF, {
+                    lightMode: mode,
+                    lastActor: `${state.playerName} เปลี่ยนโหมดไฟ`,
+                    updatedAt: serverTimestamp(),
+                }, { merge: true });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderPlacedOrnaments() {
+            placedOrnamentsLayer.innerHTML = '';
+
+            state.placed.forEach((item) => {
+                const def = findOrnamentById(item.ornamentId);
+                const isMine = item.ownerId === state.playerId;
+                const ownerAvatar = item.ownerPhoto || buildDefaultAvatar(item.ownerName);
+                const hasWish = Boolean(item.wishText && item.wishText.trim().length > 0);
+
+                const el = document.createElement('div');
+                el.className = `placed-ornament ${isMine ? 'is-mine' : 'is-other'}`;
+                el.dataset.uid = item.uid;
+                el.style.left = `${item.xPct}%`;
+                el.style.top = `${item.yPct}%`;
+                el.style.width = `${def.size}px`;
+                el.style.height = `${def.size}px`;
+                el.style.setProperty('--orn-scale', item.scale || 1);
+                el.style.setProperty('--orn-rot', `${item.rot || 0}deg`);
+
+                const wishLineHtml = hasWish
+                    ? `<div class="text-goldSoft italic mt-0.5">“${escapeHtml(item.wishText)}”</div>`
+                    : '';
+
+                const tooltipHtml = `
+                    <div class="ornament-owner-tooltip">
+                        <div class="flex items-center gap-1.5">
+                            <img src="${escapeHtml(ownerAvatar)}" alt="" class="w-4 h-4 rounded-full object-cover border border-goldWarm shrink-0" />
+                            <span class="font-semibold truncate">${isMine ? 'คุณ' : escapeHtml(item.ownerName || 'ผู้เล่น')}</span>
+                        </div>
+                        ${wishLineHtml}
+                    </div>
+                `;
+
+                const wishBadgeHtml = hasWish ? '<span class="wish-indicator-badge">📜</span>' : '';
+                const mineDotHtml = isMine ? '<span class="owner-badge-dot"></span>' : '';
+
+                el.innerHTML = def.svg + wishBadgeHtml + mineDotHtml + tooltipHtml;
+
+                if (isMine) {
+                    el.addEventListener('pointerdown', (e) => {
+                        e.stopPropagation();
+                        const rect = treeContainer.getBoundingClientRect();
+                        dragState = {
+                            uid: item.uid,
+                            startX: e.clientX,
+                            startY: e.clientY,
+                            moved: false,
+                            rect,
+                            el,
+                            latestX: item.xPct,
+                            latestY: item.yPct,
+                        };
+                        el.classList.add('dragging');
+                        el.setPointerCapture(e.pointerId);
+                    });
+
+                    el.addEventListener('pointermove', (e) => {
+                        if (!dragState || dragState.uid !== item.uid) return;
+                        const dx = e.clientX - dragState.startX;
+                        const dy = e.clientY - dragState.startY;
+                        if (Math.hypot(dx, dy) > 5) {
+                            dragState.moved = true;
+                            const xPct = ((e.clientX - dragState.rect.left) / dragState.rect.width) * 100;
+                            const yPct = ((e.clientY - dragState.rect.top) / dragState.rect.height) * 100;
+                            const clampedX = Number(Math.max(14, Math.min(86, xPct)).toFixed(1));
+                            const clampedY = Number(Math.max(15, Math.min(84, yPct)).toFixed(1));
+
+                            dragState.latestX = clampedX;
+                            dragState.latestY = clampedY;
+                            el.style.left = `${clampedX}%`;
+                            el.style.top = `${clampedY}%`;
+                        }
+                    });
+
+                    el.addEventListener('pointerup', async () => {
+                        if (!dragState || dragState.uid !== item.uid) return;
+                        const { moved, latestX, latestY } = dragState;
+                        el.classList.remove('dragging');
+                        dragState = null;
+
+                        if (moved) {
+                            state.lastPlacedUid = item.uid;
+                            updateControlsState();
+                            await updateMyOrnamentTransformShared(item.uid, {
+                                xPct: latestX,
+                                yPct: latestY,
+                            });
+                        } else {
+                            await removeMyOrnamentShared(item.uid);
+                        }
+                    });
+                } else {
+                    el.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const titlePart = item.ownerTitle ? ` [${item.ownerTitle}]` : '';
+                        const wishPart = hasWish ? ` • คำขอพร: “${item.wishText}”` : '';
+                        showToast(`✨ "${def.name}" โดย ${item.ownerName || 'ผู้เล่นอื่น'}${titlePart}${wishPart}`);
+                    });
+                }
+
+                placedOrnamentsLayer.appendChild(el);
+            });
+        }
+
+        function renderLeaderboard() {
+            const listEl = document.getElementById('leaderboardList');
+            if (!listEl) return;
+
+            const activeRows = state.leaderboard.filter((row) => (row.score || 0) > 0);
+            if (activeRows.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center text-xs sm:text-sm text-slate-400 py-8 bg-night/50 rounded-2xl border border-white/5">
+                        ยังไม่มีคะแนนตกแต่ง • เริ่มวางของประดับบนต้นไม้เพื่อขึ้นอันดับ 1 เลย!
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = activeRows.map((entry, idx) => {
+                const rank = idx + 1;
+                const isMe = entry.playerId === state.playerId;
+                const avatarSrc = entry.playerPhoto || buildDefaultAvatar(entry.playerName);
+                const titleBadge = entry.playerTitle
+                    ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-crimsonFestive/20 border border-crimsonFestive/40 text-rose-200 truncate max-w-[120px]">${escapeHtml(entry.playerTitle)}</span>`
+                    : '';
+
+                let medalHtml = `<span class="w-6 h-6 rounded-full bg-nightPanel border border-white/10 text-[11px] font-bold text-slate-300 flex items-center justify-center shrink-0">${rank}</span>`;
+                if (rank === 1) {
+                    medalHtml = `<span class="w-6 h-6 rounded-full bg-amber-400/20 border border-amber-400 text-xs flex items-center justify-center shrink-0">🥇</span>`;
+                } else if (rank === 2) {
+                    medalHtml = `<span class="w-6 h-6 rounded-full bg-slate-300/20 border border-slate-300 text-xs flex items-center justify-center shrink-0">🥈</span>`;
+                } else if (rank === 3) {
+                    medalHtml = `<span class="w-6 h-6 rounded-full bg-orange-400/20 border border-orange-400 text-xs flex items-center justify-center shrink-0">🥉</span>`;
+                }
+
+                return `
+                    <div class="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl border transition ${
+                        isMe
+                            ? 'bg-goldWarm/15 border-goldWarm/60 shadow-md'
+                            : 'bg-night/75 border-white/5 hover:border-white/15'
+                    }">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${medalHtml}
+                            <img
+                                src="${escapeHtml(avatarSrc)}"
+                                alt="${escapeHtml(entry.playerName || 'ผู้เล่น')}"
+                                onerror="this.src='${buildDefaultAvatar(entry.playerName)}'"
+                                class="w-9 h-9 rounded-full object-cover border ${isMe ? 'border-goldWarm' : 'border-white/20'} bg-slate-800 shrink-0"
+                            />
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-semibold text-white truncate flex items-center gap-1.5">
+                                    <span class="truncate">${escapeHtml(entry.playerName || 'ผู้เล่น')}</span>
+                                    ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-goldWarm text-night font-bold shrink-0">คุณ</span>' : ''}
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                                    ${titleBadge}
+                                    <span class="text-[11px] text-slate-400">วาง ${entry.ornamentCount || 0} ชิ้น</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-xs sm:text-sm font-bold text-goldWarm">${(entry.score || 0).toLocaleString()} แต้ม</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updatePersonalAndSharedMeters() {
+            const myStats = calculatePlayerStats(state.placed, state.gifts, state.playerId);
+
+            document.getElementById('myScoreText').textContent = `${myStats.score.toLocaleString()} แต้ม`;
+            document.getElementById('myOrnamentCountText').textContent = `${myStats.count}/${MAX_ORNAMENTS_PER_PLAYER} ชิ้น`;
+            document.getElementById('sharedTotalCountText').textContent = `${state.placed.length} ชิ้น`;
+            document.getElementById('myWishCountText').textContent = `${myStats.wishCount} ชิ้น`;
+
+            const pct = Math.min(100, Math.round((myStats.score / 500) * 100));
+            document.getElementById('myScoreBar').style.width = `${pct}%`;
+
+            const rankTitleEl = document.getElementById('myRankTitle');
+            if (myStats.score < 60) {
+                rankTitleEl.textContent = '❄️ นักตกแต่งฝึกหัด';
+            } else if (myStats.score < 160) {
+                rankTitleEl.textContent = '🕯️ ผู้ช่วยซานต้า';
+            } else if (myStats.score < 320) {
+                rankTitleEl.textContent = '🎄 ศิลปินแห่งฤดูหนาว';
+            } else {
+                rankTitleEl.textContent = '✨ ปรมาจารย์คริสต์มาส!';
+            }
+
+            const activeRows = state.leaderboard.filter((r) => (r.score || 0) > 0);
+            const foundIdx = activeRows.findIndex((r) => r.playerId === state.playerId);
+            const rankTextEl = document.getElementById('myLeaderboardRankText');
+            rankTextEl.textContent = foundIdx !== -1 ? `อันดับ #${foundIdx + 1}` : 'ยังไม่มีอันดับ';
+        }
+
+        function updateControlsState() {
+            const myItems = state.placed.filter((p) => p.ownerId === state.playerId);
+            undoBtn.disabled = myItems.length === 0;
+            editLastWishBtn.disabled = myItems.length === 0;
+
+            const selectedDef = findOrnamentById(state.selectedOrnamentId);
+            if (selectedDef) {
+                activeSelectionHint.textContent = `กำลังเลือก: ${selectedDef.name} (+${selectedDef.points} แต้มส่วนตัว)`;
+            }
+
+            const target = myItems.find((p) => p.uid === state.lastPlacedUid) || myItems[myItems.length - 1];
+            if (target) {
+                scaleValueLabel.textContent = `${Math.round((target.scale || 1) * 100)}%`;
+                scaleDownBtn.disabled = false;
+                scaleUpBtn.disabled = false;
+                rotateBtn.disabled = false;
+            } else {
+                scaleValueLabel.textContent = '100%';
+                scaleDownBtn.disabled = true;
+                scaleUpBtn.disabled = true;
+                rotateBtn.disabled = true;
+            }
+        }
+
+        function createSnowflakes(count) {
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                const size = (Math.random() * 4.5 + 2.5).toFixed(1);
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+                flake.style.opacity = (Math.random() * 0.55 + 0.35).toFixed(2);
+                const duration = (Math.random() * 8 + 7).toFixed(1);
+                const delay = -(Math.random() * 12).toFixed(1);
+                flake.style.animationDuration = `${duration}s`;
+                flake.style.animationDelay = `${delay}s`;
+                frag.appendChild(flake);
+            }
+            snowLayer.appendChild(frag);
+        }
+
+        function renderFairyLights() {
+            fairyLightsLayer.innerHTML = '';
+            FAIRY_BULB_COORDS.forEach((pt, idx) => {
+                const bulb = document.createElement('span');
+                bulb.className = `fairy-bulb mode-${state.lightMode}`;
+                bulb.style.left = `${pt.x}%`;
+                bulb.style.top = `${pt.y}%`;
+                bulb.style.animationDelay = `${(idx * 0.14) % 1.6}s`;
+
+                if (state.lightMode === 'rainbow') {
+                    const col = RAINBOW_COLORS[idx % RAINBOW_COLORS.length];
+                    bulb.style.background = col;
+                    bulb.style.boxShadow = `0 0 10px ${col}, 0 0 18px ${col}`;
+                } else if (state.lightMode === 'warm') {
+                    bulb.style.background = '#ffd166';
+                    bulb.style.boxShadow = '0 0 10px #ffb703, 0 0 20px rgba(255, 183, 3, 0.85)';
+                } else {
+                    bulb.style.background = '#64748b';
+                    bulb.style.boxShadow = 'none';
+                }
+
+                fairyLightsLayer.appendChild(bulb);
+            });
+        }
+
+        function renderCategoryTabs() {
+            document.querySelectorAll('.category-tab').forEach((tab) => {
+                const isActive = tab.dataset.category === state.activeCategory;
+                tab.setAttribute('aria-selected', String(isActive));
+                if (isActive) {
+                    tab.className = 'category-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-goldWarm text-night shadow transition';
+                } else {
+                    tab.className = 'category-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition';
+                }
+            });
+        }
+
+        function renderPalette() {
+            const items = ORNAMENTS[state.activeCategory] || [];
+            paletteGrid.innerHTML = '';
+
+            items.forEach((orn) => {
+                const isSelected = state.selectedOrnamentId === orn.id;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.draggable = true;
+                card.className = `palette-item rounded-2xl p-3 flex flex-col items-center justify-center gap-2 text-center cursor-pointer ${isSelected ? 'selected' : ''}`;
+                card.innerHTML = `
+                    <div class="w-11 h-11 flex items-center justify-center pointer-events-none">${orn.svg}</div>
+                    <span class="text-xs font-medium text-slate-100 leading-tight pointer-events-none">${orn.name}</span>
+                    <span class="text-[11px] text-goldWarm font-semibold pointer-events-none">+${orn.points} แต้ม</span>
+                `;
+
+                card.addEventListener('click', () => {
+                    state.selectedOrnamentId = orn.id;
+                    renderPalette();
+                    updateControlsState();
+                    showToast(`เลือก "${orn.name}" แล้ว — จิ้มบนต้นไม้เพื่อวาง`);
+                });
+
+                card.addEventListener('dragstart', (e) => {
+                    state.selectedOrnamentId = orn.id;
+                    renderPalette();
+                    updateControlsState();
+                    e.dataTransfer.setData('text/plain', orn.id);
+                    e.dataTransfer.effectAllowed = 'copy';
+                });
+
+                paletteGrid.appendChild(card);
+            });
+        }
+
+        function spawnSparklesAt(xPct, yPct, count = 8) {
+            const colors = ['#ffd166', '#ff4d6d', '#4ade80', '#38bdf8', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'sparkle-dot';
+                dot.style.left = `${xPct}%`;
+                dot.style.top = `${yPct}%`;
+                dot.style.background = colors[i % colors.length];
+                dot.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+                const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
+                const dist = 22 + Math.random() * 24;
+                dot.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+                dot.style.setProperty('--dy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+                treeContainer.appendChild(dot);
+                setTimeout(() => dot.remove(), 780);
+            }
+        }
+
+        function triggerCelebration() {
+            treeStage.classList.add('celebrating');
+            if (state.lightMode === 'off') {
+                updateSharedLightMode('warm');
+            }
+
+            const burstSpots = [
+                [50, 22], [38, 38], [62, 38], [32, 54], [50, 52],
+                [68, 54], [26, 70], [45, 72], [62, 70], [74, 72],
+            ];
+            burstSpots.forEach(([x, y], i) => {
+                setTimeout(() => spawnSparklesAt(x, y, 7), i * 65);
+            });
+
+            showToast('🎄 สุขสันต์วันคริสต์มาส! มาช่วยกันแต่งต้นไม้ให้เต็มกันเถอะ');
+            setTimeout(() => {
+                treeStage.classList.remove('celebrating');
+            }, 2400);
+        }
+
+        function syncLightModeButtons() {
+            document.querySelectorAll('.light-mode-btn').forEach((btn) => {
+                const active = btn.dataset.lightMode === state.lightMode;
+                if (active) {
+                    btn.className = 'light-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-goldWarm text-night shadow transition';
+                } else {
+                    btn.className = 'light-mode-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-nightPanel text-slate-200 border border-white/10 hover:border-goldWarm/50 transition';
+                }
+            });
+        }
+
+        function bindEvents() {
+            document.querySelectorAll('.category-tab').forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    state.activeCategory = tab.dataset.category;
+                    renderCategoryTabs();
+                    renderPalette();
+                });
+            });
+
+            document.querySelectorAll('.light-mode-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    updateSharedLightMode(btn.dataset.lightMode);
+                });
+            });
+
+            treeContainer.addEventListener('click', (e) => {
+                if (e.target.closest('.placed-ornament')) return;
+                const rect = treeContainer.getBoundingClientRect();
+                const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+                const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+                placeOrnamentShared(state.selectedOrnamentId, xPct, yPct);
+            });
+
+            treeContainer.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'copy';
+            });
+
+            treeContainer.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const droppedId = e.dataTransfer.getData('text/plain') || state.selectedOrnamentId;
+                const rect = treeContainer.getBoundingClientRect();
+                const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+                const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+                placeOrnamentShared(droppedId, xPct, yPct);
+            });
+
+            undoBtn.addEventListener('click', async () => {
+                const myItems = state.placed.filter((p) => p.ownerId === state.playerId);
+                if (!myItems.length) return;
+                const lastMine = myItems[myItems.length - 1];
+                await removeMyOrnamentShared(lastMine.uid);
+            });
+
+            editLastWishBtn.addEventListener('click', () => {
+                const myItems = state.placed.filter((p) => p.ownerId === state.playerId);
+                if (!myItems.length) return;
+                const target = myItems.find((p) => p.uid === state.lastPlacedUid) || myItems[myItems.length - 1];
+                openWishModalForUid(target.uid);
+            });
+
+            clearMineBtn.addEventListener('click', clearAllMyOrnamentsShared);
+            celebrateBtn.addEventListener('click', triggerCelebration);
+
+            // Gift inspect modal events
+            closeGiftInspectBtn.addEventListener('click', closeGiftInspectModal);
+            dismissGiftInspectBtn.addEventListener('click', closeGiftInspectModal);
+            giftInspectModal.addEventListener('click', (e) => {
+                if (e.target === giftInspectModal) closeGiftInspectModal();
+            });
+            confirmClaimGiftBtn.addEventListener('click', async () => {
+                if (state.inspectedGiftId) {
+                    await claimSnowGiftBox(state.inspectedGiftId);
+                }
+            });
+
+            const getMyTargetOrnament = () => {
+                const myItems = state.placed.filter((p) => p.ownerId === state.playerId);
+                return myItems.find((p) => p.uid === state.lastPlacedUid) || myItems[myItems.length - 1];
+            };
+
+            scaleDownBtn.addEventListener('click', async () => {
+                const target = getMyTargetOrnament();
+                if (!target) return;
+                const nextScale = Math.max(0.65, Number(((target.scale || 1) - 0.15).toFixed(2)));
+                await updateMyOrnamentTransformShared(target.uid, { scale: nextScale });
+            });
+
+            scaleUpBtn.addEventListener('click', async () => {
+                const target = getMyTargetOrnament();
+                if (!target) return;
+                const nextScale = Math.min(1.55, Number(((target.scale || 1) + 0.15).toFixed(2)));
+                await updateMyOrnamentTransformShared(target.uid, { scale: nextScale });
+            });
+
+            rotateBtn.addEventListener('click', async () => {
+                const target = getMyTargetOrnament();
+                if (!target) return;
+                const nextRot = ((target.rot || 0) + 18) % 360;
+                await updateMyOrnamentTransformShared(target.uid, { rot: nextRot });
+            });
+
+            // Wish modal events
+            cancelWishModalBtn.addEventListener('click', () => {
+                state.editingWishUid = null;
+                wishModal.classList.add('hidden');
+                wishModal.classList.remove('flex');
+            });
+
+            saveWishModalBtn.addEventListener('click', async () => {
+                await saveWishForUid(state.editingWishUid, editWishTextarea.value);
+            });
+
+            // Guest name modal events
+            editNameBtn.addEventListener('click', () => {
+                playerNameInput.value = state.playerName;
+                nameModal.classList.remove('hidden');
+                nameModal.classList.add('flex');
+                playerNameInput.focus();
+            });
+
+            cancelNameModalBtn.addEventListener('click', () => {
+                nameModal.classList.add('hidden');
+                nameModal.classList.remove('flex');
+            });
+
+            saveNameModalBtn.addEventListener('click', async () => {
+                const clean = playerNameInput.value.trim();
+                if (!clean) return;
+                state.playerName = clean.slice(0, 24);
+                state.playerPhoto = buildDefaultAvatar(state.playerName);
+                localStorage.setItem(GUEST_NAME_KEY, state.playerName);
+                updatePlayerHeaderUI();
+                nameModal.classList.add('hidden');
+                nameModal.classList.remove('flex');
+                await syncMyLeaderboardEntry(state.placed, state.gifts);
+                showToast(`เปลี่ยนชื่อเป็น "${state.playerName}" เรียบร้อยแล้ว`);
+            });
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (userUnsubscribe) {
+                userUnsubscribe();
+                userUnsubscribe = null;
+            }
+
+            if (user) {
+                state.playerId = user.uid;
+                state.isLoggedIn = true;
+                state.playerName = user.displayName || "ผู้เล่นการ์ดเกม";
+                state.playerPhoto = user.photoURL || buildDefaultAvatar(state.playerName);
+
+                userUnsubscribe = onSnapshot(doc(db, "users", user.uid), async (userSnap) => {
+                    if (userSnap.exists()) {
+                        const data = userSnap.data();
+                        state.playerName = data.username || state.playerName;
+                        state.playerPhoto = data.userPhoto || buildDefaultAvatar(state.playerName);
+                        state.playerTitle = (data.currentTitle && data.currentTitle !== "none")
+                            ? data.currentTitle
+                            : "ผู้เล่นการ์ดเกม";
+                        state.diamonds = Number(data.diamonds) || 0;
+                        state.cookies = Number(data.cookie_coins) || 0;
+                    }
+                    updatePlayerHeaderUI();
+                    renderPlacedOrnaments();
+                    renderSnowGifts();
+                    renderWishWall();
+                    renderLeaderboard();
+                    updatePersonalAndSharedMeters();
+                    updateControlsState();
+                    await syncMyLeaderboardEntry(state.placed, state.gifts);
+                });
+            } else {
+                state.playerId = getOrCreateGuestId();
+                state.playerName = getOrCreateGuestName();
+                state.playerPhoto = buildDefaultAvatar(state.playerName);
+                state.playerTitle = "ผู้เยี่ยมชมเทศกาล";
+                state.diamonds = 0;
+                state.cookies = 0;
+                state.isLoggedIn = false;
+
+                updatePlayerHeaderUI();
+                renderPlacedOrnaments();
+                renderSnowGifts();
+                renderWishWall();
+                renderLeaderboard();
+                updatePersonalAndSharedMeters();
+                updateControlsState();
+                syncMyLeaderboardEntry(state.placed, state.gifts);
+            }
+        });
+
+        function renderClosedGiftBoxSvg(boxColor, ribbonColor) {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <rect x="10" y="24" width="44" height="32" rx="5" fill="${boxColor}" />
+                    <rect x="7" y="17" width="50" height="9" rx="4" fill="${boxColor}" filter="brightness(1.12)" />
+                    <rect x="29" y="17" width="6" height="39" fill="${ribbonColor}" />
+                    <rect x="10" y="37" width="44" height="5" fill="${ribbonColor}" />
+                    <path d="M32 17 C24 7, 14 9, 18 17 Z" fill="${ribbonColor}" />
+                    <path d="M32 17 C40 7, 50 9, 46 17 Z" fill="${ribbonColor}" />
+                    <circle cx="32" cy="17" r="3.5" fill="#ffffff" opacity="0.85" />
+                </svg>
+            `;
+        }
+
+        function renderOpenedGiftBoxSvg(boxColor, ribbonColor) {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <rect x="12" y="29" width="40" height="27" rx="4" fill="${boxColor}" />
+                    <rect x="29" y="29" width="6" height="27" fill="${ribbonColor}" />
+                    <rect x="6" y="12" width="44" height="7" rx="3" transform="rotate(-14 28 15)" fill="${boxColor}" filter="brightness(1.15)" />
+                    <circle cx="32" cy="23" r="3" fill="#ffd166" />
+                </svg>
+            `;
+        }
+
+        function renderBallSvg(mainColor, shadeColor, capColor) {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <rect x="28" y="6" width="8" height="7" rx="2" fill="${capColor}" />
+                    <circle cx="32" cy="5" r="3.5" fill="none" stroke="${capColor}" stroke-width="2" />
+                    <circle cx="32" cy="36" r="22" fill="${mainColor}" />
+                    <path d="M15 24 A22 22 0 0 1 49 24 A22 22 0 0 0 15 24 Z" fill="${shadeColor}" opacity="0.45" />
+                    <ellipse cx="24" cy="27" rx="4.5" ry="8" transform="rotate(-22 24 27)" fill="#ffffff" opacity="0.45" />
+                </svg>
+            `;
+        }
+
+        function renderStripedBallSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <rect x="28" y="6" width="8" height="7" rx="2" fill="#ffd166" />
+                    <circle cx="32" cy="5" r="3.5" fill="none" stroke="#ffd166" stroke-width="2" />
+                    <defs>
+                        <clipPath id="candyClip"><circle cx="32" cy="36" r="22" /></clipPath>
+                    </defs>
+                    <g clip-path="url(#candyClip)">
+                        <circle cx="32" cy="36" r="22" fill="#f8fafc" />
+                        <rect x="6" y="18" width="52" height="7" transform="rotate(-18 32 36)" fill="#ff4d6d" />
+                        <rect x="6" y="32" width="52" height="7" transform="rotate(-18 32 36)" fill="#ff4d6d" />
+                        <rect x="6" y="46" width="52" height="7" transform="rotate(-18 32 36)" fill="#ff4d6d" />
+                    </g>
+                    <circle cx="32" cy="36" r="22" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+                </svg>
+            `;
+        }
+
+        function renderBowSvg(color, darkColor) {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <path d="M32 33 L18 49 L25 52 L32 38 L39 52 L46 49 Z" fill="${darkColor}" />
+                    <path d="M32 32 C22 18, 8 20, 12 32 C15 41, 26 37, 32 32 Z" fill="${color}" />
+                    <path d="M32 32 C42 18, 56 20, 52 32 C49 41, 38 37, 32 32 Z" fill="${color}" />
+                    <circle cx="32" cy="32" r="6" fill="#ffd166" />
+                </svg>
+            `;
+        }
+
+        function renderGiftSvg(boxColor, ribbonColor) {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <rect x="12" y="22" width="40" height="32" rx="5" fill="${boxColor}" />
+                    <rect x="9" y="16" width="46" height="9" rx="4" fill="${boxColor}" filter="brightness(1.1)" />
+                    <rect x="29" y="16" width="6" height="38" fill="${ribbonColor}" />
+                    <rect x="12" y="34" width="40" height="5" fill="${ribbonColor}" />
+                    <path d="M32 16 C25 8, 17 10, 20 16 Z" fill="${ribbonColor}" />
+                    <path d="M32 16 C39 8, 47 10, 44 16 Z" fill="${ribbonColor}" />
+                </svg>
+            `;
+        }
+
+        function renderCandyCaneSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <defs>
+                        <clipPath id="caneClip">
+                            <path d="M24 54 V22 A12 12 0 0 1 48 22 V25 H40 V22 A4 4 0 0 0 32 22 V54 Z" />
+                        </clipPath>
+                    </defs>
+                    <g clip-path="url(#caneClip)">
+                        <rect x="16" y="6" width="36" height="52" fill="#ffffff" />
+                        <path d="M18 16 L50 28 M18 28 L50 40 M18 40 L50 52" stroke="#ff4d6d" stroke-width="5" />
+                    </g>
+                </svg>
+            `;
+        }
+
+        function renderStockingSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <path d="M24 16 H42 V38 C42 46, 36 52, 26 52 C18 52, 14 47, 16 41 C18 36, 24 37, 24 33 Z" fill="#ff4d6d" />
+                    <rect x="21" y="11" width="24" height="8" rx="4" fill="#f8fafc" />
+                    <circle cx="23" cy="44" r="4" fill="#ffd166" />
+                </svg>
+            `;
+        }
+
+        function renderStarSvg(fillColor, strokeColor) {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <polygon
+                        points="32,6 39.8,22.2 57.6,24.7 44.7,37.2 47.8,54.9 32,46.5 16.2,54.9 19.3,37.2 6.4,24.7 24.2,22.2"
+                        fill="${fillColor}"
+                        stroke="${strokeColor}"
+                        stroke-width="2.5"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            `;
+        }
+
+        function renderBellSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="11" r="4" fill="#ff4d6d" />
+                    <path d="M32 15 C21 15, 17 24, 17 35 C17 42, 13 45, 12 47 H52 C51 45, 47 42, 47 35 C47 24, 43 15, 32 15 Z" fill="#ffb703" />
+                    <circle cx="32" cy="51" r="5" fill="#f59e0b" />
+                </svg>
+            `;
+        }
+
+        function renderGingerbreadSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="17" r="8" fill="#b45309" />
+                    <path d="M15 28 H49 V34 H39 V52 H33 V41 H31 V52 H25 V34 H15 Z" fill="#c25e10" />
+                    <circle cx="29" cy="15" r="1.4" fill="#ffffff" />
+                    <circle cx="35" cy="15" r="1.4" fill="#ffffff" />
+                    <path d="M28 19 Q32 23 36 19" fill="none" stroke="#ff4d6d" stroke-width="1.8" stroke-linecap="round" />
+                    <circle cx="32" cy="31" r="2" fill="#ff4d6d" />
+                    <circle cx="32" cy="37" r="2" fill="#4ade80" />
+                </svg>
+            `;
+        }
+
+        function renderSnowflakeOrnamentSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full" stroke="#bae6fd" stroke-width="3" stroke-linecap="round">
+                    <line x1="32" y1="8" x2="32" y2="56" />
+                    <line x1="11" y1="20" x2="53" y2="44" />
+                    <line x1="53" y1="20" x2="11" y2="44" />
+                    <circle cx="32" cy="32" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+                </svg>
+            `;
+        }
+
+        function renderWreathSvg() {
+            return `
+                <svg viewBox="0 0 64 64" class="w-full h-full">
+                    <circle cx="32" cy="34" r="17" fill="none" stroke="#22c55e" stroke-width="7" stroke-dasharray="7 4" />
+                    <circle cx="22" cy="48" r="2.8" fill="#ff4d6d" />
+                    <circle cx="32" cy="51" r="2.8" fill="#ff4d6d" />
+                    <circle cx="42" cy="48" r="2.8" fill="#ff4d6d" />
+                    <path d="M26 16 L32 21 L38 16 L34 12 L30 12 Z" fill="#ff4d6d" />
+                </svg>
+            `;
+        }
+
+        async function bootstrap() {
+            createSnowflakes(36);
+            renderFairyLights();
+            updatePlayerHeaderUI();
+            renderCategoryTabs();
+            renderPalette();
+            renderSnowGifts();
+            renderWishWall();
+            bindEvents();
+            await ensureSharedTreeExists();
+            startRealtimeListeners();
+        }
+
+        bootstrap();
+    </script>
+</body>
+</html>
