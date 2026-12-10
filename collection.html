@@ -39,6 +39,7 @@
         
         .wallet-display { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
         .wallet-box { background: rgba(255, 255, 255, 0.05); padding: 6px 12px; border-radius: 20px; border: 1.5px solid #333; display: flex; align-items: center; gap: 5px; font-weight: bold; font-size: 0.85rem; }
+        .wallet-potion-img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #38bdf8; }
 
         /* Control Panel */
         .control-panel { max-width: 1200px; margin: 20px auto 10px; padding: 0 15px; display: flex; flex-direction: column; gap: 12px; }
@@ -165,13 +166,41 @@
         .btn-lv { background: #0066ff; color: white; }
         .btn-lv:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-star { background: #ff9900; color: black; }
+        .btn-star:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-awaken { background: linear-gradient(45deg, #00d4ff, #ffffff); color: #000; }
         .btn-sell-single { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; border: 1.5px solid #ff4d4d; padding: 6px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 0.85rem; }
         .btn-sell-all { background: #ff4d4d; color: white; border: none; padding: 10px 15px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
         .btn-lock { background: rgba(255, 255, 255, 0.08); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 0.8rem; }
         .btn-lock.locked { background: rgba(255, 77, 77, 0.15); color: #ff4d4d; border-color: #ff4d4d; }
 
-        /* Stepper (- / +) Controls */
+        /* Potion Substitute Box & Stepper (- / +) Controls */
+        .potion-sub-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            font-size: 0.78rem;
+            color: #bae6fd;
+        }
+        .potion-sub-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .potion-sub-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            object-fit: cover;
+            border: 1px solid #38bdf8;
+            background: #000;
+            flex-shrink: 0;
+        }
         .lv-stepper-row {
             display: flex;
             align-items: center;
@@ -245,6 +274,10 @@
             <div class="wallet-box" style="color: #cbd5e1;">🎫 <span id="ticket">0</span></div>
             <div class="wallet-box" style="color: #ffc831;">🎟️ <span id="p-ticket">0</span></div>
             <div class="wallet-box" style="color: #ffeb3b;">⭐ <span id="star">0</span></div>
+            <div class="wallet-box" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.45);" title="Upgrade Potion ใช้แทนการ์ดซ้ำเฉพาะตอนอัปเลเวล">
+                <img src="https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/potionA.png" alt="Potion" class="wallet-potion-img">
+                <span id="potion-qty">0</span>
+            </div>
         </div>
     </nav>
 
@@ -329,6 +362,16 @@
                     <div class="lvl-bar-bg"><div id="lvlBarFill" class="lvl-bar-fill"></div></div>
                     <div style="font-size: 0.75rem; color: #aaa;">🎴 จำนวนที่ซ้ำ: <span id="reqQty" style="color:#ffc831;">0</span> ใบ</div>
                     <div id="modalUpgradeInfo" style="color: #00ff88; font-weight: bold; font-size: 0.8rem; margin-top: 3px;">-</div>
+                    <div id="potionSubstituteInfo" class="potion-sub-row">
+                        <div class="potion-sub-left">
+                            <img src="https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/potionA.png" alt="Upgrade Potion" class="potion-sub-icon">
+                            <div>
+                                <div style="font-weight: bold; color: #38bdf8;">Potion สำหรับอัปเลเวล</div>
+                                <div id="potionSubstituteText">มี Potion คงเหลือ: 0 ขวด</div>
+                            </div>
+                        </div>
+                        <span id="potionNeededBadge" style="font-weight: bold; color: #ffc831;">ใช้ 0 ขวด</span>
+                    </div>
                 </div>
 
                 <div id="lvUpgradeGroup" style="display: flex; align-items: center; gap: 8px; margin-top: 12px;">
@@ -366,13 +409,15 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUID = null, userCards = [], currentFilter = 'ALL', currentCategoryFilter = 'ALL', searchQuery = '', globalPoints = 0, globalStars = 0;
+    let currentUID = null, userCards = [], currentFilter = 'ALL', currentCategoryFilter = 'ALL', searchQuery = '', globalPoints = 0, globalStars = 0, globalPotions = 0, potionFieldKey = 'upgrade_potions';
     let lastSilentPChristmasSignature = "";
     let selectedUpgradeSteps = 1;
     let activeModalCard = null;
     const MAX_LV = 80;
     const P_CHRISTMAS_MAX_LV = 80;
     const P_CHRISTMAS_MAX_STAR = 5;
+    // สิ้นสุดวันที่ 11 มกราคม 2027 เวลา 23:59:59.999
+    const CHRISTMAS_END_TIMESTAMP = new Date(2027, 0, 11, 23, 59, 59, 999).getTime();
 
     const P_CHRISTMAS_CARDS = [
         { id: "bobette", name: "Bobette Carolynne Cookie", rarity: "P CHRISTMAS" },
@@ -404,6 +449,14 @@
 
     const sellValuesBase = { 'ADMIN': 500000000, 'SECRET': 99000, 'P': 10000, 'USEC': 90000, 'EXR': 55000, 'CBR': 50000, 'SEC': 25000, 'SUR': 15000, 'SSR': 15000, 'PR': 10000, 'UR': 1200, 'SR': 1000, 'R': 500, 'U': 200, 'C': 100 };
 
+    function resolvePotionState(data) {
+        if (!data) return { count: 0, key: 'upgrade_potions' };
+        if (typeof data.upgrade_potions === 'number') return { count: Math.max(0, data.upgrade_potions), key: 'upgrade_potions' };
+        if (typeof data.potions === 'number') return { count: Math.max(0, data.potions), key: 'potions' };
+        if (typeof data.potion_a === 'number') return { count: Math.max(0, data.potion_a), key: 'potion_a' };
+        return { count: 0, key: 'upgrade_potions' };
+    }
+
     function isHalloweenCard(card) {
         const rarityStr = (card && card.rarity ? card.rarity : '').toString().trim().toUpperCase();
         return rarityStr.endsWith("HALLOWEEN");
@@ -431,12 +484,7 @@
     }
 
     function isChristmasExpired() {
-        const now = new Date();
-        const currentMonth = now.getMonth() + 1; 
-        const currentDay = now.getDate();
-        if (currentMonth !== 12) return true;
-        if (currentDay < 1 || currentDay > 31) return true;
-        return false; 
+        return Date.now() > CHRISTMAS_END_TIMESTAMP;
     }
 
     function evaluateAllFourPChristmasCards(collection) {
@@ -582,10 +630,11 @@
         return collectionList.filter((c, idx) => idx !== mainIdx && isSameCardVariant(c, card) && !c.isLocked).length;
     }
 
-    function calculateUpgradePlan(card, desiredSteps, availableDupes, availablePoints) {
+    function calculateUpgradePlan(card, desiredSteps, availableDupes, availablePotions, availablePoints) {
         const currentLv = card.level || 1;
         const maxPossibleSteps = Math.max(0, MAX_LV - currentLv);
         const targetCap = Math.min(desiredSteps, maxPossibleSteps);
+        const totalMaterialPool = Math.max(0, availableDupes) + Math.max(0, availablePotions);
 
         let steps = 0;
         let totalQty = 0;
@@ -594,7 +643,7 @@
 
         for (let i = 0; i < targetCap; i++) {
             const req = getUpgradeRequirements({ ...card, level: simLv });
-            if (totalQty + req.reqQty > availableDupes) break;
+            if (totalQty + req.reqQty > totalMaterialPool) break;
             if (totalCost + req.cost > availablePoints) break;
             totalQty += req.reqQty;
             totalCost += req.cost;
@@ -602,20 +651,45 @@
             steps += 1;
         }
 
-        return { steps, totalQty, totalCost, nextLv: simLv };
+        const dupesUsed = Math.min(availableDupes, totalQty);
+        const potionsUsed = Math.max(0, totalQty - dupesUsed);
+
+        return { steps, totalQty, dupesUsed, potionsUsed, totalCost, nextLv: simLv };
+    }
+
+    function syncPotionUI(neededPotions = 0, showRow = true) {
+        const rowEl = document.getElementById("potionSubstituteInfo");
+        const textEl = document.getElementById("potionSubstituteText");
+        const badgeEl = document.getElementById("potionNeededBadge");
+
+        rowEl.style.display = showRow ? "flex" : "none";
+        textEl.innerText = `มี Potion คงเหลือ: ${globalPotions.toLocaleString()} ขวด`;
+
+        if (!showRow) return;
+
+        if (neededPotions > 0) {
+            const enough = globalPotions >= neededPotions;
+            badgeEl.style.color = enough ? "#38bdf8" : "#ff6b6b";
+            badgeEl.innerText = enough
+                ? `ใช้ ${neededPotions} ขวด`
+                : `ขาด ${neededPotions - globalPotions} ขวด`;
+        } else {
+            badgeEl.style.color = "#94a3b8";
+            badgeEl.innerText = "ใช้ 0 ขวด";
+        }
     }
 
     function syncUpgradeStepperUI(card) {
         const currentLv = card.level || 1;
         const maxRemainingLv = Math.max(0, MAX_LV - currentLv);
         const availableDupes = getUnlockedDuplicateCount(card);
-        const maxAffordablePlan = calculateUpgradePlan(card, maxRemainingLv, availableDupes, globalPoints);
+        const maxAffordablePlan = calculateUpgradePlan(card, maxRemainingLv, availableDupes, globalPotions, globalPoints);
         const maxSelectable = Math.max(1, maxAffordablePlan.steps || maxRemainingLv || 1);
 
         if (selectedUpgradeSteps < 1) selectedUpgradeSteps = 1;
         if (selectedUpgradeSteps > maxSelectable) selectedUpgradeSteps = maxSelectable;
 
-        const plan = calculateUpgradePlan(card, selectedUpgradeSteps, availableDupes, globalPoints);
+        const plan = calculateUpgradePlan(card, selectedUpgradeSteps, availableDupes, globalPotions, globalPoints);
         const minusBtn = document.getElementById("btnMinusLV");
         const plusBtn = document.getElementById("btnPlusLV");
         const stepLabel = document.getElementById("selectedLvStepsLabel");
@@ -636,12 +710,18 @@
             upgradeBtn.disabled = false;
             upgradeBtn.innerText = `⚡ เลเวลอัป (+${plan.steps} LV → LV.${plan.nextLv})`;
             infoEl.style.color = "#00ff88";
-            infoEl.innerText = `เงื่อนไข: ใช้ใบซ้ำ ${plan.totalQty} ใบ + ${plan.totalCost.toLocaleString()} 🪙 (เป้าหมาย LV.${plan.nextLv})`;
+            const matText = plan.potionsUsed > 0
+                ? `ใช้ใบซ้ำ ${plan.dupesUsed} ใบ + Potion ${plan.potionsUsed} ขวด`
+                : `ใช้ใบซ้ำ ${plan.dupesUsed} ใบ`;
+            infoEl.innerText = `เงื่อนไข: ${matText} + ${plan.totalCost.toLocaleString()} 🪙 (เป้าหมาย LV.${plan.nextLv})`;
+            syncPotionUI(plan.potionsUsed, true);
         } else {
             upgradeBtn.disabled = true;
             upgradeBtn.innerText = `⚡ เลเวลอัป (+${displaySteps} LV)`;
             infoEl.style.color = "#ff6b6b";
-            infoEl.innerText = `เงื่อนไข: ใช้ใบซ้ำ ${singleReq.reqQty} ใบ + ${singleReq.cost.toLocaleString()} 🪙 (ใบซ้ำที่ปลดล็อกหรือเหรียญไม่พอ)`;
+            infoEl.innerText = `เงื่อนไข: ใช้ใบซ้ำ ${singleReq.reqQty} ใบ + ${singleReq.cost.toLocaleString()} 🪙 (ใบซ้ำ + Potion หรือเหรียญไม่พอ)`;
+            const estMissing = Math.max(0, singleReq.reqQty - availableDupes);
+            syncPotionUI(estMissing, true);
         }
 
         bulkBtn.disabled = maxAffordablePlan.steps === 0;
@@ -677,12 +757,16 @@
                     const tickets = data.normal_tickets || data.tickets || 0;
                     const premiumTickets = data.premium_tickets || 0;
                     globalStars = data.stars || 0;
+                    const potionState = resolvePotionState(data);
+                    globalPotions = potionState.count;
+                    potionFieldKey = potionState.key;
 
                     document.getElementById("pts").innerText = globalPoints.toLocaleString();
                     document.getElementById("dia").innerText = diamonds.toLocaleString();
                     document.getElementById("ticket").innerText = tickets.toLocaleString();
                     document.getElementById("p-ticket").innerText = premiumTickets.toLocaleString();
                     document.getElementById("star").innerText = globalStars.toLocaleString();
+                    document.getElementById("potion-qty").innerText = globalPotions.toLocaleString();
                     document.getElementById("display-username").innerText = data.username || "COLLECTOR";
                     
                     silentCheckPChristmasCards(currentUID, rawCollection);
@@ -864,7 +948,7 @@
             return alert("⌛ การ์ดอีเวนต์ HALLOWEEN นี้หมดเขตการใช้งานแล้ว ไม่สามารถใช้งานหรืออัปเกรดได้ในขณะนี้");
         }
         if (isChristmasCard(card) && isChristmasExpired()) {
-            return alert("⌛ การ์ดอีเวนต์ CHRISTMAS นี้หมดเขตการใช้งานแล้ว ไม่สามารถใช้งานหรืออัปเกรดได้ในขณะนี้");
+            return alert("⌛ การ์ดอีเวนต์ CHRISTMAS นี้หมดเขตการใช้งานแล้ว (สิ้นสุด 11 ม.ค. 2027) ไม่สามารถใช้งานหรืออัปเกรดได้ในขณะนี้");
         }
 
         activeModalCard = card;
@@ -876,6 +960,7 @@
         if (r.endsWith("CHRISTMAS")) r = r.replace("CHRISTMAS", "").trim();
 
         const sameCards = userCards.filter(c => isSameCardVariant(c, card));
+        const unlockedDupes = getUnlockedDuplicateCount(card);
         
         document.getElementById("modalImg").src = card.img || card.image || '';
         document.getElementById("modalName").innerText = card.name || 'Unknown';
@@ -925,7 +1010,7 @@
             };
             document.getElementById("btnPlusLV").onclick = () => {
                 const maxRemainingLv = Math.max(1, MAX_LV - (card.level || 1));
-                const maxAffordable = calculateUpgradePlan(card, maxRemainingLv, getUnlockedDuplicateCount(card), globalPoints).steps || maxRemainingLv;
+                const maxAffordable = calculateUpgradePlan(card, maxRemainingLv, getUnlockedDuplicateCount(card), globalPotions, globalPoints).steps || maxRemainingLv;
                 selectedUpgradeSteps = Math.min(maxAffordable, selectedUpgradeSteps + 1);
                 syncUpgradeStepperUI(card);
             };
@@ -937,11 +1022,14 @@
             lvGroup.style.display = "none";
             if (cardStars < 5) {
                 starBtn.style.display = "block"; maxMsg.style.display = "block";
-                maxMsg.innerText = "✨ พร้อมวิวัฒนาการดาว (ใช้เพียง 1 ใบซ้ำ) ✨";
+                starBtn.innerText = "⭐ อัปดาว (ใช้ใบซ้ำ 1 ใบ + 100 💎)";
+                maxMsg.innerText = "✨ พร้อมวิวัฒนาการดาว✨";
+                syncPotionUI(0, false);
                 starBtn.onclick = () => handleUpgrade(card, 'STAR', 100);
             } else {
                 starBtn.style.display = "none";
                 maxMsg.style.display = "block";
+                syncPotionUI(0, false);
                 const currentAwakening = card.awakening || 0;
                 if (currentAwakening < 5) {
                     awakenBtn.style.display = "block";
@@ -999,6 +1087,9 @@
         let data = userSnap.data();
         let currentPoints = data.points || 0;
         let currentDiamonds = data.diamonds || 0;
+        const pState = resolvePotionState(data);
+        let currentPotions = pState.count;
+        const targetPotionKey = pState.key;
 
         let localCollection = [...userCards];
         let mainIdx = localCollection.findIndex(c => isSameCardVariant(c, card) && (c.level || 1) === card.level && (c.stars || 0) === card.stars && (c.awakening || 0) === (card.awakening || 0));
@@ -1006,6 +1097,7 @@
 
         let totalCostPoints = 0;
         let totalCostDiamonds = 0;
+        let totalPotionsUsed = 0;
         let upgraded = false;
         let stepsDone = 0;
         const maxStepsAllowed = type === 'BULK' ? Math.max(1, MAX_LV - (localCollection[mainIdx].level || 1)) : Math.max(1, Number(requestedSteps) || 1);
@@ -1020,9 +1112,12 @@
                         if (materialIndices.length >= req.reqQty) break;
                     }
                 }
-                if (materialIndices.length < req.reqQty || currentPoints < (totalCostPoints + req.cost)) {
+                const missingCopies = Math.max(0, req.reqQty - materialIndices.length);
+                const availablePotionsNow = currentPotions - totalPotionsUsed;
+
+                if (missingCopies > availablePotionsNow || currentPoints < (totalCostPoints + req.cost)) {
                     if (type === 'LV' && stepsDone === 0) {
-                        if (materialIndices.length < req.reqQty) alert(`ใบซ้ำที่ไม่ได้ล็อกมีไม่พอ (ต้องการ ${req.reqQty} ใบ)`);
+                        if (missingCopies > availablePotionsNow) alert(`ใบซ้ำและ Potion ที่ใช้แทนมีไม่พอ (ต้องการทั้งหมด ${req.reqQty} หน่วย)`);
                         else alert("Coins ไม่พอ");
                     }
                     break;
@@ -1031,6 +1126,7 @@
                     localCollection.splice(idx, 1);
                     if (idx < mainIdx) mainIdx--;
                 });
+                totalPotionsUsed += missingCopies;
                 localCollection[mainIdx].level = (localCollection[mainIdx].level || 1) + 1;
                 totalCostPoints += req.cost;
                 stepsDone += 1;
@@ -1045,7 +1141,7 @@
                     if (materialIndices.length >= reqQty) break;
                 }
             }
-            if (materialIndices.length < reqQty) return alert("ต้องการใบซ้ำที่ไม่ได้ล็อก 1 ใบเพื่ออัปดาว");
+            if (materialIndices.length < reqQty) return alert("ต้องใช้การ์ดซ้ำที่ไม่ได้ล็อก 1 ใบเพื่ออัปดาว");
             if (currentDiamonds < starCost) return alert("Diamonds ไม่พอ");
             materialIndices.sort((a, b) => b - a).forEach(idx => {
                 localCollection.splice(idx, 1);
@@ -1059,10 +1155,14 @@
         if (upgraded) {
             selectedUpgradeSteps = 1;
             await saveStateToFirebase(localCollection);
-            await updateDoc(userDocRef, { 
+            const walletUpdates = {
                 points: increment(-totalCostPoints),
                 diamonds: increment(-totalCostDiamonds)
-            });
+            };
+            if (totalPotionsUsed > 0) {
+                walletUpdates[targetPotionKey] = increment(-totalPotionsUsed);
+            }
+            await updateDoc(userDocRef, walletUpdates);
             document.getElementById("cardModal").style.display = "none";
         }
     }
