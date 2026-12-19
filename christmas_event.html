@@ -90,8 +90,8 @@
 
         /* --- Christmas Hero --- */
         .hero-christmas { 
-            height: 380px; display: flex; flex-direction: column; justify-content: center; align-items: center; 
-            text-align: center; position: relative; overflow: hidden;
+            height: 410px; display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            text-align: center; position: relative; overflow: hidden; padding: 0 16px;
             background: linear-gradient(180deg, rgba(13, 27, 42, 0.6) 0%, rgba(11, 19, 37, 1) 100%), 
                         url('https://64.media.tumblr.com/a9d7508f98267f0310b6bb81b33f916b/05925632cb4be551-72/s1280x1920/6bf6609d202642ae8eb3460a013f67fe2543661a.jpg');
             background-size: cover; background-position: center;
@@ -102,6 +102,17 @@
             letter-spacing: 2px;
         }
         .hero-christmas p { font-size: 1.2rem; color: #ffccd5; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); margin-top: 10px; }
+        .hero-event-countdown {
+            margin-top: 14px;
+            background: rgba(11, 19, 37, 0.85);
+            border: 1px solid rgba(255, 183, 3, 0.7);
+            color: #ffd166;
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(255, 183, 3, 0.25);
+        }
 
         .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px; }
         
@@ -140,6 +151,12 @@
             gap: 16px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 183, 3, 0.14);
         }
+        .free-title-box.hny-box {
+            margin-top: 16px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(255, 200, 49, 0.16) 100%);
+            border-color: rgba(0, 229, 255, 0.75);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 229, 255, 0.18);
+        }
         .free-title-info h4 {
             margin: 0 0 4px 0;
             font-size: 1.15rem;
@@ -157,6 +174,11 @@
             padding: 2px 10px;
             border-radius: 999px;
             font-weight: 700;
+        }
+        .free-title-badge.hny {
+            background: rgba(0, 229, 255, 0.16);
+            color: #00e5ff;
+            border-color: rgba(0, 229, 255, 0.45);
         }
         .free-title-info p {
             margin: 0;
@@ -687,6 +709,9 @@
     <header class="hero-christmas">
         <h1>MERRY CHRISTMAS EVENT</h1>
         <p>ปฏิทินเช็คอินประจำเดือนธันวาคม (1 - 25 ธ.ค.), เควสรายวัน และแบทเทิลพาสสะสมคุกกี้ 🍪!</p>
+        <div class="hero-event-countdown" id="event-end-countdown">
+            <i class="fas fa-hourglass-end"></i> กำลังคำนวณเวลานับถอยหลังสิ้นสุดอีเวนต์ (11 ม.ค. 2027)...
+        </div>
     </header>
 
     <main class="container">
@@ -709,6 +734,24 @@
             </button>
         </div>
 
+        <!-- ==================== FREE TITLE GIFT (HAPPY NEW YEAR 2027) ==================== -->
+        <div class="free-title-box hny-box" id="hny-title-section">
+            <div class="free-title-info">
+                <h4 style="color:#00e5ff;">
+                    🎆 กดรับยศฟรี: "Happy New Year 2027"
+                    <span class="free-title-badge hny">รับฟรีตามช่วงเวลา</span>
+                </h4>
+                <p>รับยศ <b>"Happy New Year 2027"</b> ฟรี เมื่อกดรับแล้วจะพาไปที่หน้า <b>profile.html</b> ทันที</p>
+                <div class="free-title-deadline">
+                    <span><i class="fas fa-calendar-check" style="color:#00e5ff;"></i> รับได้: <b>1 ม.ค. 2027 (00:00 น.) – 10 ม.ค. 2027 (23:59:59 น.)</b></span>
+                    <span id="hny-title-countdown" style="color:#ffd166; font-weight:700;">กำลังคำนวณเวลา...</span>
+                </div>
+            </div>
+            <button id="btn-claim-hny-title" class="btn-claim-free-title" onclick="claimHappyNewYear2027Title()" disabled>
+                🎆 กดรับยศ Happy New Year 2027
+            </button>
+        </div>
+
         <!-- ==================== 0. SPECIAL CARD EVENT (SHOW INLINE) ==================== -->
         <div class="category-title" id="special-event-section">
             <i class="fas fa-crown"></i> กิจกรรมพิเศษสะสมการ์ด
@@ -721,7 +764,7 @@
             <div class="special-deadline-box">
                 <div>
                     <i class="fas fa-hourglass-half" style="color: #ffb703;"></i>
-                    <b>หมดเขต:</b> 10 มกราคม 2027 เวลา 23:59:59 น.
+                    <b>หมดเขต:</b> 10 มกราคม 2027 เวลา 23:59:59 น. (อีเวนต์ใหญ่สิ้นสุด 11 ม.ค. 2027)
                 </div>
                 <div id="special-countdown-text" style="color: #ffd166; font-weight: 700;">กำลังคำนวณเวลา...</div>
             </div>
@@ -859,11 +902,17 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    const EVENT_END_DEADLINE = new Date("2027-01-11T23:59:59+07:00").getTime();
+
     const FREE_TITLE_NAME = "Happy Day Dad";
-    const FREE_TITLE_DEADLINE = new Date("2026-12-31T23:59:59").getTime();
+    const FREE_TITLE_DEADLINE = new Date("2026-12-31T23:59:59+07:00").getTime();
+
+    const HNY_TITLE_NAME = "Happy New Year 2027";
+    const HNY_TITLE_START = new Date("2027-01-01T00:00:00+07:00").getTime();
+    const HNY_TITLE_END = new Date("2027-01-10T23:59:59+07:00").getTime();
 
     const SPECIAL_EVENT_TITLE = "CHRISTMAS is Time";
-    const SPECIAL_EVENT_DEADLINE = new Date("2027-01-10T23:59:59").getTime();
+    const SPECIAL_EVENT_DEADLINE = new Date("2027-01-10T23:59:59+07:00").getTime();
     const SPECIAL_P_CARDS = [
         {
             id: "bobette",
@@ -921,6 +970,15 @@
         }).format(number);
     }
 
+    function formatDuration(ms) {
+        const safe = Math.max(0, ms);
+        const days = Math.floor(safe / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((safe % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((safe % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((safe % (1000 * 60)) / 1000);
+        return `${days} วัน ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
     let currentUserId = null;
     let currentUserData = null;
     let lastRenderedEventDay = null;
@@ -929,6 +987,19 @@
         document.getElementById("sidebarMenu").classList.toggle("active");
         document.getElementById("sidebarOverlay").classList.toggle("active");
     };
+
+    function updateEventEndCountdown() {
+        const el = document.getElementById("event-end-countdown");
+        if (!el) return;
+        const diff = EVENT_END_DEADLINE - Date.now();
+        if (diff <= 0) {
+            el.innerHTML = `<i class="fas fa-hourglass-end"></i> อีเวนต์สิ้นสุดลงแล้ว (หมดเขต 11 ม.ค. 2027)`;
+            el.style.color = "#ff6b6b";
+            return;
+        }
+        el.innerHTML = `<i class="fas fa-hourglass-end"></i> อีเวนต์สิ้นสุดในอีก: <b>${formatDuration(diff)}</b> (11 ม.ค. 2027)`;
+        el.style.color = "#ffd166";
+    }
 
     function isFreeTitleActive() {
         return Date.now() <= FREE_TITLE_DEADLINE;
@@ -943,11 +1014,7 @@
             el.style.color = "#ff6b6b";
             return;
         }
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-        el.innerText = `(เหลือเวลา: ${days} วัน ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')})`;
+        el.innerText = `(เหลือเวลา: ${formatDuration(diff)})`;
         el.style.color = "#ffd166";
     }
 
@@ -1017,6 +1084,99 @@
         }
     };
 
+    function getHnyWindowState() {
+        const now = Date.now();
+        if (now < HNY_TITLE_START) return "NOT_STARTED";
+        if (now > HNY_TITLE_END) return "ENDED";
+        return "ACTIVE";
+    }
+
+    function updateHnyTitleCountdown() {
+        const el = document.getElementById("hny-title-countdown");
+        if (!el) return;
+        const state = getHnyWindowState();
+        if (state === "NOT_STARTED") {
+            el.innerText = `(เริ่มรับได้ในอีก: ${formatDuration(HNY_TITLE_START - Date.now())})`;
+            el.style.color = "#38bdf8";
+        } else if (state === "ENDED") {
+            el.innerText = "(หมดเวลารับยศแล้ว — สิ้นสุด 10 ม.ค. 2027)";
+            el.style.color = "#ff6b6b";
+        } else {
+            el.innerText = `(เหลือเวลา: ${formatDuration(HNY_TITLE_END - Date.now())})`;
+            el.style.color = "#4ade80";
+        }
+    }
+
+    function renderHnyTitleSection() {
+        const btn = document.getElementById("btn-claim-hny-title");
+        if (!btn) return;
+        updateHnyTitleCountdown();
+
+        const ownedTitles = (currentUserData && Array.isArray(currentUserData.titles))
+            ? currentUserData.titles
+            : [];
+        const alreadyClaimed = Boolean(currentUserData && currentUserData.happyNewYear2027Claimed) ||
+            ownedTitles.includes(HNY_TITLE_NAME) ||
+            (currentUserData && currentUserData.currentTitle === HNY_TITLE_NAME);
+        const state = getHnyWindowState();
+
+        if (!currentUserId) {
+            btn.disabled = true;
+            btn.innerText = "กรุณาเข้าสู่ระบบก่อน";
+        } else if (alreadyClaimed) {
+            btn.disabled = false;
+            btn.innerText = "ได้รับแล้ว → ไปที่โปรไฟล์";
+        } else if (state === "NOT_STARTED") {
+            btn.disabled = true;
+            btn.innerText = "เปิดรับ 1 ม.ค. 2027 (00:00)";
+        } else if (state === "ENDED") {
+            btn.disabled = true;
+            btn.innerText = "หมดเวลารับยศแล้ว";
+        } else {
+            btn.disabled = false;
+            btn.innerText = "🎆 กดรับยศ Happy New Year 2027";
+        }
+    }
+
+    window.claimHappyNewYear2027Title = async () => {
+        if (!currentUserId || !currentUserData) {
+            return Swal.fire("กรุณาเข้าสู่ระบบ", "เข้าสู่ระบบเพื่อกดรับยศฟรี", "warning");
+        }
+
+        const ownedTitles = Array.isArray(currentUserData.titles) ? currentUserData.titles : [];
+        const alreadyClaimed = Boolean(currentUserData.happyNewYear2027Claimed) ||
+            ownedTitles.includes(HNY_TITLE_NAME) ||
+            currentUserData.currentTitle === HNY_TITLE_NAME;
+
+        if (alreadyClaimed) {
+            window.location.href = "profile.html";
+            return;
+        }
+
+        const state = getHnyWindowState();
+        if (state === "NOT_STARTED") {
+            return Swal.fire("ยังไม่ถึงเวลารับยศ", "รับยศ Happy New Year 2027 ได้ตั้งแต่วันที่ 1 มกราคม 2027 เวลา 00:00 น. เป็นต้นไป", "info");
+        }
+        if (state === "ENDED") {
+            return Swal.fire("หมดเวลารับยศ", "สามารถรับยศ Happy New Year 2027 ได้ถึงวันที่ 10 มกราคม 2027 เวลา 23:59:59 น.", "error");
+        }
+
+        try {
+            const nextCompleted = getCompletedQuestsCount(currentUserData) + 1;
+            await updateDoc(doc(db, "users", currentUserId), {
+                titles: arrayUnion(HNY_TITLE_NAME),
+                currentTitle: HNY_TITLE_NAME,
+                happyNewYear2027Claimed: true,
+                happyNewYear2027ClaimedAt: Date.now(),
+                xmasCompletedQuestsCount: nextCompleted
+            });
+            window.location.href = "profile.html";
+        } catch (err) {
+            console.error(err);
+            Swal.fire("เกิดข้อผิดพลาด", "ไม่สามารถรับยศได้ในขณะนี้", "error");
+        }
+    };
+
     window.previewSpecialCard = (encodedCard) => {
         try {
             const card = JSON.parse(decodeURIComponent(encodedCard));
@@ -1050,11 +1210,7 @@
             el.style.color = "#ff6b6b";
             return;
         }
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-        el.innerText = `เหลือเวลา: ${days} วัน ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        el.innerText = `เหลือเวลา: ${formatDuration(diff)}`;
         el.style.color = "#ffd166";
     }
 
@@ -1392,6 +1548,7 @@
         if (userData.lastQuestClaimCycle) derived += 1;
         if (userData.xmasPassLv50ClaimedSeason) derived += 1;
         if (userData.happyDayDadClaimed) derived += 1;
+        if (userData.happyNewYear2027Claimed) derived += 1;
         const claimedP = Array.isArray(userData.xmasClaimedPCardQuests) ? userData.xmasClaimedPCardQuests : [];
         derived += claimedP.length;
         return derived;
@@ -1810,11 +1967,18 @@
         }
     };
 
+    updateEventEndCountdown();
+    updateFreeTitleCountdown();
+    updateHnyTitleCountdown();
+    updateSpecialCountdown();
+
     setInterval(() => {
         const eventState = getChristmasEventState();
         updateStatusBanner(eventState);
+        updateEventEndCountdown();
         updateSpecialCountdown();
         updateFreeTitleCountdown();
+        updateHnyTitleCountdown();
 
         if (currentUserData && lastRenderedEventDay !== null && lastRenderedEventDay !== eventState.day) {
             renderCalendar(currentUserData);
@@ -1845,6 +2009,7 @@
                     document.getElementById("sidebar-avatar-img").src = avatarUrl;
 
                     renderFreeTitleSection();
+                    renderHnyTitleSection();
                     renderCalendar(data);
                     updateQuestButtonUI(data);
                     renderSpecialCardSection();
@@ -1854,6 +2019,7 @@
             document.getElementById("profile-container").style.display = "none";
             document.getElementById("sidebar-user-card").style.display = "none";
             renderFreeTitleSection();
+            renderHnyTitleSection();
             renderCalendar({});
             updateQuestButtonUI({});
             renderSpecialCardSection();
