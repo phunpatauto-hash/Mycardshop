@@ -19,14 +19,65 @@
         .btn-nav { background: #112a1d; color: #ffb703; border: 1px solid #e63946; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: bold; transition: 0.3s; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-nav:hover { background: #e63946; color: #fff; box-shadow: 0 0 10px #e63946; }
         
-        .christmas-coin-box { background: #112a1d; color: #d4a373; border: 1px solid #ffb703; padding: 6px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; box-shadow: 0 0 8px rgba(255, 183, 3, 0.4); }
+        .ticket-box { background: #112a1d; color: #ffd166; border: 1px solid #ff2d55; padding: 6px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; box-shadow: 0 0 8px rgba(255, 45, 85, 0.35); }
+        .christmas-coin-box { background: #112a1d; color: #d4a373; border: 1px solid #ffb703; padding: 6px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; box-shadow: 0 0 8px rgba(255, 183, 3, 0.4); margin-left: 5px; }
         .diamond-box { background: #000; color: #00e5ff; border: 1px solid #00e5ff; padding: 6px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; margin-left: 5px; }
+
+        .banner-switcher {
+            display: inline-flex;
+            gap: 10px;
+            background: rgba(15, 36, 26, 0.95);
+            border: 1px solid rgba(255, 183, 3, 0.4);
+            padding: 6px;
+            border-radius: 16px;
+            margin: 8px auto 14px auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn-banner-tab {
+            background: transparent;
+            color: #cfd8dc;
+            border: 1px solid transparent;
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-family: 'Kanit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .btn-banner-tab:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .btn-banner-tab.active {
+            background: linear-gradient(135deg, #e63946, #ffb703);
+            color: #0b1a13;
+            box-shadow: 0 0 14px rgba(255, 183, 3, 0.45);
+        }
+
+        .special-guarantee-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 45, 85, 0.22), rgba(255, 183, 3, 0.22));
+            border: 1px solid #ff2d55;
+            color: #ffd166;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
 
         .container { max-width: 1400px; margin: 20px auto; padding: 0 10px; }
         .main-layout { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
         
         /* Gacha Box CHRISTMAS Theme */
         .gacha-box { flex: 2; background-color: #0f241a; border-radius: 20px; padding: 20px; border: 2px solid #e63946; min-height: 450px; position: relative; background-image: radial-gradient(circle at center, #1b4332 0%, #0b1a13 100%); min-width: 300px; box-shadow: 0 0 25px rgba(230, 57, 70, 0.25); width: 100%; }
+        .gacha-box.special-mode {
+            border-color: #ff2d55;
+            background-image: radial-gradient(circle at center, #3b1224 0%, #120b18 100%);
+            box-shadow: 0 0 28px rgba(255, 45, 85, 0.35);
+        }
         .preview-box { flex: 0.7; background: #0f241a; border-radius: 20px; border: 1px solid #2a9d8f; padding: 15px; display: flex; flex-direction: column; align-items: center; min-width: 280px; width: 100%; }
         
         /* --- กล่องแชทประกาศด้านข้าง --- */
@@ -336,7 +387,7 @@
     <div id="rateModal" class="modal">
         <div class="modal-content">
             <span style="float:right; cursor:pointer; font-size:22px; color:#aaa;" onclick="closeModal()">&times;</span>
-            <h3 style="color:#ffb703; margin-top: 0; font-size: 1.1rem;">🎄 รายชื่อการ์ดและเรทตู้ CHRISTMAS</h3>
+            <h3 id="rate-modal-title" style="color:#ffb703; margin-top: 0; font-size: 1.1rem;">🎄 รายชื่อการ์ดและเรทตู้ CHRISTMAS</h3>
             <table style="width:100%; border-collapse: collapse;" id="rate-list-body"></table>
         </div>
     </div>
@@ -404,14 +455,20 @@
             <button class="btn-nav" style="border-color: #ffb703; color: #ffb703;" onclick="openCraftModal()">🛠️ คราฟต์การ์ด</button>
             <button class="btn-nav" style="border-color: #ffb703; color: #ffb703;" onclick="openDeleteModal()">♻️ ย่อยออโต้</button>
         </div>
-        <div style="display: flex; align-items: center;">
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
+            <div class="ticket-box">🎟️ <span id="user-xmas-tickets">0</span></div>
             <div class="christmas-coin-box">🍪 <span id="user-christmas-coins">0</span></div>
             <div class="diamond-box">💎 <span id="user-diamonds">0</span></div>
         </div>
     </nav>
 
     <div class="container">
-        <h2 style="color: #ffb703; text-shadow: 0 0 10px #e63946; margin-bottom: 5px; font-size: 1.3rem;">🎄 ตู้สุ่ม CHRISTMAS EVENT 🎄</h2>
+        <div class="banner-switcher">
+            <button id="tab-standard" class="btn-banner-tab active" onclick="switchBanner('standard')">🎄 ตู้สุ่ม CHRISTMAS EVENT</button>
+            <button id="tab-special" class="btn-banner-tab" onclick="switchBanner('special')">✨ ข้อเสนอพิเศษ </button>
+        </div>
+
+        <h2 id="banner-heading" style="color: #ffb703; text-shadow: 0 0 10px #e63946; margin-bottom: 5px; font-size: 1.3rem;">🎄 ตู้สุ่ม CHRISTMAS EVENT 🎄</h2>
         
         <!-- แบนเนอร์แสดงบัฟโชคดีคริสต์มาส -->
         <div id="luck-buff-container" style="display:none;">
@@ -421,9 +478,15 @@
             </div>
         </div>
 
+        <div id="special-banner-info" style="display:none;">
+            <div class="special-guarantee-badge">
+                🎟️ การันตีการ์ดระดับ <b>P CHRISTMAS</b>
+            </div>
+        </div>
+
         <div class="main-layout">
             <div class="gacha-box" id="gacha-box-container">
-                <div class="pity-area">
+                <div id="standard-pity-area" class="pity-area">
                     <div class="pity-label">การันตี SEC CHRISTMAS: <b id="pity-text-sec">0 / 550</b></div>
                     <div class="pity-container"><div id="pity-bar-sec" class="pity-bar-sec"></div></div>
                     <div class="pity-label">การันตี EXR CHRISTMAS: <b id="pity-text-exr">0 / 900</b></div>
@@ -432,10 +495,16 @@
                 
                 <div id="display" class="card-grid"></div>
                 
-                <div class="btn-group">
+                <div id="standard-btn-group" class="btn-group">
                     <button id="pull-5" class="btn-pull" onclick="pull(5)">สุ่ม 5 (100🍪)</button>
                     <button id="pull-10" class="btn-pull" style="background: #2a9d8f; color: white;" onclick="pull(10)">สุ่ม 50 (500🍪)</button>
                     <button id="pull-50" class="btn-pull" style="background: #e63946; color: white;" onclick="pull(50)">สุ่ม 50 (1K🍪)</button>
+                </div>
+
+                <div id="special-btn-group" class="btn-group" style="display:none;">
+                    <button id="special-pull-1" class="btn-pull" style="background: #ff2d55; color: white;" onclick="pullSpecial(1)">สุ่ม 1 ครั้ง (5 ตั๋วXMAS)</button>
+                    <button id="special-pull-5" class="btn-pull" style="background: #2a9d8f; color: white;" onclick="pullSpecial(5)">สุ่ม 5 ครั้ง (15 ตั๋วXMAS)</button>
+                    <button id="special-pull-20" class="btn-pull" style="background: linear-gradient(135deg, #e63946, #ffb703); color: #0b1a13;" onclick="pullSpecial(20)">สุ่ม 20 ครั้ง (50 ตั๋วXMAS)</button>
                 </div>
             </div>
 
@@ -448,10 +517,10 @@
             </div>
             
             <div class="preview-box">
-                <div style="font-size: 0.75rem; color: #ffb703; font-weight: bold; margin-bottom: 5px;">CHRISTMAS PREVIEW</div>
+                <div id="preview-title" style="font-size: 0.75rem; color: #ffb703; font-weight: bold; margin-bottom: 5px;">CHRISTMAS PREVIEW</div>
                 <div class="scroll-window"><div class="slide-track-v" id="v-track"></div></div>
                 
-                <div class="quick-rate-table">
+                <div id="standard-rate-table" class="quick-rate-table">
                     <div style="font-size: 0.68rem; color: #aaa; margin-bottom: 6px;">RATE BY RARITY <span id="rate-buff-tag" style="color:#2ed573; display:none;">(x50 BUFF!)</span></div>
                     <div class="rate-row"><span class="rate-label color-admin">ADMIN</span><span id="rate-admin">0.015%</span></div>
                     <div class="rate-row"><span class="rate-label color-secret">SECRET</span><span id="rate-secret">0.01%</span></div>
@@ -466,6 +535,15 @@
                     <div class="rate-row"><span class="rate-label color-uc">U / C</span><span>25.0-35.85%</span></div>
                     <div class="rate-row"><span class="rate-label color-p">P</span><span>0.550%</span></div>
                 </div>
+
+                <div id="special-rate-table" class="quick-rate-table" style="display:none;">
+                    <div style="font-size: 0.68rem; color: #ffd166; margin-bottom: 6px;">ข้อเสนอพิเศษ — การันตี P CHRISTMAS 100%</div>
+                    <div class="rate-row"><span class="rate-label color-p">Bobette Carolynne Cookie</span><span>25.0%</span></div>
+                    <div class="rate-row"><span class="rate-label color-p">Ginger Cookie</span><span>25.0%</span></div>
+                    <div class="rate-row"><span class="rate-label color-p">Rudie Cookie</span><span>25.0%</span></div>
+                    <div class="rate-row"><span class="rate-label color-p">Coal Cookie</span><span>25.0%</span></div>
+                </div>
+
                 <button class="btn-nav" style="width: 100%; font-size: 0.78rem; margin-top: 5px;" onclick="openModal()">ℹ️ ดูเรทแยกใบ</button>
             </div>
         </div>
@@ -503,6 +581,7 @@
     let currentUserUID = null;
     let currentUserName = "นักสุ่มผู้โชคดี";
     let isPulling = false;
+    let currentBanner = "standard"; // "standard" | "special"
 
     let autoRecycleRarities = JSON.parse(localStorage.getItem("christmas_auto_recycle") || "[]");
 
@@ -515,7 +594,7 @@
     function updateLuckTimer() {
         const now = Date.now();
         const diff = LUCK_BUFF_END_TIME - now;
-        if (diff > 0) {
+        if (currentBanner === "standard" && diff > 0) {
             document.getElementById("luck-buff-container").style.display = "block";
             document.getElementById("rate-buff-tag").style.display = "inline";
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -618,11 +697,13 @@
         { key: "pine_c", id: 19, rarity: "C CHRISTMAS", name: "Macaron Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/am6nM1-JtwtHQ4G6vHfsFw.webp" },
         { key: "gift_box_c", id: 19, rarity: "C CHRISTMAS", name: "Ice Mint Cookie", rate: 35.5, img: "https://cookierunbraverse.com/data/en_storage/GpgAmXDI4lFv75tfDzBKGA.webp" },
 
-        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Bobette Carolynne Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Bobette%20Carolynne%20Cookie.jpg" },
-        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Ginger Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Ginger%20Cookie.jpg" },
-        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Rudie Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Rudie%20Cookie.jpg" },
-        { key: "gift_box_c", id: 19, rarity: "P CHRISTMAS", name: "Coal Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Coal%20Cookie.jpg" }
+        { key: "bobette_p_xmas", id: 19, rarity: "P CHRISTMAS", name: "Bobette Carolynne Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Bobette%20Carolynne%20Cookie.jpg" },
+        { key: "ginger_p_xmas", id: 19, rarity: "P CHRISTMAS", name: "Ginger Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Ginger%20Cookie.jpg" },
+        { key: "rudie_p_xmas", id: 19, rarity: "P CHRISTMAS", name: "Rudie Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Rudie%20Cookie.jpg" },
+        { key: "coal_p_xmas", id: 19, rarity: "P CHRISTMAS", name: "Coal Cookie", rate: 0.550, img: "https://raw.githubusercontent.com/phunpatauto-hash/Mycardshop/refs/heads/main/Coal%20Cookie.jpg" }
     ];
+
+    const specialOfferCards = allCards.filter(c => c.rarity === "P CHRISTMAS");
 
     // ข้อมูลการ์ดเฉพาะที่ได้จากการคราฟต์เท่านั้น (ไม่ได้อยู่ในตู้สุ่ม)
     const craftOnlyCards = [
@@ -638,6 +719,41 @@
     const ADMIN_CRAFT_MAX = 500;
     const ADMIN_CRAFT_STOCK_KEY = "admin_craft";
     let adminCraftStock = 0;
+
+    function renderPreviewTrack() {
+        const track = document.getElementById("v-track");
+        const list = currentBanner === "special"
+            ? specialOfferCards
+            : allCards.filter(c => ["ADMIN CHRISTMAS", "SECRET CHRISTMAS", "USEC CHRISTMAS", "EXR CHRISTMAS", "SEC CHRISTMAS", "SUR CHRISTMAS", "UR CHRISTMAS", "SSR CHRISTMAS", "R CHRISTMAS", "P CHRISTMAS"].includes(c.rarity));
+        track.innerHTML = [...list, ...list].map(c => `<div class="preview-card-item"><img src="${c.img}"></div>`).join('');
+    }
+    renderPreviewTrack();
+
+    window.switchBanner = (bannerType) => {
+        if (isPulling) return;
+        currentBanner = bannerType;
+        const isSpecial = bannerType === "special";
+
+        document.getElementById("tab-standard").classList.toggle("active", !isSpecial);
+        document.getElementById("tab-special").classList.toggle("active", isSpecial);
+
+        document.getElementById("banner-heading").innerText = isSpecial
+            ? "✨ ข้อเสนอพิเศษ ✨"
+            : "🎄 ตู้สุ่ม CHRISTMAS EVENT 🎄";
+
+        document.getElementById("gacha-box-container").classList.toggle("special-mode", isSpecial);
+        document.getElementById("standard-pity-area").style.display = isSpecial ? "none" : "flex";
+        document.getElementById("standard-btn-group").style.display = isSpecial ? "none" : "flex";
+        document.getElementById("special-btn-group").style.display = isSpecial ? "flex" : "none";
+        document.getElementById("special-banner-info").style.display = isSpecial ? "block" : "none";
+
+        document.getElementById("preview-title").innerText = isSpecial ? "SPECIAL P CHRISTMAS PREVIEW" : "CHRISTMAS PREVIEW";
+        document.getElementById("standard-rate-table").style.display = isSpecial ? "none" : "block";
+        document.getElementById("special-rate-table").style.display = isSpecial ? "block" : "none";
+
+        updateLuckTimer();
+        renderPreviewTrack();
+    };
 
     onAuthStateChanged(auth, async (user) => {
         if (user) {
@@ -668,9 +784,11 @@
 
     function updateUI() {
         if (!userData) return;
+        const userXmasTickets = userData.xmas_tickets ?? userData.xmasTickets ?? userData.event_tickets ?? 0;
         const userChristmasCoins = userData.cookie_coins ?? userData.cookies ?? userData.event_coins ?? 0;
         const userDiamonds = userData.diamonds ?? userData.diamond ?? 0;
 
+        document.getElementById("user-xmas-tickets").innerText = formatCompactNumber(userXmasTickets);
         document.getElementById("user-christmas-coins").innerText = formatCompactNumber(userChristmasCoins);
         document.getElementById("user-diamonds").innerText = formatCompactNumber(userDiamonds);
 
@@ -742,6 +860,96 @@
     }
 
     function getRequiredExpForLevel(lv) { return lv * 120; }
+
+    window.pullSpecial = async (amount) => {
+        if (isPulling || !userData) return;
+
+        const ticketCost = amount === 1 ? 5 : (amount === 5 ? 15 : 50);
+        const currentTickets = userData.xmas_tickets ?? userData.xmasTickets ?? userData.event_tickets ?? 0;
+
+        if (currentTickets < ticketCost) {
+            return Swal.fire('ตั๋วXMAS ไม่เพียงพอ!', `การสุ่ม ${amount} ครั้ง ต้องใช้ ${ticketCost} ตั๋วXMAS`, 'error');
+        }
+
+        isPulling = true;
+        toggleButtons(true);
+        const display = document.getElementById("display");
+        display.innerHTML = "";
+
+        const results = [];
+        for (let i = 0; i < amount; i++) {
+            const randIdx = Math.floor(Math.random() * specialOfferCards.length);
+            const win = specialOfferCards[randIdx];
+
+            results.push({
+                name: win.name,
+                rarity: win.rarity,
+                img: win.img,
+                obtainedDate: Date.now(),
+                level: 1,
+                status: "CHRISTMAS",
+                source: "ข้อเสนอพิเศษ (ตั๋วXMAS)",
+                tag: "CHRISTMAS EVENT"
+            });
+
+            const wrapperEl = document.createElement("div");
+            wrapperEl.className = "card-container-wrapper";
+
+            const cardEl = document.createElement("div");
+            cardEl.className = "card";
+            cardEl.innerHTML = `<div class="card-inner"><div class="card-front"><img src="${win.img}"></div><div class="card-back"></div></div>`;
+            wrapperEl.appendChild(cardEl);
+            display.appendChild(wrapperEl);
+            setTimeout(() => cardEl.classList.add("revealed"), i * 120);
+        }
+
+        const ticketFieldKey = userData.xmas_tickets !== undefined
+            ? "xmas_tickets"
+            : (userData.xmasTickets !== undefined ? "xmasTickets" : "xmas_tickets");
+
+        let finalPlayerLv = parseInt(userData.playerLevel) || 1;
+        let finalPlayerExp = parseInt(userData.playerExp) || 0;
+        finalPlayerExp += amount * 15;
+        let isLeveledUp = false;
+
+        while (finalPlayerExp >= getRequiredExpForLevel(finalPlayerLv)) {
+            finalPlayerExp -= getRequiredExpForLevel(finalPlayerLv);
+            finalPlayerLv++;
+            isLeveledUp = true;
+        }
+
+        try {
+            await updateDoc(doc(db, "users", currentUserUID), {
+                [ticketFieldKey]: increment(-ticketCost),
+                passExp: increment(amount * 50),
+                playerLevel: finalPlayerLv,
+                playerExp: finalPlayerExp,
+                collection: arrayUnion(...results)
+            });
+        } catch (err) {
+            console.error(err);
+            Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถดำเนินการสุ่มข้อเสนอพิเศษได้', 'error');
+        } finally {
+            isPulling = false;
+            toggleButtons(false);
+        }
+
+        const gachaBox = document.getElementById("gacha-box-container");
+        if (gachaBox) {
+            const rect = gachaBox.getBoundingClientRect();
+            if (rect.bottom > window.innerHeight) {
+                window.scrollBy({ top: rect.bottom - window.innerHeight + 20, behavior: 'smooth' });
+            }
+        }
+
+        if (isLeveledUp) {
+            Swal.fire({
+                title: '🎉 ยินดีด้วย เลเวลอัปแล้ว! 🎉',
+                html: `<div style="font-size: 1.1rem; margin: 10px 0;">คุณได้เลื่อนระดับเป็น <span style="color: #ffb703; font-weight: bold; font-size: 1.4rem;">LV. ${finalPlayerLv}</span></div>`,
+                icon: 'success', background: '#0f241a', color: '#fff', confirmButtonColor: '#e63946', confirmButtonText: 'รับทราบ!'
+            });
+        }
+    };
 
     window.pull = async (amount) => {
         if (isPulling || !userData) return;
@@ -952,6 +1160,9 @@
         document.getElementById("pull-5").disabled = d;
         document.getElementById("pull-10").disabled = d;
         document.getElementById("pull-50").disabled = d;
+        document.getElementById("special-pull-1").disabled = d;
+        document.getElementById("special-pull-5").disabled = d;
+        document.getElementById("special-pull-20").disabled = d;
     }
 
     // --- HELPER FIND CARD IMAGE (ค้นหาทั้งจากตู้สุ่มและข้อมูลคราฟต์เฉพาะ) ---
@@ -1366,6 +1577,27 @@
 
     window.openModal = () => {
         const body = document.getElementById("rate-list-body");
+        const titleEl = document.getElementById("rate-modal-title");
+
+        if (currentBanner === "special") {
+            titleEl.innerText = "✨ รายชื่อการ์ดและเรทตู้ ข้อเสนอพิเศษ (P CHRISTMAS 100%)";
+            const equalRate = (100 / specialOfferCards.length).toFixed(1);
+            body.innerHTML = specialOfferCards.map(c => `
+                <tr>
+                    <td><img src="${c.img}" class="modal-card-img"></td>
+                    <td>
+                        <div style="font-weight:bold; font-size:0.85rem; color: ${getRarityColor(c.rarity)};">[${c.rarity}]</div>
+                        <div style="font-size: 0.8rem;">${c.name}</div>
+                        <div style="font-size:0.7rem; color:#2ed573;">การันตี 100% ในตู้ข้อเสนอพิเศษ</div>
+                    </td>
+                    <td style="text-align:right; font-weight:bold; font-size:0.85rem; color:#ffb703;">${equalRate}%</td>
+                </tr>
+            `).join('');
+            document.getElementById("rateModal").style.display = "block";
+            return;
+        }
+
+        titleEl.innerText = "🎄 รายชื่อการ์ดและเรทตู้ CHRISTMAS";
         const hasLuckBuff = isLuckBuffActive();
 
         body.innerHTML = allCards.map(c => {
@@ -1424,10 +1656,6 @@
         if (rarity.includes("P")) return '#FF2D55';
         return '#a3cef1';
     }
-
-    const track = document.getElementById("v-track");
-    const rares = allCards.filter(c => ["ADMIN CHRISTMAS", "SECRET CHRISTMAS", "USEC CHRISTMAS", "EXR CHRISTMAS", "SEC CHRISTMAS", "SUR CHRISTMAS", "UR CHRISTMAS", "SSR CHRISTMAS", "R CHRISTMAS","P CHRISTMAS"].includes(c.rarity));
-    track.innerHTML = [...rares, ...rares].map(c => `<div class="preview-card-item"><img src="${c.img}"></div>`).join('');
 </script>
 </body>
 </html>
